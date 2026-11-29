@@ -50,6 +50,8 @@ end;
 $$;
 
 revoke all on function public.galeria_tiene_acceso() from public;
+-- Supabase da EXECUTE a anon por defecto en funciones nuevas de public: se lo sacamos.
+revoke execute on function public.galeria_tiene_acceso() from anon;
 grant execute on function public.galeria_tiene_acceso() to authenticated;
 
 -- ---------- Tablas ----------
@@ -205,6 +207,12 @@ create policy galeria_pedidos_update on public.galeria_pedidos
 drop policy if exists galeria_pedidos_delete on public.galeria_pedidos;
 create policy galeria_pedidos_delete on public.galeria_pedidos
   for delete to authenticated using (user_id = auth.uid());
+
+-- Supabase da todos los permisos (incluido TRUNCATE) a anon y authenticated por
+-- defecto en tablas nuevas de public. Los sacamos y damos solo lo necesario.
+revoke all on public.galeria_estudios, public.galeria_publicas, public.galeria_pedidos from anon, authenticated;
+revoke execute on function public.galeria_touch_updated_at() from public, anon, authenticated;
+revoke execute on function public.galeria_pedido_guard() from public, anon, authenticated;
 
 grant select on public.galeria_publicas to anon, authenticated;
 grant select, insert, update, delete on public.galeria_estudios to authenticated;
