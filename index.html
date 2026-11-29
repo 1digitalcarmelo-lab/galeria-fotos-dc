@@ -3,20 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galería de Fotos · Demo Digital Carmelo</title>
-<meta name="description" content="Vendé las fotos de actos, comuniones y partidos desde tu propia página, con tu marca. Las familias eligen y te mandan el pedido por WhatsApp.">
+<title>Galería de Fotos</title>
+<meta name="description" content="Mirá las fotos, elegí las que querés y mandá tu pedido por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Digital Carmelo">
-<meta property="og:url" content="https://muestrario-fotos.netlify.app/">
-<meta property="og:title" content="Galería de Fotos · Digital Carmelo">
-<meta property="og:description" content="Vendé las fotos de actos, comuniones y partidos desde tu propia página, con tu marca. Probá la demo.">
-<meta property="og:image" content="https://muestrario-fotos.netlify.app/og.jpg">
+<meta property="og:title" content="Fotos para elegir y pedir">
+<meta property="og:description" content="Mirá las fotos, elegí las que querés y mandá tu pedido por WhatsApp.">
+<meta property="og:image" content="https://galeria.digitalcarmelo.com/og-galeria.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Galería de Fotos de Digital Carmelo: un celular mostrando un álbum escolar con fotos con marca de agua.">
+<meta property="og:image:alt" content="Galería de fotos para elegir y pedir.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://muestrario-fotos.netlify.app/og.jpg">
+<meta name="twitter:image" content="https://galeria.digitalcarmelo.com/og-galeria.jpg">
 <meta name="theme-color" content="#141B3D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +150,7 @@ input,select{font:inherit;color:inherit}
 .backpill{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;background:#141B3D;color:#fff;font-size:14px;font-weight:700;padding:8px 16px;font-family:Inter,system-ui,sans-serif}
 .bpbtns{display:flex;gap:8px}.bpgo{min-height:40px;padding:0 14px;border-radius:10px;background:linear-gradient(180deg,#E6BE57,#C99A2E);color:#141B3D;font-weight:800}.bpout{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:#fff}
 .headbtns{display:flex;gap:8px;flex:none}.headbtns .btn{min-height:42px;padding:0 14px;font-size:15px}
-@media (max-width:560px){.headbtns .soft{display:none}.headbtns .btn{padding:0 12px;font-size:14px}}
+@media (max-width:560px){.headbtns{gap:6px}.headbtns .btn{padding:0 10px;font-size:13px;min-height:38px}.apphead .who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}.apphead b{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}}
 .backpill>span{color:#D4A73C}
 .wrap{padding:0 clamp(1rem,3vw,2.5rem);max-width:1400px;margin:0 auto}
 .top{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:800;font-size:19px}
@@ -302,23 +300,41 @@ input,select{font:inherit;color:inherit}
 .labfile{font-size:13px;color:var(--muted);font-family:ui-monospace,monospace;word-break:break-all}
 .pick-print{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;padding:6px 0;font-size:15px}
 .pick-print select{min-height:40px;border:0;border-radius:8px;background:var(--bg);padding:0 8px}
+.lerr{color:#FFB4A8;font-size:14px;min-height:0;margin-top:10px}.lerr:empty{display:none}
+.llinks{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px}.llinks a{color:var(--gold);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--navy);color:#fff}
+#gate .box{width:100%;max-width:420px}#gate .mark{font-weight:700;font-size:.72rem;color:var(--gold);letter-spacing:.32em;text-transform:uppercase}
+#gate h1{font-family:var(--deco);color:var(--gold);font-size:34px;margin-top:10px}#gate p{color:rgba(255,255,255,.85);margin-top:10px;line-height:1.5}
+#gate .field label{color:#fff}#gate .field input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+#gate .btn{width:100%;margin-top:16px}#gate .ghostw{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.savest{display:block;font-size:.78rem;color:var(--pmuted);margin-top:2px}.savest.err{color:#B4232F;font-weight:700}
+.slugrow{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.slugrow span{padding:0 0 0 12px;color:var(--pmuted);font-size:14px;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.slugrow input{border:0!important;min-height:46px;padding:0 12px 0 2px!important;flex:1;min-width:0}
+.pubmsg{padding:48px 0;color:var(--muted);font-size:17px;line-height:1.5}
+.btn.danger{background:#fff;color:#B4232F;border:1px solid #F0C8CC}
 </style>
 </head>
 <body>
 
 <!-- ============ LOGIN ============ -->
-<section id="login">
-  <form class="box" id="loginForm">
+<section id="login" class="hide">
+  <form class="box" id="loginForm" novalidate>
     <div class="mark">Digital Carmelo · Suite Potenciadora</div>
     <h1>Galería de Fotos</h1>
-    <p>Tu portal para vender fotos de actos, comuniones, partidos y eventos. Entrá a tu panel.</p>
-    <div class="field"><label for="lu">Email</label><input id="lu" value="estudio.aurora@gmail.com"></div>
-    <div class="field"><label for="lp">Contraseña</label><input id="lp" type="password" value="demo1234"></div>
-    <button class="btn" type="submit">Entrar a mi panel</button>
-    <button class="btn" type="button" id="asFamily" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);margin-top:10px">Ver lo que ve la familia</button>
-    <small>Demo: ya tiene un usuario de ejemplo cargado.</small>
+    <p>Tu portal para vender fotos de actos, comuniones, partidos y eventos. Entrá con tu cuenta de Digital Carmelo.</p>
+    <div class="field"><label for="lu">Email</label><input id="lu" type="email" autocomplete="email" inputmode="email" required></div>
+    <div class="field"><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required></div>
+    <p class="lerr" id="loginErr" role="alert"></p>
+    <button class="btn" type="submit" id="loginBtn">Entrar a mi panel</button>
+    <div class="llinks"><a id="lForgot" target="_blank" rel="noopener">Olvidé mi contraseña</a><a id="lRegister" target="_blank" rel="noopener">Crear mi cuenta</a></div>
     <p class="dcfirma">Desarrollado por <a href="https://www.instagram.com/filmarte_audiovisuales/" target="_blank" rel="noopener">Filmarte Audiovisuales</a> · <a href="https://digitalcarmelo.com/" target="_blank" rel="noopener">Digital Carmelo</a> ♥ · by Caro Castro<br>Todos los derechos reservados · Prohibida su venta y su redistribución</p>
   </form>
+</section>
+
+<!-- ============ ESPERA / SIN ACCESO / PRIMER INGRESO ============ -->
+<section id="gate">
+  <div class="box" id="gateBox"><div class="mark">Digital Carmelo · Suite Potenciadora</div><h1>Galería de Fotos</h1><p>Cargando…</p></div>
 </section>
 
 <!-- ============ PANEL ============ -->
@@ -334,14 +350,14 @@ input,select{font:inherit;color:inherit}
       <button data-t="marca" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21c-1.5 0-2-1-2-2s1-2 2-2h1.5a3 3 0 0 0 3-3"/></svg><span>Mi marca</span></button>
       <button data-t="cobro" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>Cobro</span></button>
     </nav>
-    <p class="demo-note">Versión de prueba con datos de ejemplo. No se sube ninguna foto a internet.</p>
+    <p class="demo-note" id="acctNote"></p>
   </aside>
   <div class="appmain">
-  <header class="apphead"><div class="who"><span class="ini" id="whoIni">EA</span><div><b id="who">Estudio Aurora</b><small id="whoSub">Galería de Fotos · Mis páginas</small></div></div><div class="headbtns"><button class="btn gold" id="asFam2">Ver como familia</button><button class="btn soft" id="toLogin">Salir</button></div></header>
+  <header class="apphead"><div class="who"><span class="ini" id="whoIni">EA</span><div><b id="who">Estudio Aurora</b><small id="whoSub">Galería de Fotos · Mis páginas</small><small class="savest" id="saveSt" role="status"></small></div></div><div class="headbtns"><button class="btn gold" id="asFam2">Ver mi página</button><button class="btn soft" id="toLogin">Salir</button></div></header>
 
   <!-- Colegios -->
   <main class="pmain" id="tColegios">
-    <div class="hero"><div><h1 id="heroHi">Hola, Estudio Aurora</h1><p id="heroTxt"></p><div class="meter" id="meter"></div></div><button class="btn gold" id="heroGo">Ver pedidos</button></div>
+    <div class="hero"><div><h1 id="heroHi">Hola</h1><p id="heroTxt"></p><div class="meter" id="meter"></div></div><button class="btn gold" id="heroGo">Ver pedidos</button></div>
     <div id="gAlert"></div>
     <h2 class="sech">Tus páginas</h2>
     <p class="lead">Una página por colegio, club, parroquia o evento, cada una con su link para compartir.</p>
@@ -360,7 +376,7 @@ input,select{font:inherit;color:inherit}
       </div>
       <button class="btn navyb" id="nsAdd" style="margin-top:14px">Agregar página</button>
     </div>
-    <p class="note">Las vistas previas se guardan 2 años. Te avisamos antes de que se borre lo más viejo.</p>
+    <p class="note">Cada álbum queda online 60 días y lo podés extender. Antes de que venza, descargá su archivo y lo reactivás cuando quieras.</p>
   </main>
 
   <!-- Detalle colegio -->
@@ -372,15 +388,15 @@ input,select{font:inherit;color:inherit}
     <div id="sAlert"></div>
     <div class="rowbtns" style="justify-content:flex-start;margin-top:12px">
       <button class="btn gold" id="sPublish">Publicar cambios</button>
-      <button class="btn soft" id="sView">Ver página publicada</button>
+      <button class="btn soft" id="sView">Ver página publicada</button><button class="btn soft" id="sCopy">Copiar link</button>
     </div>
     <div class="pcard">
       <h2>Sumar un álbum</h2>
       <p class="s">Elegí la carpeta entera con las fotos ya editadas (500, 1.000, las que sean). La app las achica y les pone tu marca de agua en tu compu, antes de subirlas: los originales nunca salen de tu compu.</p>
-      <div class="field"><label for="naTitle" id="naTitleL">Nombre del álbum</label><input id="naTitle" value="Acto del Día de la Tradición"></div>
+      <div class="field"><label for="naTitle" id="naTitleL">Nombre del álbum</label><input id="naTitle"></div>
       <div class="grid2">
-        <div class="field"><label for="naTurno" id="naTurnoL">Detalle (opcional)</label><input id="naTurno" value="Turno tarde"></div>
-        <div class="field"><label for="naYear">Año</label><input id="naYear" value="2026" class="tab-num"></div>
+        <div class="field"><label for="naTurno" id="naTurnoL">Detalle (opcional)</label><input id="naTurno"></div>
+        <div class="field"><label for="naYear">Año</label><input id="naYear" class="tab-num" inputmode="numeric"></div>
       </div>
       <p class="note">Cada álbum queda online <b>60 días</b> y lo podés extender. Las fotos se numeran en el orden de tus archivos, así encontrás el original fácil cuando llega un pedido.</p>
       <label class="drop" for="naFiles"><div><b>Elegir las fotos del álbum</b><br><span>JPG o PNG · podés elegir la carpeta entera</span></div></label>
@@ -388,16 +404,9 @@ input,select{font:inherit;color:inherit}
       <div class="reactbox"><button class="btn soft" id="reBtn" type="button">Reactivar un muestrario guardado</button><input type="file" id="reFile" accept=".dcmuestra" class="hide"><p class="note">¿Una familia te pide fotos de un álbum que ya venció? Elegí su archivo <b>.dcmuestra</b> y vuelve a estar online 60 días, con la misma numeración y el mismo link.</p></div>
       <div class="prog" id="prog"><i></i></div>
       <p class="note" id="progTxt"></p>
-      <p class="note">Las familias tienen 30 días para pedir; después el álbum pasa al archivo y se sigue viendo.</p>
-    </div>
+          </div>
     <div class="pcard"><h2>Álbumes de esta página</h2><div id="actList" style="margin-top:6px"></div></div>
 
-    <div class="pcard hide">
-      <h2>Recuerdo escolar</h2>
-      <p class="s">Cargás la lista del curso y las fotos individuales: la app arma sola la lámina de cada chico, con la foto de grado y su foto con nombre.</p>
-      <div id="cursoList" style="margin-top:6px"></div>
-      <button class="btn soft" id="addCurso" style="margin-top:12px">+ Agregar curso de ejemplo</button>
-    </div>
   </main>
 
   <!-- Pedidos -->
@@ -437,7 +446,8 @@ input,select{font:inherit;color:inherit}
     <h1>Mi marca</h1>
     <p class="lead">Así se ven tus páginas. Los cambios se aplican a todas.</p>
     <div class="pcard">
-      <div class="field"><label for="mName">Nombre del estudio</label><input id="mName"></div>
+      <div class="field"><label for="mName">Nombre del estudio</label><input id="mName" maxlength="60"></div>
+      <div class="field"><label for="mSlug">Dirección de tus páginas</label><div class="slugrow"><span id="mSlugPre"></span><input id="mSlug" maxlength="60" autocapitalize="off" spellcheck="false"></div><p class="note" id="mSlugNote">Si la cambiás, los links que ya compartiste dejan de funcionar.</p><button class="btn soft hide" id="mSlugSave" type="button">Guardar dirección</button></div>
       <div class="field"><span class="flabel">Logo</span><label for="mLogo" class="btn soft">Subir logo</label><input id="mLogo" type="file" accept="image/*" class="hide"></div>
       <div class="grid2">
         <div class="field"><span class="flabel">Color principal</span><div class="colorrow"><input type="color" id="mColor"><code id="mColorT"></code></div></div>
@@ -446,7 +456,7 @@ input,select{font:inherit;color:inherit}
       <div class="field"><label for="mWm">Texto de la marca de agua</label><input id="mWm"></div>
       <div class="field"><label for="mWmL">Intensidad de la marca de agua</label><select id="mWmL"><option value="suave">Suave · se ve más la foto</option><option value="media">Media · recomendada</option><option value="fuerte">Fuerte · máxima protección</option></select></div>
       <img id="wmPrev" alt="Vista previa de la marca de agua" style="width:100%;max-width:360px;border-radius:8px;margin-top:12px;display:block">
-      <p class="note">Así ven las familias tus fotos. Aun en "Suave", la foto sale chica y con marca: nunca se publica el original.</p>
+      <p class="note">Así ven las familias tus fotos. Aun en "Suave", la foto sale chica y con marca: nunca se publica el original. La marca de agua se pone al subir cada álbum: si la cambiás, se aplica a los álbumes que subas desde ahora.</p>
       <div class="field"><label for="mWa">WhatsApp donde te llegan los pedidos</label><input id="mWa" inputmode="tel"></div>
     </div>
   </main>
@@ -469,11 +479,10 @@ input,select{font:inherit;color:inherit}
 
 <!-- ============ PÁGINA PÚBLICA ============ -->
 <section id="pub" class="hide">
-  <div class="backpill"><span>Demo · Así lo ve la familia</span><div class="bpbtns"><button class="bpgo" id="toPanel">← Panel del fotógrafo</button><button class="bpout" id="toLogin2">Salir</button></div></div>
-  <div class="wrap"><header class="top"><span class="mono" id="pMono"></span><span id="pStudio"></span></header></div>
+    <div class="wrap"><header class="top"><span class="mono" id="pMono"></span><span id="pStudio"></span></header></div>
   <main id="vSchool" class="wrap">
     <section class="phero"><h1 id="pSchool"></h1><p id="pHeroTxt"></p></section>
-    <div class="ptabs2" id="pTabs"><button data-s="actos" aria-pressed="true">Actos escolares</button><button data-s="rec" aria-pressed="false">Recuerdo escolar</button></div>
+    <div class="ptabs2 hide" id="pTabs"></div>
     <div id="pActs"></div>
   </main>
   <main id="vAct" class="wrap hide">
@@ -497,6 +506,7 @@ input,select{font:inherit;color:inherit}
 <div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -505,49 +515,47 @@ const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 const NAMES=['Mateo Suárez','Valentina Ríos','Benjamín Ortiz','Catalina Gómez','Joaquín Pereyra','Martina López','Thiago Fernández','Sofía Acosta','Lautaro Benítez','Emma Molina','Santino Ruiz','Olivia Castro'];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
 
+/* ---------- configuración ---------- */
+const CFG=Object.assign({
+  url:'https://rkkulnehklzqqmffvaqz.supabase.co',
+  key:'sb_publishable_tKfKztMCb7iwDEIUdrgszA_qzPSPLZo',
+  product:'galeria-fotos',
+  appUrl:'https://galeria.digitalcarmelo.com',
+  suite:'https://suite.digitalcarmelo.com/',
+  bucket:'galeria-fotos',
+  dcWa:'5491176508119'
+},window.GALERIA_CONFIG||{});
+const SB=window.__GAL_TEST_CLIENT__||window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const ALLOWED=new Set(['product_full','bundle_full','suite_full','trial_active']);
+
 /* ---------- estado ---------- */
-const S={wmLevel:'media',
-  studio:'Estudio Aurora',logo:null,color:'#1E5B4F',bg:'#F4F6F8',wm:'VISTA PREVIA',wa:'11 2345 6789',alias:'estudio.aurora.fotos',cobro:'alias',
+const DEF={wmLevel:'media',studio:'Mi estudio',logo:null,color:'#1E5B4F',bg:'#F4F6F8',wm:'VISTA PREVIA',wa:'',alias:'',cobro:'wa',
   dig:[{name:'Foto digital suelta',qty:1,price:3500},{name:'Pack 5 fotos digitales',qty:5,price:14000}],
-  ext:[{name:'Foto impresa 15×21',price:4500},{name:'Foto impresa 20×30',price:7500},{name:'Cuadro 20×30 con marco',price:18000}],
-  recPrice:18000,limit:5000,
-  schools:[],orders:[],ofilter:'todos',printPick:{},cur:null,pubSchool:null,act:null,filter:'',sel:new Map(),extras:{},vi:0,visible:[]
-};
-let uid=1;const nid=()=>'x'+(uid++);
+  ext:[{name:'Foto impresa 15×21',price:4500},{name:'Foto impresa 20×30',price:7500}],limit:5000};
+const S=Object.assign(JSON.parse(JSON.stringify(DEF)),{recPrice:0,
+  schools:[],orders:[],ofilter:'todos',printPick:{},cur:null,pubSchool:null,act:null,filter:'',sel:new Map(),extras:{},vi:0,visible:[],
+  uid:null,email:'',slugE:'',seq:1000,mode:'panel',ownerId:null});
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const DAY=864e5,ONLINE_DAYS=60,EXT_DAYS=30,WARN_DAYS=7;
-// left = días que le quedan online (negativo: ya venció y se borró del servidor).
-function mkAct(title,turno,year,date,count,seed,left){return{id:nid(),title,turno,year,date,count,seed,until:Date.now()+(left??ONLINE_DAYS)*DAY,raw:null,photos:null,custom:false,files:null}}
 const daysLeft=a=>Math.ceil((a.until-Date.now())/DAY);
 const isOnline=a=>daysLeft(a)>0;
-const nFotos=a=>a.restored?a.photos.length:(a.custom?a.raw.length:a.count);
+const nFotos=a=>(a.photos||[]).length;
 const fotosOnline=()=>S.schools.reduce((t,s)=>t+s.acts.filter(isOnline).reduce((u,a)=>u+nFotos(a),0),0);
 const fdate=ms=>new Date(ms).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
-const fileOf=(a,i)=>(a.files&&a.files[i-1])||('DSC_'+String(4000+a.seed+i).padStart(4,'0')+'.jpg');
+const fileOf=(a,i)=>(a.files&&a.files[i-1])||('foto '+String(i).padStart(3,'0'));
 const nfmt=n=>n.toLocaleString('es-AR');
+/* rutas de las fotos en el bucket: {dueño}/{álbum}/p{n}.jpg (vista previa) y t{n}.jpg (miniatura) */
+const photoPath=(owner,aid,n,kind)=>owner+'/'+aid+'/'+kind+n+'.jpg';
+function pubUrl(path,v){const u=SB.storage.from(CFG.bucket).getPublicUrl(path).data.publicUrl;return v&&!u.startsWith('data:')&&!u.startsWith('blob:')?u+(u.includes('?')?'&':'?')+'v='+v:u;}
+function hydrateAct(a,owner){a.cloud=true;(a.photos||[]).forEach(p=>{p.names=p.names||[];p.prev=pubUrl(photoPath(owner,a.id,p.id,'p'),a.v);p.th=pubUrl(photoPath(owner,a.id,p.id,'t'),a.v);});return a;}
 const TYPES={
   escolar:{label:'Colegio',album:'Acto del Día de la Tradición',det:'Turno o grado (opcional)',detV:'Turno tarde',hero:'Elegí el acto, mirá las fotos y armá tu pedido.',who:'Nombre del alumno',whoM:'Alumno',g:'Grado, sala o curso y turno',gPh:'Ej: 4.º grado B · turno mañana',gReq:true,foot:'Fotografía escolar'},
   deporte:{label:'Club o deporte',album:'Torneo de verano · fecha 4',det:'Categoría (opcional)',detV:'Categoría 2017',hero:'Elegí el partido, mirá las fotos y armá tu pedido.',who:'Nombre del jugador',whoM:'Jugador',g:'Categoría o equipo',gPh:'Ej: Categoría 2017',gReq:false,foot:'Fotografía deportiva'},
   comunion:{label:'Parroquia',album:'Primera comunión',det:'Grupo o fecha (opcional)',detV:'Grupo de los sábados',hero:'Elegí la celebración, mirá las fotos y armá tu pedido.',who:'Nombre de quien sale en las fotos',whoM:'Nombre',g:'Grupo o catequesis (opcional)',gPh:'Ej: Grupo de los sábados',gReq:false,foot:'Fotografía de comuniones y bautismos'},
   evento:{label:'Evento',album:'Fiesta de fin de año',det:'Detalle (opcional)',detV:'',hero:'Elegí el álbum, mirá las fotos y armá tu pedido.',who:'Nombre de quien sale en las fotos',whoM:'Nombre',g:'Detalle (opcional)',gPh:'Ej: Mesa 4',gReq:false,foot:'Fotografía de eventos'}};
-S.schools=[
-  {id:nid(),type:'escolar',name:'Escuela N.º 3 José de San Martín',loc:'Moreno',acts:[
-    mkAct('Acto 25 de Mayo','Turno mañana','2026','23 de mayo',20,100,41),
-    mkAct('Promesa a la Bandera','4.º grado','2026','20 de junio',16,300,5),
-    mkAct('Acto 25 de Mayo','Turno mañana','2025','23 de mayo de 2025',12,700,-230)]},
-  {id:nid(),type:'deporte',name:'Club Social Paso del Rey · Baby fútbol',loc:'Paso del Rey',acts:[
-    mkAct('Torneo de verano · fecha 3','Categoría 2017','2026','15 de noviembre',18,900,52)]},
-  {id:nid(),type:'comunion',name:'Parroquia San José · Comuniones',loc:'Moreno',acts:[
-    mkAct('Primera comunión','Grupo de los sábados','2026','8 de noviembre',14,1100,46)]},
-  {id:nid(),type:'escolar',name:'Colegio Nuestra Señora del Valle',loc:'Paso del Rey',acts:[
-    mkAct('Muestra de arte','Nivel inicial','2026','14 de noviembre',14,500,50)]}
-];
 const PRESETS={xv:{label:'XV o book',secs:[['Gigantografía',3],['Numeración de mesas',2],['Libro de firmas',20]]},boda:{label:'Boda',secs:[['Gigantografía',3],['Cuadro principal',1],['Libro de firmas',20],['Álbum',60]]},comu:{label:'Comunión',secs:[['Cuadro',1],['Estampitas',2]]}};
 const preset=k=>PRESETS[k].secs.map(([name,max])=>({name,max}));
-{const book=mkAct('Book de fotos','','2026','20 de noviembre',24,1300,55);book.secs=preset('xv');
- S.schools.push({id:nid(),type:'evento',name:'XV de Martina',loc:'Moreno',acts:[book]});}
-const mkCurso=(name,turno,year,teacher,kids,seed)=>({id:nid(),name,turno,year,teacher,kids,seed,cache:null});
-S.schools.forEach(s=>s.cursos=[]);
-S.schools.forEach(s=>{s.published=s.acts.map(a=>a.id);s.pubC=s.cursos.map(c=>c.id);});
+const mkCurso=()=>null;
 
 /* ---------- fotos de ejemplo ---------- */
 function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
@@ -577,7 +585,7 @@ function makeSample(seed,land){
   g=ctx.createRadialGradient(W*.3,H*.2,10,W*.3,H*.2,W);g.addColorStop(0,'rgba(255,250,235,.18)');g.addColorStop(1,'rgba(0,0,0,.12)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   return{canvas:c,names:[...new Set(names)],land};
 }
-function watermark(src,maxSide){
+function watermark(src,maxSide,asCanvas){
   const k=Math.min(1,maxSide/Math.max(src.width,src.height)),W=Math.round(src.width*k),H=Math.round(src.height*k);
   const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');ctx.drawImage(src,0,0,W,H);
   const L={suave:{a:.34,sy:2.7,b:.4,cross:0},media:{a:.44,sy:2.1,b:.5,cross:.18},fuerte:{a:.5,sy:1.75,b:.55,cross:.28}}[S.wmLevel]||{a:.44,sy:2.1,b:.5,cross:.18};
@@ -589,29 +597,145 @@ function watermark(src,maxSide){
   for(let yy=-H*1.2+stepY/2;yy<H*1.2;yy+=stepY){for(let xx=-W*1.2;xx<W*1.4;xx+=stepX*.9)ctx.fillText(t2,xx,yy);}
   ctx.restore();ctx.save();ctx.translate(W/2,H/2);ctx.rotate(Math.PI/6);ctx.font='800 '+Math.round(fs*.7)+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,'+L.cross+')';
   if(L.cross)for(let yy=-H;yy<H;yy+=stepY*1.3){for(let xx=-W*1.3;xx<W*1.3;xx+=stepX*1.1)ctx.fillText(t1,xx,yy);}ctx.restore();
-  return c.toDataURL('image/jpeg',.72);
+  return asCanvas?c:c.toDataURL('image/jpeg',.72);
 }
-function thumb(src,maxSide){
+function thumb(src,maxSide,asCanvas){
   const k=Math.min(1,maxSide/Math.max(src.width,src.height));const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);
   const ctx=c.getContext('2d');ctx.drawImage(src,0,0,c.width,c.height);const fs=Math.round(c.width/11);ctx.font='800 '+fs+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,.5)';ctx.textAlign='center';
   ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(-Math.PI/7);for(let yy=-c.height;yy<c.height;yy+=fs*2.2)ctx.fillText(S.wm.toUpperCase(),0,yy);ctx.restore();
-  return c.toDataURL('image/jpeg',.7);
+  return asCanvas?c:c.toDataURL('image/jpeg',.7);
 }
-function ensureRaw(a){if(!a.raw){a.raw=[];for(let i=0;i<a.count;i++)a.raw.push(makeSample(a.seed+i,i%5===2));}}
-function ensurePhotos(a){if(a.photos)return;ensureRaw(a);a.photos=a.raw.map((p,i)=>({id:i+1,names:p.names,w:p.canvas.width,h:p.canvas.height,prev:watermark(p.canvas,1100),th:thumb(p.canvas,420)}));}
-function cover(a){if(a._cov)return a._cov;if(a.restored){a._cov=a.photos[0].th;}else if(a.custom){a._cov=thumb(a.raw[0].canvas,300);}else{a._cov=thumb(makeSample(a.seed+1,true).canvas,300);}return a._cov;}
-function resetImages(){S.schools.forEach(s=>{s.acts.forEach(a=>{if(a.restored)return;a.photos=null;a._cov=null;});(s.cursos||[]).forEach(c=>{if(c.cache)c.cache.items=null;c._cov=null;});});}
+function ensureRaw(a){a.raw=a.raw||[];}
+function ensurePhotos(a){if(!a.cloud)hydrateAct(a,S.mode==='panel'?S.uid:S.ownerId);}
+function cover(a){return a.photos&&a.photos[0]?a.photos[0].th:'';}
+function resetImages(){}
+
+/* ---------- guardar en la nube ---------- */
+const actData=a=>({id:a.id,title:a.title,turno:a.turno||'',year:a.year||'',date:a.date||'',until:a.until,v:a.v||0,files:a.files||[],photos:(a.photos||[]).map(p=>({id:p.id,w:p.w,h:p.h})),secs:a.secs||null});
+function estudioData(){return{studio:S.studio,logo:S.logo,color:S.color,bg:S.bg,wm:S.wm,wmLevel:S.wmLevel,wa:S.wa,alias:S.alias,cobro:S.cobro,dig:S.dig,ext:S.ext,limit:S.limit,seq:S.seq,
+  schools:S.schools.map(s=>({id:s.id,type:s.type,name:s.name,loc:s.loc||'',slug:s.slug,published:s.published,acts:s.acts.map(actData)}))};}
+function publicData(){return{studio:S.studio,logo:S.logo,color:S.color,bg:S.bg,wa:S.wa,alias:S.alias,cobro:S.cobro,dig:S.dig,ext:S.ext,
+  pages:S.schools.map(s=>({id:s.id,type:s.type,name:s.name,loc:s.loc||'',slug:s.slug,acts:s.acts.filter(a=>s.published.includes(a.id)).map(a=>{const d=actData(a);delete d.files;return d;})}))};}
+let saveT=null,saving=false,pending=false,pubPending=false;
+function setSave(t,err){const e=$('#saveSt');if(e){e.textContent=t;e.classList.toggle('err',!!err);}}
+function persist(withPublic){pending=true;if(withPublic)pubPending=true;setSave('Guardando…');clearTimeout(saveT);saveT=setTimeout(flush,700);}
+async function flush(){
+  if(saving){clearTimeout(saveT);saveT=setTimeout(flush,400);return;}
+  if(!pending)return;saving=true;pending=false;const doPub=pubPending;pubPending=false;
+  try{
+    const {error}=await SB.from('galeria_estudios').update({datos:estudioData()}).eq('user_id',S.uid);if(error)throw error;
+    if(doPub){const {error:e2}=await SB.from('galeria_publicas').upsert({user_id:S.uid,slug:S.slugE,datos:publicData()},{onConflict:'user_id'});if(e2)throw e2;}
+    setSave(pending?'Guardando…':'Todo guardado ✓');
+  }catch(err){console.error(err);pending=true;if(doPub)pubPending=true;
+    setSave(isDenied(err)?'Tu acceso venció: no se pueden guardar cambios.':'No se pudo guardar. Revisá la conexión; reintentamos solo.',true);
+    if(!isDenied(err)){clearTimeout(saveT);saveT=setTimeout(flush,5000);}}
+  finally{saving=false;}
+}
+const isDenied=e=>e&&(e.code==='42501'||/row-level security|permission/i.test(e.message||''));
+window.addEventListener('beforeunload',e=>{if(pending||saving||uploading){e.preventDefault();e.returnValue='';}});
+let uploading=false;
+const blobOf=(c,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('No se pudo preparar la foto')),'image/jpeg',q));
+async function putFile(path,blob){
+  for(let i=0;i<3;i++){const {error}=await SB.storage.from(CFG.bucket).upload(path,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(!error)return;if(isDenied(error)||i===2)throw error;await new Promise(r=>setTimeout(r,800*(i+1)));}
+}
+async function removeFiles(paths){for(let i=0;i<paths.length;i+=100){const {error}=await SB.storage.from(CFG.bucket).remove(paths.slice(i,i+100));if(error)console.error(error);}}
+const albumPaths=a=>(a.photos||[]).flatMap(p=>[photoPath(S.uid,a.id,p.id,'p'),photoPath(S.uid,a.id,p.id,'t')]);
+/* corre una lista de tareas de a pocas por vez */
+async function pool(items,n,fn){let i=0;const run=async()=>{while(i<items.length){const k=i++;await fn(items[k],k);}};await Promise.all(Array.from({length:Math.min(n,items.length)},run));}
+
+/* ---------- dirección de las páginas ---------- */
+function baseUrl(){const o=location.origin;return /^https?:/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname)?o:CFG.appUrl;}
+const linkOf=s=>baseUrl().replace(/^https?:\/\//,'')+'/'+S.slugE+'/'+s.slug;
+const hrefOf=s=>baseUrl()+'/'+S.slugE+'/'+s.slug;
+function uniqueSlug(base,taken){let b=slug(base)||'pagina';if(b.length<3)b=(b+'-fotos').slice(0,60);let c=b,i=2;while(taken.includes(c))c=b+'-'+(i++);return c;}
+
+/* ---------- ingreso y acceso ---------- */
+function show(id){['#login','#gate','#panel','#pub'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0);}
+function gate(html){$('#gateBox').innerHTML='<div class="mark">Digital Carmelo · Suite Potenciadora</div><h1>Galería de Fotos</h1>'+html;show('#gate');}
+const dcWaLink=t=>'https://wa.me/'+CFG.dcWa+'?text='+encodeURIComponent(t);
+$('#lForgot').href=CFG.suite+'cuenta/restablecer';$('#lRegister').href=CFG.suite;
+$('#loginForm').onsubmit=async e=>{
+  e.preventDefault();const em=$('#lu').value.trim(),pw=$('#lp').value;$('#loginErr').textContent='';
+  if(!em||!pw){$('#loginErr').textContent='Completá tu email y tu contraseña.';return;}
+  const b=$('#loginBtn');b.disabled=true;b.textContent='Entrando…';
+  const {data,error}=await SB.auth.signInWithPassword({email:em,password:pw});
+  b.disabled=false;b.textContent='Entrar a mi panel';
+  if(error){$('#loginErr').textContent=/confirm/i.test(error.message)?'Primero confirmá tu email con el link que te mandamos.':'El email o la contraseña no coinciden. Probá de nuevo.';return;}
+  startPanel(data.session);
+};
+async function accessRow(){const {data,error}=await SB.rpc('get_my_product_access_v2',{p_product_slug:CFG.product});if(error)throw error;return Array.isArray(data)?data[0]:data;}
+async function startPanel(session){
+  if(!session){show('#login');return;}
+  S.uid=session.user.id;S.email=session.user.email||'';
+  gate('<p>Revisando tu acceso…</p>');
+  let row;
+  try{row=await accessRow();
+    if(row&&row.access_state==='trial_available'&&!row.can_access){const {error}=await SB.rpc('start_my_product_trial',{p_product_slug:CFG.product});if(error)throw error;row=await accessRow();}
+  }catch(err){console.error(err);gate('<p>No pudimos revisar tu acceso. Revisá tu conexión y volvé a intentar.</p><button class="btn gold" id="gRetry">Volver a intentar</button><button class="btn ghostw" id="gOut">Salir</button>');$('#gRetry').onclick=()=>location.reload();$('#gOut').onclick=logout;return;}
+  if(!row||!row.can_access||!ALLOWED.has(row.access_state)){
+    const venc=/^trial_(expired|used|revoked)$/.test(row&&row.access_state||'');
+    gate('<p>'+(venc?'Terminó tu prueba de 30 días de la Galería de Fotos.':'Tu cuenta todavía no tiene la Galería de Fotos.')+' Escribinos y te la activamos. Tus páginas y fotos quedan guardadas.</p><a class="btn gold" target="_blank" rel="noopener" href="'+dcWaLink('Hola Digital Carmelo 👋 Quiero seguir usando la Galería de Fotos. Mi cuenta es '+S.email)+'">Escribir a Digital Carmelo</a><button class="btn ghostw" id="gOut">Salir</button>');
+    $('#gOut').onclick=logout;return;}
+  S.access=row;
+  const {data,error}=await SB.from('galeria_estudios').select('user_id,slug,datos').eq('user_id',S.uid).maybeSingle();
+  if(error){console.error(error);gate('<p>No pudimos cargar tus datos. Revisá tu conexión y volvé a intentar.</p><button class="btn gold" id="gRetry">Volver a intentar</button>');$('#gRetry').onclick=()=>location.reload();return;}
+  if(!data){onboarding();return;}
+  loadEstudio(data);enterPanel();
+}
+function onboarding(){
+  gate('<p>¡Bienvenido! Antes de empezar, contanos dos datos. Los podés cambiar cuando quieras en "Mi marca".</p><form id="obF"><div class="field"><label for="obName">Nombre de tu estudio</label><input id="obName" required maxlength="60" placeholder="Ej: Estudio Aurora"></div><div class="field"><label for="obWa">WhatsApp donde te llegan los pedidos</label><input id="obWa" required inputmode="tel" placeholder="Ej: 11 2345 6789"></div><p class="lerr" id="obErr" role="alert"></p><button class="btn gold" type="submit" id="obGo">Crear mi galería</button></form>');
+  $('#obF').onsubmit=async e=>{e.preventDefault();const name=$('#obName').value.trim(),wa=$('#obWa').value.trim();if(!name||!wa){$('#obErr').textContent='Completá los dos datos.';return;}
+    const b=$('#obGo');b.disabled=true;b.textContent='Creando…';
+    Object.assign(S,JSON.parse(JSON.stringify(DEF)),{studio:name,wa,schools:[],seq:1000});
+    let base=slug(name)||'mi-estudio';if(base.length<3)base=(base+'-fotos').slice(0,60);
+    for(let i=0;i<8;i++){const sl=i?base.slice(0,55)+'-'+(i+1):base;
+      const {error}=await SB.from('galeria_estudios').insert({user_id:S.uid,slug:sl,datos:estudioData()});
+      if(!error){S.slugE=sl;await SB.from('galeria_publicas').upsert({user_id:S.uid,slug:sl,datos:publicData()},{onConflict:'user_id'});enterPanel();toast('¡Listo! Creá tu primera página.');return;}
+      if(error.code!=='23505'){console.error(error);$('#obErr').textContent=isDenied(error)?'Tu cuenta no tiene acceso a la Galería.':'No pudimos crear tu galería. Probá de nuevo.';b.disabled=false;b.textContent='Crear mi galería';return;}}
+    $('#obErr').textContent='Probá con otro nombre de estudio.';b.disabled=false;b.textContent='Crear mi galería';};
+}
+function loadEstudio(row){
+  const d=row.datos||{};S.slugE=row.slug;
+  Object.keys(DEF).forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k];});S.logo=d.logo||null;S.seq=d.seq||1000;
+  S.schools=(d.schools||[]).map(s=>({id:s.id,type:s.type||'evento',name:s.name,loc:s.loc||'',slug:s.slug||slug(s.name),published:s.published||[],cursos:[],pubC:[],acts:(s.acts||[]).map(a=>hydrateAct(Object.assign({},a),S.uid))}));
+}
+function enterPanel(){
+  S.mode='panel';show('#panel');
+  const a=S.access||{},t=a.access_state==='trial_active'?'Prueba gratis activa':'Acceso activo';
+  $('#acctNote').textContent=t+' · '+S.email;
+  setSave('Todo guardado ✓');tab('colegios');loadOrders();
+  clearInterval(window._ordT);window._ordT=setInterval(()=>{if(!document.hidden&&S.mode==='panel')loadOrders(true);},60000);
+}
+async function logout(){try{await flush();}catch(_){}await SB.auth.signOut();location.reload();}
+SB.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_OUT'&&S.mode==='panel'&&S.uid)location.reload();if(session&&S.uid&&session.user.id!==S.uid)location.reload();});
+
+/* ---------- pedidos guardados ---------- */
+const findAct=id=>{for(const s of S.schools)for(const a of s.acts)if(a.id===id)return a;return null;};
+function ghostAct(id,title){return{id,title:title||'Álbum borrado',turno:'',year:'',photos:[],files:[]};}
+function rowToOrder(r){
+  const d=r.datos||{},al=d.albums||{},act=id=>findAct(id)||ghostAct(id,al[id]),page=S.schools.find(s=>s.id===d.pageId)||{name:d.pageName||''};
+  const o={dbid:r.id,id:r.codigo,kind:r.tipo==='seleccion'?'sel':undefined,status:r.estado,page,kid:d.kid||'',grade:d.grade||'',adult:d.adult||'',wa:d.wa||'',total:d.total||0,manual:!!d.manual,
+    date:new Date(r.created_at).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}),
+    items:(d.items||[]).map(([aid,n])=>({act:act(aid),idx:n})),prints:(d.prints||[]).map(([name,aid,n])=>({name,act:act(aid),idx:n})),lab:false};
+  if(o.kind==='sel'){const a=act(d.albumId);o.secs=d.secs||[];o.items=[...new Set(o.secs.flatMap(x=>x.idx))].map(n=>({act:a,idx:n}));}
+  return o;
+}
+async function loadOrders(quiet){
+  const {data,error}=await SB.from('galeria_pedidos').select('id,codigo,tipo,estado,datos,created_at').order('created_at',{ascending:false}).limit(300);
+  if(error){console.error(error);if(!quiet)toast('No pudimos cargar los pedidos.');return;}
+  S.orders=(data||[]).map(rowToOrder);updateBadge();if(S.curTab==='pedidos'&&!$('#tPedidos').classList.contains('hide')&&!sheet.classList.contains('show'))renderOrders();
+  if(S.curTab==='colegios'&&!S.cur)renderSchools();
+}
+async function setOrderStatus(o,st){const prev=o.status;o.status=st;renderOrders();const {error}=await SB.from('galeria_pedidos').update({estado:st}).eq('id',o.dbid);if(error){o.status=prev;renderOrders();toast('No se pudo guardar el cambio. Probá de nuevo.');}}
+const newCode=pre=>pre+'-'+(Date.now()%1e8).toString(36).toUpperCase();
 
 /* ---------- PANEL ---------- */
-$('#asFamily').onclick=async()=>{try{await document.fonts.load('700 40px "Kalam"');}catch(_){}$('#login').classList.add('hide');openPublic(S.schools[0]);};
-$('#loginForm').onsubmit=async e=>{e.preventDefault();try{await document.fonts.load('700 40px "Kalam"');}catch(_){}$('#login').classList.add('hide');$('#panel').classList.remove('hide');tab(S.curTab||'colegios');};
 const TABS={colegios:'#tColegios',pedidos:'#tPedidos',productos:'#tProductos',marca:'#tMarca',cobro:'#tCobro'};
 function tab(t){document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));
   ['#tColegios','#tSchool','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$(TABS[t]).classList.remove('hide');S.curTab=t;
   $('#whoSub').textContent='Galería de Fotos · '+{colegios:'Mis páginas',pedidos:'Pedidos',productos:'Productos y precios',marca:'Mi marca',cobro:'Cobro'}[t];syncWho();if(t!=='colegios')S.cur=null;
   if(t==='colegios'){S.cur=null;renderSchools();}if(t==='pedidos')renderOrders();if(t==='productos')renderProducts();if(t==='marca')fillMarca();if(t==='cobro')fillCobro();window.scrollTo(0,0);}
 document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-const linkOf=s=>'site.digitalcarmelo.com/'+slug(S.studio)+'/'+slug(s.name);
 const isDirty=s=>s.acts.map(a=>a.id).join()!==s.published.join()||s.cursos.map(c=>c.id).join()!==s.pubC.join();
 function syncWho(){$('#who').textContent=S.studio;const i=$('#whoIni');if(S.logo){i.innerHTML='<img alt="">';i.querySelector('img').src=S.logo;}else i.textContent=S.studio.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');}
 $('#heroGo').onclick=()=>tab('pedidos');
@@ -630,11 +754,11 @@ function renderSchools(){
     d.querySelector('[data-a=open]').onclick=()=>openSchool(s);d.querySelector('[data-a=view]').onclick=()=>openPublic(s);box.appendChild(d);
   });
 }
-$('#nsAdd').onclick=()=>{const n=$('#nsName').value.trim();if(!n){$('#nsName').focus();return;}const s={id:nid(),type:$('#nsType').value,name:n,loc:$('#nsLoc').value.trim(),acts:[],published:[],cursos:[],pubC:[]};S.schools.push(s);$('#nsName').value='';$('#nsLoc').value='';openSchool(s);toast('Página agregada. Sumá su primer álbum.');};
+$('#nsAdd').onclick=()=>{const n=$('#nsName').value.trim();if(!n){$('#nsName').focus();return;}const s={id:nid(),type:$('#nsType').value,name:n,loc:$('#nsLoc').value.trim(),slug:uniqueSlug(n,S.schools.map(x=>x.slug)),acts:[],published:[],cursos:[],pubC:[]};S.schools.push(s);persist(true);$('#nsName').value='';$('#nsLoc').value='';openSchool(s);toast('Página agregada. Sumá su primer álbum.');};
 function openSchool(s){S.cur=s;['#tColegios','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$('#tSchool').classList.remove('hide');renderSchool();window.scrollTo(0,0);}
 function renderSchool(){
   const s=S.cur,T=TYPES[s.type];$('#sTitle').textContent=s.name;$('#whoSub').textContent='Galería de Fotos · '+TYPES[s.type].label;$('#sLink').innerHTML='Link para compartir: <b></b>';
-  if($('#naTitle').dataset.t!==s.type){$('#naTitle').dataset.t=s.type;$('#naTitle').value=T.album;$('#naTurno').value=T.detV;$('#naTurnoL').textContent=T.det;}$('#sLink b').textContent=linkOf(s);
+  if($('#naTitle').dataset.t!==s.type){$('#naTitle').dataset.t=s.type;$('#naTitle').value='';$('#naTitle').placeholder='Ej: '+T.album;$('#naTurno').value='';$('#naTurno').placeholder=T.detV?'Ej: '+T.detV:'';$('#naTurnoL').textContent=T.det;}if(!$('#naYear').value)$('#naYear').value=new Date().getFullYear();$('#sLink b').textContent=linkOf(s);
   const dirty=isDirty(s);$('#sBadge').innerHTML='<span class="badge '+(dirty?'b-warn':'b-ok')+'">'+(dirty?'Tenés cambios sin publicar':'Todo publicado')+'</span>';
   $('#sPublish').disabled=!dirty;$('#sPublish').style.opacity=dirty?1:.5;
   const box=$('#actList');box.innerHTML='';
@@ -649,22 +773,14 @@ function renderSchool(){
     r.querySelector('.when').textContent=on?'Online hasta el '+fdate(a.until)+' · quedan '+left+' días':'Se borró del servidor el '+fdate(a.until)+'. Si guardaste su archivo, reactivalo.';
     const bx=r.querySelector('.actbtns'),btn=(t,cls,f)=>{const b=document.createElement('button');b.className=cls;b.type='button';b.textContent=t;b.onclick=f;bx.appendChild(b);};
     if(on){
-      if(left<=15)btn('Extender '+EXT_DAYS+' días','btn gold',()=>{a.until=Math.max(a.until,Date.now())+EXT_DAYS*DAY;renderSchool();toast('Listo: queda online hasta el '+fdate(a.until)+'.');});
+      if(left<=15)btn('Extender '+EXT_DAYS+' días','btn gold',()=>{a.until=Math.max(a.until,Date.now())+EXT_DAYS*DAY;persist(true);renderSchool();toast('Listo: queda online hasta el '+fdate(a.until)+'.');});
       btn(a.secs&&a.secs.length?'Selección · '+a.secs.length+(a.secs.length===1?' sección':' secciones'):'Pedir selección de fotos','btn soft',()=>openSecs(a));
       btn('Descargar archivo','btn soft',()=>exportArchive(s,a));
-      btn('Simular vencimiento (demo)','linkbtn',()=>{a.until=Date.now()-DAY;renderSchool();toast('Demo: el álbum venció y salió de la página. Reactivalo con su archivo.');});
     }else btn('Reactivar con el archivo','btn gold',()=>{reTarget=a.id;$('#reFile').click();});
+    btn('Borrar','btn danger',()=>askDelete(s,a));
     box.appendChild(r);});
   const soon=s.acts.filter(a=>{const l=daysLeft(a);return l>0&&l<=WARN_DAYS;});
   $('#sAlert').innerHTML=soon.map(a=>'<div class="alert">⏳ <b>'+esc(a.title)+'</b> vence el '+fdate(a.until)+'. Extendelo 30 días si todavía vendés, o descargá su archivo para reactivarlo cuando quieras. Al vencer se borra solo del servidor.</div>').join('');
-  const cb=$('#cursoList');cb.innerHTML='';
-  if(!s.cursos.length)cb.innerHTML='<p class="s" style="color:var(--pmuted)">Todavía no hay cursos cargados.</p>';
-  s.cursos.forEach(c=>{const r=document.createElement('div');r.className='actrow';r.style.gridTemplateColumns='1fr auto';
-    const pub=s.pubC.includes(c.id);
-    r.innerHTML='<div><b></b><small class="tab-num"></small><span class="badge" style="margin-left:8px"></span></div><button class="btn navyb">Para imprimir</button>';
-    r.querySelector('b').textContent=c.name+' · '+c.turno+' · '+c.year;r.querySelector('small').textContent=c.kids.length+' alumnos · '+c.teacher;
-    const bd=r.querySelector('.badge');bd.textContent=pub?'Publicado':'Sin publicar';bd.classList.add(pub?'b-ok':'b-warn');
-    r.querySelector('button').onclick=()=>printModal(s,c);cb.appendChild(r);});
 }
 $('#sBack').onclick=()=>tab('colegios');
 /* selección por secciones: el fotógrafo arma la lista (gigantografía, mesas, libro de firmas…) */
@@ -685,41 +801,62 @@ function openSecs(a){
     $('#sheetBox').querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{rows=preset(b.dataset.pre);draw();});
     $('#sheetBox').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sync();rows.splice(+b.dataset.del,1);draw();});
     $('#secAdd').onclick=()=>{sync();rows.push({name:'',max:1});draw();const ins=$('#sheetBox').querySelectorAll('[data-n]');ins[ins.length-1].focus();};
-    $('#secSave').onclick=()=>{sync();const ok=rows.filter(r=>r.name.trim()).map(r=>({name:r.name.trim(),max:r.max}));a.secs=ok.length?ok:null;sheet.classList.remove('show');renderSchool();toast(ok.length?'Listo: la familia ya ve las secciones en este álbum.':'Este álbum queda sin selección.');};
-    if($('#secOff'))$('#secOff').onclick=()=>{a.secs=null;sheet.classList.remove('show');renderSchool();toast('Este álbum queda sin selección.');};
+    $('#secSave').onclick=()=>{sync();const ok=rows.filter(r=>r.name.trim()).map(r=>({name:r.name.trim(),max:r.max}));a.secs=ok.length?ok:null;persist(true);sheet.classList.remove('show');renderSchool();toast(ok.length?'Listo: la familia ya ve las secciones en este álbum.':'Este álbum queda sin selección.');};
+    if($('#secOff'))$('#secOff').onclick=()=>{a.secs=null;persist(true);sheet.classList.remove('show');renderSchool();toast('Este álbum queda sin selección.');};
     $('#secX').onclick=()=>sheet.classList.remove('show');
   };
   draw();
 }
-let cursoN=0;const CURSOS=[['5.º grado A','Turno tarde','Seño Marcela'],['Sala de 5 Naranja','Turno mañana','Seño Vero'],['1.º grado C','Turno tarde','Seño Andrea']];
-$('#addCurso').onclick=()=>{const d=CURSOS[cursoN%CURSOS.length];cursoN++;S.cur.cursos.push(mkCurso(d[0],d[1],'2026',d[2],NAMES.slice(cursoN%4,cursoN%4+10),1200+cursoN*50));renderSchool();toast('Curso agregado. Tocá Publicar para que aparezca.');};
-$('#sPublish').onclick=()=>{S.cur.published=S.cur.acts.map(a=>a.id);S.cur.pubC=S.cur.cursos.map(c=>c.id);renderSchool();toast('Publicado. La página ya está actualizada.');};
-$('#sView').onclick=()=>openPublic(S.cur);
+$('#sPublish').onclick=()=>{S.cur.published=S.cur.acts.map(a=>a.id);S.cur.pubC=[];persist(true);renderSchool();toast('Publicado. En unos segundos la página ya está actualizada.');};
+$('#sView').onclick=()=>window.open(hrefOf(S.cur),'_blank','noopener');
+$('#sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(hrefOf(S.cur));toast('Link copiado. Pegalo en WhatsApp o en tus redes.');}catch(_){toast(hrefOf(S.cur));}};
+function askDelete(s,a){
+  $('#sheetBox').innerHTML='<h2>¿Borrar este álbum?</h2><p class="sub">'+esc(albumName(a))+' · '+nfmt(nFotos(a))+' fotos. Sale de tu página y se borran sus vistas previas del servidor. Tus originales no se tocan.</p><button class="btn danger" id="dGo" style="width:100%;margin-top:16px">Sí, borrar el álbum</button><button class="btn ghost" id="dNo" style="width:100%;margin-top:8px">Cancelar</button>';sheet.classList.add('show');
+  $('#dNo').onclick=()=>sheet.classList.remove('show');
+  $('#dGo').onclick=async()=>{sheet.classList.remove('show');const paths=albumPaths(a);s.acts=s.acts.filter(x=>x!==a);s.published=s.published.filter(id=>id!==a.id);persist(true);renderSchool();toast('Álbum borrado.');await flush();removeFiles(paths);};
+}
 $('#naFiles').onchange=async e=>{
-  const files=[...e.target.files].filter(f=>f.type.startsWith('image/')).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));if(!files.length)return;
+  const files=[...e.target.files].filter(f=>f.type.startsWith('image/')).sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));e.target.value='';if(!files.length)return;
+  if(uploading){toast('Esperá a que termine el álbum que se está subiendo.');return;}
   const on=fotosOnline();
-  if(on+files.length>S.limit){$('#progTxt').textContent='Con este álbum pasarías el límite de '+nfmt(S.limit)+' fotos online (ya tenés '+nfmt(on)+'). Cuando venza algún álbum se libera lugar, o escribinos para ampliar tu plan.';e.target.value='';return;}
-  const prog=$('#prog'),bar=prog.querySelector('i');prog.style.display='block';const raw=[],names=[];
-  for(let i=0;i<files.length;i++){
-    $('#progTxt').textContent='Achicando y poniendo tu marca de agua: foto '+(i+1)+' de '+files.length+'…';
-    const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=URL.createObjectURL(files[i]);});
-    if(img){const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);raw.push({canvas:c,names:[],land:c.width>c.height});names.push(files[i].name);}
-    bar.style.width=((i+1)/files.length*100)+'%';await new Promise(r=>setTimeout(r,10));
-  }
-  if(!raw.length){$('#progTxt').textContent='No pudimos leer esas fotos.';return;}
-  const a=mkAct($('#naTitle').value||'Álbum',$('#naTurno').value,$('#naYear').value||'2026',new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long'}),raw.length,0);
-  a.raw=raw;a.files=names;a.custom=true;S.cur.acts.unshift(a);e.target.value='';
-  $('#progTxt').textContent='Listo: '+nfmt(raw.length)+' fotos achicadas y con tu marca de agua. Quedan online hasta el '+fdate(a.until)+'. Tocá "Publicar cambios" para que aparezcan en la página.';
+  if(on+files.length>S.limit){$('#progTxt').textContent='Con este álbum pasarías el límite de '+nfmt(S.limit)+' fotos online (ya tenés '+nfmt(on)+'). Cuando venza algún álbum se libera lugar, o escribinos para ampliar tu plan.';return;}
+  const title=$('#naTitle').value.trim()||'Álbum';
+  const s=S.cur,a={id:nid(),title,turno:$('#naTurno').value.trim(),year:$('#naYear').value.trim()||String(new Date().getFullYear()),date:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long'}),until:Date.now()+ONLINE_DAYS*DAY,v:Date.now(),files:[],photos:[],secs:null};
+  const prog=$('#prog'),bar=prog.querySelector('i');prog.style.display='block';bar.style.width='0%';uploading=true;
+  const done=[];let ok=0,fail=null;
+  try{
+    await pool(files,3,async(f,i)=>{
+      if(fail)return;
+      const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=URL.createObjectURL(f);});
+      if(!img)return;
+      const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+      const n=i+1,pv=await blobOf(watermark(c,1100,true),.72),th=await blobOf(thumb(c,420,true),.7);
+      try{await putFile(photoPath(S.uid,a.id,n,'p'),pv);await putFile(photoPath(S.uid,a.id,n,'t'),th);}catch(err){fail=err;return;}
+      done.push({id:n,w:c.width,h:c.height,file:f.name});ok++;
+      bar.style.width=(ok/files.length*100)+'%';$('#progTxt').textContent='Achicando, poniendo tu marca de agua y subiendo: '+ok+' de '+files.length+'…';
+    });
+  }finally{uploading=false;}
+  if(fail){console.error(fail);$('#progTxt').textContent=isDenied(fail)?'Tu acceso venció: no se pueden subir fotos.':'Se cortó la subida. Revisá tu conexión y volvé a elegir las fotos.';removeFiles(done.flatMap(p=>[photoPath(S.uid,a.id,p.id,'p'),photoPath(S.uid,a.id,p.id,'t')]));return;}
+  if(!done.length){$('#progTxt').textContent='No pudimos leer esas fotos. Probá con JPG o PNG.';return;}
+  /* numeración correlativa en el orden de los archivos (si alguna no se pudo leer, las demás corren un lugar) */
+  done.sort((x,y)=>x.id-y.id);
+  const ren=[];done.forEach((p,i)=>{const nn=i+1;if(p.id!==nn)ren.push([p.id,nn]);});
+  if(ren.length){for(const [from,to] of ren){for(const kd of ['p','t']){const {error}=await SB.storage.from(CFG.bucket).move(photoPath(S.uid,a.id,from,kd),photoPath(S.uid,a.id,to,kd));if(error)console.error(error);}}}
+  a.photos=done.map((p,i)=>({id:i+1,w:p.w,h:p.h}));a.files=done.map(p=>p.file);hydrateAct(a,S.uid);
+  s.acts.unshift(a);persist(false);await flush();
+  $('#progTxt').textContent='Listo: '+nfmt(a.photos.length)+' fotos subidas con tu marca de agua. Quedan online hasta el '+fdate(a.until)+'. Tocá "Publicar cambios" para que aparezcan en la página.';
   renderSchool();
 };
 
 /* archivo del muestrario (.dcmuestra): fotos ya achicadas y con marca de agua + datos del álbum */
 let reTarget=null;
-function exportArchive(s,a){
-  ensurePhotos(a);
-  const data={tipo:'muestrario-dc',v:1,estudio:S.studio,pagina:{name:s.name,type:s.type,link:linkOf(s)},
-    album:{id:a.id,title:a.title,turno:a.turno,year:a.year,date:a.date},
-    fotos:a.photos.map(p=>({n:p.id,archivo:fileOf(a,p.id),w:p.w,h:p.h,prev:p.prev,th:p.th}))};
+async function exportArchive(s,a){
+  ensurePhotos(a);toast('Preparando el archivo…');
+  const toData=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('foto');return r.blob();}).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b);}));
+  const fotos=new Array(a.photos.length);
+  try{await pool(a.photos,4,async(p,i)=>{fotos[i]={n:p.id,archivo:fileOf(a,p.id),w:p.w,h:p.h,prev:await toData(p.prev)};});}
+  catch(err){console.error(err);toast('No pudimos descargar las fotos. Revisá la conexión.');return;}
+  const data={tipo:'muestrario-dc',v:2,estudio:S.studio,pagina:{name:s.name,type:s.type,link:linkOf(s)},album:{id:a.id,title:a.title,turno:a.turno,year:a.year,date:a.date},fotos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/octet-stream'}),el=document.createElement('a');
   el.href=URL.createObjectURL(blob);el.download=slug(s.name)+'-'+slug(a.title)+'-'+a.year+'.dcmuestra';
   document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),5000);
@@ -730,15 +867,25 @@ $('#reFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let d=null;try{d=JSON.parse(await f.text());}catch(_){}
   if(!d||d.tipo!=='muestrario-dc'||!Array.isArray(d.fotos)||!d.fotos.length||!d.album){toast('Ese archivo no es un muestrario de la app.');return;}
+  if(uploading){toast('Esperá a que termine la subida en curso.');return;}
   const s=S.cur,n=d.fotos.length;
   const prev=s.acts.find(x=>x.id===(reTarget||d.album.id))||s.acts.find(x=>!isOnline(x)&&x.title===d.album.title&&x.year===d.album.year);
   const libera=prev&&isOnline(prev)?nFotos(prev):0;
   if(fotosOnline()-libera+n>S.limit){toast('Con este álbum pasarías el límite de '+nfmt(S.limit)+' fotos online.');return;}
-  const a=prev||mkAct(d.album.title,d.album.turno,d.album.year,d.album.date,n,0);
-  Object.assign(a,{restored:true,custom:true,raw:null,_cov:null,_clean:null,count:n,files:d.fotos.map(p=>p.archivo),
-    photos:d.fotos.map(p=>({id:p.n,names:[],w:p.w,h:p.h,prev:p.prev,th:p.th})),until:Date.now()+ONLINE_DAYS*DAY});
+  const aid=prev?prev.id:(d.album.id&&!findAct(d.album.id)?d.album.id:nid());
+  const prog=$('#prog'),bar=prog.querySelector('i');prog.style.display='block';bar.style.width='0%';uploading=true;let ok=0,fail=null;
+  try{await pool(d.fotos,3,async p=>{if(fail)return;
+    const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=p.prev;});
+    if(!img){fail=new Error('foto');return;}
+    const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);
+    try{await putFile(photoPath(S.uid,aid,p.n,'p'),await blobOf(c,.85));await putFile(photoPath(S.uid,aid,p.n,'t'),await blobOf(thumb(c,420,true),.7));}catch(err){fail=err;return;}
+    ok++;bar.style.width=(ok/n*100)+'%';$('#progTxt').textContent='Reactivando el muestrario: '+ok+' de '+n+'…';});
+  }finally{uploading=false;}
+  if(fail){console.error(fail);$('#progTxt').textContent=isDenied(fail)?'Tu acceso venció: no se pueden subir fotos.':'Se cortó la subida. Revisá tu conexión y volvé a intentar.';return;}
+  const a=prev||{id:aid,title:d.album.title,turno:d.album.turno||'',year:d.album.year||'',date:d.album.date||'',secs:null};
+  Object.assign(a,{v:Date.now(),until:Date.now()+ONLINE_DAYS*DAY,files:d.fotos.map(p=>p.archivo),photos:d.fotos.map(p=>({id:p.n,w:p.w,h:p.h})),cloud:false});hydrateAct(a,S.uid);
   if(!prev)s.acts.unshift(a);
-  renderSchool();
+  persist(s.published.includes(a.id));renderSchool();$('#progTxt').textContent='';
   toast(s.published.includes(a.id)?'Muestrario reactivado: ya está de nuevo en tu página hasta el '+fdate(a.until)+'.':'Muestrario reactivado hasta el '+fdate(a.until)+'. Tocá "Publicar cambios".');
 };
 
@@ -746,28 +893,39 @@ $('#reFile').onchange=async e=>{
 function prodRow(list,i,withQty){
   const p=list[i],d=document.createElement('div');d.className='prod';d.style.gridTemplateColumns=withQty?'90px 1fr 44px':'1fr 44px';
   d.innerHTML='<div class="field f-name" style="margin:0"><label>Nombre</label><input data-k="name"></div>'+(withQty?'<div class="field" style="margin:0"><label>Fotos</label><input data-k="qty" type="number" min="1" class="tab-num"></div>':'')+'<div class="field" style="margin:0"><label>Precio $</label><input data-k="price" type="number" min="0" class="tab-num"></div><button class="del" aria-label="Quitar">×</button>';
-  d.querySelectorAll('input').forEach(inp=>{const k=inp.dataset.k;inp.value=p[k];inp.oninput=()=>{p[k]=k==='name'?inp.value:Math.max(k==='qty'?1:0,+inp.value||0);};});
-  d.querySelector('.del').onclick=()=>{if(withQty&&list.length<=1){toast('Dejá al menos una opción de foto digital.');return;}list.splice(i,1);renderProducts();};
+  d.querySelectorAll('input').forEach(inp=>{const k=inp.dataset.k;inp.value=p[k];inp.oninput=()=>{p[k]=k==='name'?inp.value:Math.max(k==='qty'?1:0,+inp.value||0);persist(true);};});
+  d.querySelector('.del').onclick=()=>{if(withQty&&list.length<=1){toast('Dejá al menos una opción de foto digital.');return;}list.splice(i,1);persist(true);renderProducts();};
   return d;
 }
-function renderProducts(){$('#recPrice').value=S.recPrice;$('#recPrice').oninput=e=>{S.recPrice=Math.max(0,+e.target.value||0);};const a=$('#digList'),b=$('#extList');a.innerHTML='';b.innerHTML='';S.dig.forEach((_,i)=>a.appendChild(prodRow(S.dig,i,true)));S.ext.forEach((_,i)=>b.appendChild(prodRow(S.ext,i,false)));}
-$('#addDig').onclick=()=>{S.dig.push({name:'Pack 10 fotos digitales',qty:10,price:25000});renderProducts();};
-$('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0});renderProducts();};
+function renderProducts(){const a=$('#digList'),b=$('#extList');a.innerHTML='';b.innerHTML='';S.dig.forEach((_,i)=>a.appendChild(prodRow(S.dig,i,true)));S.ext.forEach((_,i)=>b.appendChild(prodRow(S.ext,i,false)));}
+$('#addDig').onclick=()=>{S.dig.push({name:'Pack 10 fotos digitales',qty:10,price:25000});persist(true);renderProducts();};
+$('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0});persist(true);renderProducts();};
 
 /* marca */
 function wmPreview(){if(!window._wmS)window._wmS=makeSample(41,false).canvas;$('#wmPrev').src=watermark(window._wmS,700);}
-function fillMarca(){$('#mWmL').value=S.wmLevel;wmPreview();$('#mName').value=S.studio;$('#mColor').value=S.color;$('#mBg').value=S.bg;$('#mColorT').textContent=S.color;$('#mBgT').textContent=S.bg;$('#mWm').value=S.wm;$('#mWa').value=S.wa;}
-$('#mName').oninput=e=>{S.studio=e.target.value||'Mi estudio';$('#who').textContent=S.studio;resetImages();};
-$('#mColor').oninput=e=>{S.color=e.target.value;$('#mColorT').textContent=S.color;};
-$('#mBg').oninput=e=>{S.bg=e.target.value;$('#mBgT').textContent=S.bg;};
-$('#mWm').oninput=e=>{S.wm=e.target.value||'VISTA PREVIA';resetImages();wmPreview();};
-$('#mWmL').onchange=e=>{S.wmLevel=e.target.value;resetImages();wmPreview();};
-$('#mWa').oninput=e=>{S.wa=e.target.value;};
-$('#mLogo').onchange=e=>{const f=e.target.files[0];if(f){S.logo=URL.createObjectURL(f);toast('Logo cargado');}};
+function fillMarca(){$('#mWmL').value=S.wmLevel;wmPreview();$('#mName').value=S.studio;$('#mColor').value=S.color;$('#mBg').value=S.bg;$('#mColorT').textContent=S.color;$('#mBgT').textContent=S.bg;$('#mWm').value=S.wm;$('#mWa').value=S.wa;$('#mSlugPre').textContent=baseUrl().replace(/^https?:\/\//,'')+'/';$('#mSlug').value=S.slugE;$('#mSlugSave').classList.add('hide');}
+$('#mName').oninput=e=>{S.studio=e.target.value.trim()||'Mi estudio';syncWho();wmPreview();persist(true);};
+$('#mColor').oninput=e=>{S.color=e.target.value;$('#mColorT').textContent=S.color;persist(true);};
+$('#mBg').oninput=e=>{S.bg=e.target.value;$('#mBgT').textContent=S.bg;persist(true);};
+$('#mWm').oninput=e=>{S.wm=e.target.value||'VISTA PREVIA';wmPreview();persist(false);};
+$('#mWmL').onchange=e=>{S.wmLevel=e.target.value;wmPreview();persist(false);};
+$('#mWa').oninput=e=>{S.wa=e.target.value;persist(true);};
+$('#mLogo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=URL.createObjectURL(f);});if(!img){toast('No pudimos leer esa imagen.');return;}
+  const k=Math.min(1,400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(res=>c.toBlob(res,'image/png')),path=S.uid+'/logo.png';toast('Subiendo logo…');
+  const {error}=await SB.storage.from(CFG.bucket).upload(path,blob,{contentType:'image/png',upsert:true,cacheControl:'3600'});
+  if(error){console.error(error);toast('No se pudo subir el logo.');return;}
+  S.logo=pubUrl(path,Date.now());syncWho();persist(true);toast('Logo cargado');};
+$('#mSlug').oninput=()=>{const v=slug($('#mSlug').value);$('#mSlugSave').classList.toggle('hide',!v||v===S.slugE);};
+$('#mSlugSave').onclick=async()=>{const v=slug($('#mSlug').value);if(v.length<3){toast('Usá al menos 3 letras o números.');return;}
+  await flush();const {error}=await SB.from('galeria_estudios').update({slug:v}).eq('user_id',S.uid);
+  if(error){toast(error.code==='23505'?'Esa dirección ya la usa otro estudio. Probá otra.':'No se pudo cambiar la dirección.');return;}
+  S.slugE=v;$('#mSlug').value=v;$('#mSlugSave').classList.add('hide');toast('Listo: tu nueva dirección es '+baseUrl().replace(/^https?:\/\//,'')+'/'+v);};
 /* cobro */
 function fillCobro(){document.querySelectorAll('[name=cobro]').forEach(r=>r.checked=r.value===S.cobro);$('#mAlias').value=S.alias;$('#aliasF').classList.toggle('hide',S.cobro!=='alias');}
-document.querySelectorAll('[name=cobro]').forEach(r=>r.onchange=()=>{S.cobro=r.value;fillCobro();});
-$('#mAlias').oninput=e=>{S.alias=e.target.value;};
+document.querySelectorAll('[name=cobro]').forEach(r=>r.onchange=()=>{S.cobro=r.value;fillCobro();persist(true);});
+$('#mAlias').oninput=e=>{S.alias=e.target.value;persist(true);};
 
 /* ---------- RECUERDO ESCOLAR (estilo Armador de Grados) ---------- */
 function rng2(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -845,12 +1003,9 @@ function openPublic(s){
   $('#pSchool').textContent=s.name;showPub('#vSchool');renderPubActs();
 }
 
-$('#asFam2').onclick=()=>{$('#panel').classList.add('hide');openPublic(S.cur||S.schools[0]);};
-const toLogin=()=>{closeViewer();sheet.classList.remove('show');$('#pub').classList.add('hide');$('#panel').classList.add('hide');$('#login').classList.remove('hide');window.scrollTo(0,0);};
-$('#toLogin').onclick=toLogin;$('#toLogin2').onclick=toLogin;
-$('#toPanel').onclick=()=>{closeViewer();sheet.classList.remove('show');$('#pub').classList.add('hide');$('#panel').classList.remove('hide');updateCart();if(S.curTab==='pedidos')renderOrders();else if(S.cur)renderSchool();else renderSchools();window.scrollTo(0,0);};
+$('#asFam2').onclick=()=>{const s=S.cur||S.schools.find(x=>x.published.length)||S.schools[0];if(!s){toast('Primero creá una página.');return;}window.open(hrefOf(s),'_blank','noopener');};
+$('#toLogin').onclick=logout;
 function showPub(id){['#vSchool','#vAct'].forEach(v=>$(v).classList.toggle('hide',v!==id));window.scrollTo(0,0);updateCart();}
-document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{S.ptab=b.dataset.s;renderPubActs();});
 function listCard(img,title,sub,onclick,wide){const b=document.createElement('button');b.className='act';
   b.innerHTML='<img alt="" width="110" height="80"><div><h3></h3><small class="tab-num"></small></div><span class="go">'+(wide?'Ver recuerdos →':'Ver fotos →')+'</span>';
   b.querySelector('img').src=img;b.querySelector('h3').textContent=title;b.querySelector('small').textContent=sub;b.onclick=onclick;return b;}
@@ -999,23 +1154,22 @@ function renderSelSend(){
   $('#sf').onsubmit=e=>{e.preventDefault();sendSel();};
 }
 function sendSel(){
-  const SA=S.secAct,byK=new Map(S.items.map(p=>[p.k,p])),id='S-'+(++orderN);
+  const SA=S.secAct,byK=new Map(S.items.map(p=>[p.k,p])),id=newCode('S');
   const secs=SA.secs.map((x,i)=>({name:x.name,max:x.max,idx:[...S.ssel[i]].map(k=>parseInt(byK.get(k).num.slice(1),10)).sort((a,b)=>a-b)}));
   let m='Hola! Te paso mi selección de fotos ('+id+'):\n\n'+S.pubSchool.name+' · '+albumName(SA)+'\nNombre: '+form.adult+'\n\n';
   secs.forEach(x=>{m+='• '+x.name+' ('+x.idx.length+' de '+x.max+'): '+(x.idx.length?x.idx.map(code3).join(', '):'todavía no elegí')+'\n';});
   const all=[...new Set(secs.flatMap(x=>x.idx))].sort((a,b)=>a-b);
-  S.orders.unshift({id,kind:'sel',date:'hoy '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false}),page:S.pubSchool,kid:form.adult,grade:'',adult:form.adult,wa:form.wa,items:all.map(n=>({act:SA,idx:n})),secs,prints:[],total:0,status:'seleccion',lab:false});
+  saveFamilyOrder({codigo:id,tipo:'seleccion',estado:'seleccion',datos:{pageId:S.pubSchool.id,pageName:S.pubSchool.name,albumId:SA.id,albums:{[SA.id]:albumName(SA)},kid:form.adult,adult:form.adult,wa:form.wa,secs}});
   const phone=S.wa.replace(/\D/g,'');const url='https://wa.me/'+(phone.startsWith('54')?phone:'549'+phone)+'?text='+encodeURIComponent(m);
-  $('#sheetBox').innerHTML='<h2>Tu selección está lista</h2><p class="sub">Tocá el botón y se abre WhatsApp con tu lista ya escrita para '+esc(S.studio)+'.</p><div class="msg"></div><a class="btn wa" target="_blank" rel="noopener"></a><button class="btn ghost" id="cpMsg" style="width:100%;margin-top:8px">Copiar mensaje</button><button class="btn ghost" id="done" style="width:100%;margin-top:8px">Listo</button><p class="note">Demo: esta selección ya aparece en el panel del fotógrafo, en la pestaña Pedidos.</p>';
+  $('#sheetBox').innerHTML='<h2>Tu selección está lista</h2><p class="sub">Tocá el botón y se abre WhatsApp con tu lista ya escrita para '+esc(S.studio)+'.</p><div class="msg"></div><a class="btn wa" target="_blank" rel="noopener"></a><button class="btn ghost" id="cpMsg" style="width:100%;margin-top:8px">Copiar mensaje</button><button class="btn ghost" id="done" style="width:100%;margin-top:8px">Listo</button>';
   $('#sheetBox .msg').textContent=m;const a=$('#sheetBox a');a.href=url;a.textContent='Abrir WhatsApp';
   $('#cpMsg').onclick=async()=>{try{await navigator.clipboard.writeText(m);toast('Mensaje copiado');}catch(e){toast('No se pudo copiar');}};
   $('#done').onclick=()=>{sheet.classList.remove('show');S.ssel=SA.secs.map(()=>new Set());renderGrid();};
 }
-let orderN=1044;
 function sendOrder(total,dg){
   const T=TYPES[S.pubSchool.type],byAct=new Map();selOf('foto').forEach(v=>{const k=v.act.id;if(!byAct.has(k))byAct.set(k,{a:v.act,codes:[]});byAct.get(k).codes.push(v.code);});
   const prints=printUnits().map(u=>{const v=S.sel.get(S.printPick[u.key]);return v?{name:u.name,act:v.act,idx:parseInt(v.code.slice(1),10)}:null;}).filter(Boolean);
-  const id='P-'+(++orderN);
+  const id=newCode('P');
   let m='Hola! Quiero hacer este pedido de fotos ('+id+'):\n\n';
   m+=T.whoM+': '+form.kid+'\n'+(form.grade?form.grade+'\n':'')+S.pubSchool.name+'\n';
   if(form.adult)m+='Pedido por: '+form.adult+'\n';
@@ -1024,15 +1178,17 @@ function sendOrder(total,dg){
   prints.forEach(p=>{m+='1 × '+p.name+' (foto #'+String(p.idx).padStart(3,'0')+'): '+fmt(priceOf(p.name))+'\n';});
   m+='TOTAL: '+fmt(total)+'\n';
   if(S.cobro==='alias')m+='\nTe transfiero al alias '+S.alias+' y te mando el comprobante por acá.';else m+='\n¿Cómo te lo pago?';
-  S.orders.unshift({id,date:'hoy '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false}),page:S.pubSchool,kid:form.kid,grade:form.grade,adult:form.adult,wa:form.wa,
-    items:selOf('foto').map(v=>({act:v.act,idx:parseInt(v.code.slice(1),10)})),prints,total,status:'nuevo',lab:false});
+  const albums={};byAct.forEach(({a})=>{albums[a.id]=albumName(a)+(a.year?' '+a.year:'');});
+  saveFamilyOrder({codigo:id,tipo:'pedido',estado:'nuevo',datos:{pageId:S.pubSchool.id,pageName:S.pubSchool.name,kid:form.kid,grade:form.grade,adult:form.adult,wa:form.wa,total,albums,
+    items:selOf('foto').map(v=>[v.act.id,parseInt(v.code.slice(1),10)]),prints:prints.map(p=>[p.name,p.act.id,p.idx])}});
   const phone=S.wa.replace(/\D/g,'');const url='https://wa.me/'+(phone.startsWith('54')?phone:'549'+phone)+'?text='+encodeURIComponent(m);
-  $('#sheetBox').innerHTML='<h2>Tu pedido está listo</h2><p class="sub">Tocá el botón y se abre WhatsApp con este mensaje ya escrito para '+esc(S.studio)+'.</p><div class="msg"></div><a class="btn wa" target="_blank" rel="noopener"></a><button class="btn ghost" id="cpMsg" style="width:100%;margin-top:8px">Copiar mensaje</button><button class="btn ghost" id="done" style="width:100%;margin-top:8px">Listo</button><p class="note">Demo: este pedido ya aparece en el panel del fotógrafo, en la pestaña Pedidos.</p>';
+  $('#sheetBox').innerHTML='<h2>Tu pedido está listo</h2><p class="sub">Tocá el botón y se abre WhatsApp con este mensaje ya escrito para '+esc(S.studio)+'.</p><div class="msg"></div><a class="btn wa" target="_blank" rel="noopener"></a><button class="btn ghost" id="cpMsg" style="width:100%;margin-top:8px">Copiar mensaje</button><button class="btn ghost" id="done" style="width:100%;margin-top:8px">Listo</button>';
   $('#sheetBox .msg').textContent=m;const a=$('#sheetBox a');a.href=url;a.textContent='Abrir WhatsApp';
   $('#cpMsg').onclick=async()=>{try{await navigator.clipboard.writeText(m);toast('Mensaje copiado');}catch(e){toast('No se pudo copiar');}};
   $('#done').onclick=()=>{sheet.classList.remove('show');S.sel=new Map();S.extras={};S.printPick={};renderGrid();};
-  updateBadge();
 }
+/* el pedido queda guardado en el panel del fotógrafo; si falla la conexión, igual le llega por WhatsApp */
+function saveFamilyOrder(row){row.user_id=S.ownerId;SB.from('galeria_pedidos').insert(row).then(({error})=>{if(error)console.error('No se guardó el pedido en el panel:',error);});}
 
 /* ---------- PEDIDOS (panel) ---------- */
 const code3=n=>'#'+String(n).padStart(3,'0');
@@ -1079,11 +1235,12 @@ function renderOrders(){
     sm[0].textContent=o.page.name+(o.grade?' · '+o.grade:'');
     sm[1].textContent=acts.map(albumName).join(' + ')+' · '+o.date+(o.manual?' · cargado a mano':'');
     const on=(a,f)=>{const b=d.querySelector('[data-a='+a+']');if(b)b.onclick=f;};
-    on('paid',()=>{o.status='pagado';renderOrders();toast(o.id+' pagado.');});
-    on('done',()=>{o.status='entregado';renderOrders();});
+    on('paid',()=>{setOrderStatus(o,'pagado');toast(o.id+' pagado.');});
+    on('done',()=>setOrderStatus(o,'entregado'));
     on('send',()=>openSend(o));
     box.appendChild(d);});
-  const sel=$('#moAlbum');if(!sel.options.length){S.schools.forEach((s,si)=>s.acts.forEach(a=>{const op=document.createElement('option');op.value=si+'|'+a.id;op.textContent=s.name+' · '+albumName(a);sel.appendChild(op);}));}
+  const sel=$('#moAlbum'),keep=sel.value;sel.innerHTML='';S.schools.forEach((s,si)=>s.acts.forEach(a=>{const op=document.createElement('option');op.value=si+'|'+a.id;op.textContent=s.name+' · '+albumName(a)+(a.year?' '+a.year:'');sel.appendChild(op);}));if(keep)sel.value=keep;
+  $('#moAdd').disabled=!sel.options.length;if(!sel.options.length){const op=document.createElement('option');op.textContent='Primero subí un álbum';sel.appendChild(op);}
 }
 function openSend(o){
   const acts=[...new Set(o.items.map(i=>i.act))],files=o.items.map(i=>fileOf(i.act,i.idx));
@@ -1099,7 +1256,7 @@ function openSend(o){
   if(phone)$('#sWa').href='https://wa.me/'+(phone.startsWith('54')?phone:'549'+phone)+'?text='+encodeURIComponent(m);
   $('#sFiles').onclick=async()=>{try{await navigator.clipboard.writeText(files.join('\n'));toast('Nombres copiados');}catch(e){toast('No se pudo copiar');}};
   $('#sCp').onclick=async()=>{try{await navigator.clipboard.writeText(m);toast('Mensaje copiado');}catch(e){toast('No se pudo copiar');}};
-  if($('#sDone'))$('#sDone').onclick=()=>{o.status='entregado';sheet.classList.remove('show');renderOrders();toast(o.id+' entregado.');};
+  if($('#sDone'))$('#sDone').onclick=()=>{sheet.classList.remove('show');setOrderStatus(o,'entregado');toast(o.id+' entregado.');};
 }
 function openLab(){
   const q=labQueue(),groups={};q.forEach(o=>o.prints.forEach(p=>{(groups[p.name]=groups[p.name]||[]).push({o,p});}));
@@ -1117,28 +1274,50 @@ function openLab(){
   $('#lZip').onclick=()=>toast('En la app real se descarga el .zip con las carpetas por tamaño.');
   $('#lDone').onclick=()=>{q.forEach(o=>o.lab=true);sheet.classList.remove('show');renderOrders();toast('Listo: quedaron marcados como enviados al laboratorio.');};
 }
-$('#moAdd').onclick=()=>{
-  const [si,aid]=$('#moAlbum').value.split('|'),pg=S.schools[+si],a=pg.acts.find(x=>x.id===aid),max=nFotos(a);
+$('#moAdd').onclick=async()=>{
+  const v=$('#moAlbum').value;if(!v||!v.includes('|'))return;const [si,aid]=v.split('|'),pg=S.schools[+si],a=pg&&pg.acts.find(x=>x.id===aid);if(!a)return;const max=nFotos(a);
   const nums=[...new Set(($('#moCodes').value.match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=max))];
   if(!nums.length){toast('Poné números de foto entre 1 y '+max+'.');$('#moCodes').focus();return;}
-  const o={id:'P-'+(++orderN),date:'hoy '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false}),page:pg,kid:$('#moName').value.trim(),grade:'',adult:'',wa:$('#moWa').value.trim(),items:nums.map(n=>({act:a,idx:n})),prints:[],status:'nuevo',lab:false,manual:true};
-  o.total=orderTotal(o);S.orders.unshift(o);$('#moCodes').value='';$('#moName').value='';$('#moWa').value='';S.ofilter='todos';renderOrders();window.scrollTo({top:0,behavior:'smooth'});toast('Pedido '+o.id+' agregado.');
+  const items=nums.map(n=>({act:a,idx:n})),total=orderTotal({items,prints:[]}),codigo=newCode('P');
+  const row={user_id:S.uid,codigo,tipo:'pedido',estado:'nuevo',datos:{pageId:pg.id,pageName:pg.name,kid:$('#moName').value.trim(),grade:'',adult:'',wa:$('#moWa').value.trim(),total,manual:true,albums:{[a.id]:albumName(a)},items:nums.map(n=>[a.id,n]),prints:[]}};
+  const b=$('#moAdd');b.disabled=true;const {error}=await SB.from('galeria_pedidos').insert(row);b.disabled=false;
+  if(error){console.error(error);toast('No se pudo guardar el pedido. Probá de nuevo.');return;}
+  $('#moCodes').value='';$('#moName').value='';$('#moWa').value='';S.ofilter='todos';await loadOrders(true);renderOrders();window.scrollTo({top:0,behavior:'smooth'});toast('Pedido '+codigo+' agregado.');
 };
-/* pedidos de ejemplo */
-(function(){const [p0,p1,p2]=S.schools,a0=p0.acts[0],a1=p0.acts[1],a2=p1.acts[0],a3=p2.acts[0];
-  const mk=(id,date,page,kid,grade,adult,wa,items,prints,status)=>{const o={id,date,page,kid,grade,adult,wa,items:items.map(([a,idx])=>({act:a,idx})),prints:prints.map(([name,a,idx])=>({name,act:a,idx})),status,lab:false};o.total=orderTotal(o);return o;};
-  S.orders=[
-    mk('P-1044','hoy 10:42',p0,'Mateo Suárez','4.º grado B · turno mañana','Laura','11 5555 1234',[[a0,3],[a0,12],[a0,18]],[],'nuevo'),
-    mk('P-1043','ayer 21:15',p1,'Thiago Fernández','Categoría 2017','Diego','11 4444 8765',[[a2,4],[a2,9],[a2,11],[a2,15],[a2,16]],[['Foto impresa 15×21',a2,9],['Cuadro 20×30 con marco',a2,4]],'pagado'),
-    mk('P-1042','ayer 18:03',p0,'Valentina Ríos','4.º grado A · turno mañana','Romina','11 3333 2211',[[a1,2],[a1,7]],[['Foto impresa 20×30',a1,7]],'pagado'),
-    mk('P-1041','12 nov',p2,'Catalina Gómez','Grupo de los sábados','Paula','11 2222 9090',[[a3,5]],[],'entregado')];
-  const xv=S.schools.find(s=>s.type==='evento'&&s.name==='XV de Martina'),bk=xv.acts[0];
-  S.orders.splice(1,0,{id:'S-1040',kind:'sel',date:'hoy 09:15',page:xv,kid:'Martina',grade:'',adult:'Martina',wa:'11 6666 4321',
-    secs:[{name:'Gigantografía',max:3,idx:[2,7,15]},{name:'Numeración de mesas',max:2,idx:[4]},{name:'Libro de firmas',max:20,idx:[1,2,3,5,6,8,9,11,12,14,17,19]}],
-    items:[1,2,3,4,5,6,7,8,9,11,12,14,15,17,19].map(n=>({act:bk,idx:n})),prints:[],total:0,status:'seleccion',lab:false});
-  orderN=1044;
+
+/* ---------- página pública: /{estudio}/{página} ---------- */
+function pubMsg(t){$('#pSchool').textContent='';$('#pHeroTxt').textContent='';$('#pActs').innerHTML='<p class="pubmsg"></p>';$('#pActs .pubmsg').textContent=t;showPub('#vSchool');}
+async function loadPublic(eSlug,pSlug){
+  S.mode='public';show('#pub');$('#pStudio').textContent='';pubMsg('Cargando las fotos…');
+  const {data,error}=await SB.from('galeria_publicas').select('user_id,slug,datos').eq('slug',eSlug).maybeSingle();
+  if(error){console.error(error);pubMsg('No pudimos cargar la página. Revisá tu conexión y volvé a intentar.');return;}
+  if(!data){pubMsg('No encontramos esta página. Revisá el link que te pasaron.');return;}
+  const d=data.datos||{};S.ownerId=data.user_id;S.slugE=data.slug;
+  ['studio','logo','color','bg','wa','alias','cobro','dig','ext'].forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k];});
+  S.schools=(d.pages||[]).map(pg=>({id:pg.id,type:pg.type||'evento',name:pg.name,loc:pg.loc||'',slug:pg.slug,cursos:[],pubC:[],
+    acts:(pg.acts||[]).map(a=>hydrateAct(Object.assign({},a),data.user_id))}));
+  S.schools.forEach(sc=>{sc.published=sc.acts.map(a=>a.id);});
+  brand();
+  const pg=S.schools.find(x=>x.slug===pSlug);
+  if(pg){document.title=pg.name+' · '+S.studio;openPublic(pg);return;}
+  document.title=S.studio;
+  const visibles=S.schools.filter(x=>x.acts.some(isOnline));
+  if(pSlug||!visibles.length){pubMsg(pSlug?'Esta página ya no está disponible. Escribile al fotógrafo para pedirle las fotos.':'Pronto vas a encontrar acá las fotos.');return;}
+  $('#pSchool').textContent=S.studio;$('#pHeroTxt').textContent='Elegí dónde están tus fotos.';
+  const box=$('#pActs');box.innerHTML='';const g=document.createElement('div');g.className='acts';box.appendChild(g);
+  visibles.forEach(x=>{const a=x.acts.find(isOnline);g.appendChild(listCard(cover(a),x.name,TYPES[x.type].label+(x.loc?' · '+x.loc:''),()=>{history.pushState(null,'',baseUrl().startsWith(location.origin)?'/'+S.slugE+'/'+x.slug:location.href);document.title=x.name+' · '+S.studio;openPublic(x);}));});
+  showPub('#vSchool');
+}
+
+/* ---------- arranque ---------- */
+(async function init(){
+  const q=new URLSearchParams(location.search);
+  const seg=/^https?:$/.test(location.protocol)?location.pathname.split('/').filter(x=>x&&!/\.html?$/.test(x)).map(x=>decodeURIComponent(x).toLowerCase()):[];
+  const eSlug=q.get('e')||seg[0],pSlug=q.get('p')||seg[1];
+  if(eSlug&&eSlug!=='panel'){loadPublic(eSlug,pSlug);return;}
+  try{const {data}=await SB.auth.getSession();if(data&&data.session){startPanel(data.session);return;}}catch(err){console.error(err);}
+  show('#login');
 })();
-updateBadge();
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 })();
