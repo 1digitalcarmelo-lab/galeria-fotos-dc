@@ -25,6 +25,8 @@ async def main():
         ctx=await b.new_context(viewport={'width':390,'height':844})
         await ctx.grant_permissions(['clipboard-read','clipboard-write'])
         await ctx.add_init_script(SEED); await ctx.add_init_script(MOCK)
+        # sin internet: la librería y las tipografías externas no hacen falta con el simulador y a veces tardan
+        await ctx.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
         errs=[]
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP); await pg.wait_for_timeout(500)
@@ -86,6 +88,15 @@ async def main():
         check(not await fam.is_visible('#prevBar'),'familia: no ve la barra de vista previa')
         await fam.click('.act >> nth=0'); await fam.wait_for_timeout(600)
         check(await fam.locator('.ph.on').count()==1,'familia: no pierde la foto que ya había elegido')
+        # el fotógrafo abre su página pública con su sesión: ve la barra para ir a su panel
+        await pg.goto(APP+'?e='+slug+'&p=xv-de-sofi'); await pg.wait_for_selector('.act'); await pg.wait_for_timeout(500)
+        check(await pg.is_visible('#prevBar') and 'Ir a mi panel' in await pg.inner_text('#prevBack'),'el dueño que abre su página pública ve "Ir a mi panel"')
+        await pg.click('#prevBack'); await pg.wait_for_timeout(1200)
+        check(await pg.is_visible('#panel'),'"Ir a mi panel" lo lleva a su panel')
+        await pg.click('[data-t=marca]'); await pg.wait_for_timeout(300)
+        for lv in ['suave','media','fuerte']:
+            await pg.select_option('#mWmL',lv); await pg.wait_for_timeout(400)
+            await pg.locator('#wmPrev').screenshot(path=OUT+'/nav_marca_'+lv+'.png')
         check(not errs,'sin errores de JavaScript '+str(errs[:3]))
         await b.close()
     srv.shutdown()

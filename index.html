@@ -410,7 +410,7 @@ input,select{font:inherit;color:inherit}
         <div class="field"><label for="naTurno" id="naTurnoL">Detalle (opcional)</label><input id="naTurno"></div>
         <div class="field"><label for="naYear">Año</label><input id="naYear" class="tab-num" inputmode="numeric"></div>
       </div>
-      <div class="field"><label for="naWm">Marca de agua de este álbum</label><select id="naWm"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Suave · se ve más la foto</option><option value="media">Media · recomendada</option><option value="fuerte">Fuerte · máxima protección</option></select></div>
+      <div class="field"><label for="naWm">Marca de agua de este álbum</label><select id="naWm"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Pocas marcas</option><option value="media">Más marcas · recomendada</option><option value="fuerte">Muchas marcas · máxima protección</option></select></div>
       <p class="note">Cada álbum queda online <b>60 días</b> y lo podés extender. Las fotos se numeran en el orden de tus archivos, así encontrás el original fácil cuando llega un pedido.</p>
       <label class="drop" for="naFiles"><div><b>Elegir las fotos del álbum</b><br><span>JPG o PNG · podés elegir la carpeta entera</span></div></label>
       <input type="file" id="naFiles" accept="image/*" multiple class="hide">
@@ -467,9 +467,9 @@ input,select{font:inherit;color:inherit}
         <div class="field"><span class="flabel">Color de fondo</span><div class="colorrow"><input type="color" id="mBg"><code id="mBgT"></code></div></div>
       </div>
       <div class="field"><label for="mWm">Texto de la marca de agua</label><input id="mWm"></div>
-      <div class="field"><label for="mWmL">Intensidad de la marca de agua</label><select id="mWmL"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Suave · se ve más la foto</option><option value="media">Media · recomendada</option><option value="fuerte">Fuerte · máxima protección</option></select></div>
+      <div class="field"><label for="mWmL">Cantidad de marcas de agua</label><select id="mWmL"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Pocas marcas</option><option value="media">Más marcas · recomendada</option><option value="fuerte">Muchas marcas · máxima protección</option></select></div>
       <img id="wmPrev" alt="Vista previa de la marca de agua" style="width:100%;max-width:360px;border-radius:8px;margin-top:12px;display:block">
-      <p class="note">Así ven las familias tus fotos. Aun en "Mínima", la foto sale chica y con marca: nunca se publica el original. Es la que se elige sola al subir un álbum, y la podés cambiar para cada álbum. La marca se pone al subir: si la cambiás, se aplica a los álbumes que subas desde ahora.</p>
+      <p class="note">Así ven las familias tus fotos. Las marcas son tenues para que se luzca la foto: lo que cambia es la cantidad. Aun en "Mínima", la foto sale chica y con marca: nunca se publica el original. Es la que se elige sola al subir un álbum, y la podés cambiar para cada álbum. La marca se pone al subir: si la cambiás, se aplica a los álbumes que subas desde ahora.</p>
       <div class="field"><label for="mWa">WhatsApp donde te llegan los pedidos</label><input id="mWa" inputmode="tel"></div>
     </div>
   </main>
@@ -617,29 +617,30 @@ function watermark(src,maxSide,asCanvas,level){
   const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');ctx.drawImage(src,0,0,W,H);
   const lv=level||S.wmLevel;
   if(lv==='minima'){wmMinima(ctx,W,H);return asCanvas?c:c.toDataURL('image/jpeg',.72);}
-  const L={suave:{a:.34,sy:2.7,b:.4,cross:0},media:{a:.44,sy:2.1,b:.5,cross:.18},fuerte:{a:.5,sy:1.75,b:.55,cross:.28}}[lv]||{a:.44,sy:2.1,b:.5,cross:.18};
+  /* tenues a propósito: la cantidad protege, la foto tiene que seguir siendo lo que se ve */
+  const L={suave:{a:.13,sy:2.7,b:.10,cross:0,k:.05},media:{a:.18,sy:2.1,b:.13,cross:.07,k:.06},fuerte:{a:.24,sy:1.75,b:.16,cross:.10,k:.08}}[lv]||{a:.18,sy:2.1,b:.13,cross:.07,k:.06};
   const fs=Math.max(16,Math.round(W/16)),t1=S.wm.toUpperCase(),t2=S.studio,stepY=fs*L.sy,stepX=fs*(t1.length*.72+1.2);
   ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/7);ctx.font='800 '+fs+'px Inter, system-ui';
-  for(let yy=-H*1.2,row=0;yy<H*1.2;yy+=stepY,row++){for(let xx=-W*1.4+(row%2)*stepX/2;xx<W*1.4;xx+=stepX){ctx.fillStyle='rgba(255,255,255,'+L.a+')';ctx.fillText(t1,xx,yy);ctx.strokeStyle='rgba(0,0,0,.22)';ctx.lineWidth=1;ctx.strokeText(t1,xx,yy);}}
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/7);ctx.font='700 '+fs+'px Inter, system-ui';
+  for(let yy=-H*1.2,row=0;yy<H*1.2;yy+=stepY,row++){for(let xx=-W*1.4+(row%2)*stepX/2;xx<W*1.4;xx+=stepX){ctx.fillStyle='rgba(255,255,255,'+L.a+')';ctx.fillText(t1,xx,yy);ctx.strokeStyle='rgba(0,0,0,'+L.k+')';ctx.lineWidth=1;ctx.strokeText(t1,xx,yy);}}
   ctx.font='600 '+Math.round(fs*.55)+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,'+L.b+')';
   for(let yy=-H*1.2+stepY/2;yy<H*1.2;yy+=stepY){for(let xx=-W*1.2;xx<W*1.4;xx+=stepX*.9)ctx.fillText(t2,xx,yy);}
-  ctx.restore();ctx.save();ctx.translate(W/2,H/2);ctx.rotate(Math.PI/6);ctx.font='800 '+Math.round(fs*.7)+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,'+L.cross+')';
+  ctx.restore();ctx.save();ctx.translate(W/2,H/2);ctx.rotate(Math.PI/6);ctx.font='700 '+Math.round(fs*.7)+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,'+L.cross+')';
   if(L.cross)for(let yy=-H;yy<H;yy+=stepY*1.3){for(let xx=-W*1.3;xx<W*1.3;xx+=stepX*1.1)ctx.fillText(t1,xx,yy);}ctx.restore();
   return asCanvas?c:c.toDataURL('image/jpeg',.72);
 }
 /* Mínima: una sola marca suave en el centro y el nombre del estudio en una esquina (para muestrarios de fiestas) */
 function wmMinima(ctx,W,H){
   const fs=Math.max(14,Math.round(Math.min(W,H)/9));ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/12);ctx.font='800 '+fs+'px Inter, system-ui';ctx.lineWidth=Math.max(1,fs/40);
-  ctx.fillStyle='rgba(255,255,255,.30)';ctx.strokeStyle='rgba(0,0,0,.12)';ctx.fillText(S.wm.toUpperCase(),0,0);ctx.strokeText(S.wm.toUpperCase(),0,0);ctx.restore();
+  ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/12);ctx.font='700 '+fs+'px Inter, system-ui';ctx.lineWidth=Math.max(1,fs/40);
+  ctx.fillStyle='rgba(255,255,255,.22)';ctx.strokeStyle='rgba(0,0,0,.06)';ctx.fillText(S.wm.toUpperCase(),0,0);ctx.strokeText(S.wm.toUpperCase(),0,0);ctx.restore();
   const fs2=Math.max(11,Math.round(Math.min(W,H)/30));ctx.save();ctx.font='600 '+fs2+'px Inter, system-ui';ctx.textAlign='right';ctx.textBaseline='bottom';
-  ctx.fillStyle='rgba(255,255,255,.55)';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=fs2/3;ctx.fillText(S.studio,W-fs2,H-fs2*.8);ctx.restore();
+  ctx.fillStyle='rgba(255,255,255,.45)';ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=fs2/3;ctx.fillText(S.studio,W-fs2,H-fs2*.8);ctx.restore();
 }
 function thumb(src,maxSide,asCanvas,level){
   const k=Math.min(1,maxSide/Math.max(src.width,src.height));const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);
   const ctx=c.getContext('2d');ctx.drawImage(src,0,0,c.width,c.height);
-  if((level||S.wmLevel)==='minima'){wmMinima(ctx,c.width,c.height);return asCanvas?c:c.toDataURL('image/jpeg',.7);}const fs=Math.round(c.width/11);ctx.font='800 '+fs+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,.5)';ctx.textAlign='center';
+  if((level||S.wmLevel)==='minima'){wmMinima(ctx,c.width,c.height);return asCanvas?c:c.toDataURL('image/jpeg',.7);}const ta={suave:.16,media:.22,fuerte:.28}[level||S.wmLevel]||.22,fs=Math.round(c.width/11);ctx.font='700 '+fs+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,'+ta+')';ctx.textAlign='center';
   ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(-Math.PI/7);for(let yy=-c.height;yy<c.height;yy+=fs*2.2)ctx.fillText(S.wm.toUpperCase(),0,yy);ctx.restore();
   return asCanvas?c:c.toDataURL('image/jpeg',.7);
 }
@@ -883,8 +884,8 @@ function openSecs(a){
   draw();
 }
 $('#sPublish').onclick=()=>{S.cur.published=S.cur.acts.map(a=>a.id);S.cur.pubC=[];persist(true);renderSchool();toast('Publicado. En unos segundos la página ya está actualizada.');};
-$('#sView').onclick=()=>window.open(hrefOf(S.cur),'_blank','noopener');
-async function copyLink(s){if(!s.published.length)toast('Ojo: esta página todavía no tiene álbumes publicados.');try{await navigator.clipboard.writeText(hrefOf(s));if(s.published.length)toast('Link copiado. Pegalo en WhatsApp o en tus redes.');}catch(_){prompt('Copiá el link de tu página:',hrefOf(s));}}
+$('#sView').onclick=()=>openPublic(S.cur);
+async function copyLink(s){if(!s){try{await navigator.clipboard.writeText(location.href);toast('Link copiado.');}catch(_){prompt('Copiá el link:',location.href);}return;}if(!s.published.length)toast('Ojo: esta página todavía no tiene álbumes publicados.');try{await navigator.clipboard.writeText(hrefOf(s));if(s.published.length)toast('Link copiado. Pegalo en WhatsApp o en tus redes.');}catch(_){prompt('Copiá el link de tu página:',hrefOf(s));}}
 $('#sCopy').onclick=()=>copyLink(S.cur);
 function askDelete(s,a){
   $('#sheetBox').innerHTML='<h2>¿Borrar este álbum?</h2><p class="sub">'+esc(albumName(a))+' · '+nfmt(nFotos(a))+' fotos. Sale de tu página y se borran sus vistas previas del servidor. Tus originales no se tocan.</p><button class="btn danger" id="dGo" style="width:100%;margin-top:16px">Sí, borrar el álbum</button><button class="btn ghost" id="dNo" style="width:100%;margin-top:8px">Cancelar</button>';sheet.classList.add('show');
@@ -1077,7 +1078,7 @@ S.ptab='actos';
 function openPublic(s){
   S.pubSchool=s;S.sel=new Map();S.extras={};S.printPick={};S.ptab='actos';brand();$('#pHeroTxt').textContent=TYPES[s.type].hero+' Lo mandás por WhatsApp y te llegan en alta calidad, sin marca de agua.';
   $('#panel').classList.add('hide');$('#pub').classList.remove('hide');
-  const prev=S.mode==='panel';$('#prevBar').classList.toggle('hide',!prev);
+  const prev=S.mode==='panel';$('#prevBar').classList.toggle('hide',!prev&&!S.ownerView);
   if(prev&&!NAV_R)S.prevFrom=S.cur?{v:'school',id:S.cur.id}:{v:'tab',t:S.curTab||'colegios'};
   $('#pSchool').textContent=s.name;showPub('#vSchool');renderPubActs();navPush({v:'pub',id:s.id});
 }
@@ -1087,10 +1088,13 @@ function leavePreview(go){
   $('#prevBar').classList.add('hide');$('#pub').classList.add('hide');$('#panel').classList.remove('hide');updateCart();
   if(go){const f=S.prevFrom||{v:'tab',t:'colegios'},s=f.v==='school'&&S.schools.find(x=>x.id===f.id);if(s)openSchool(s);else tab(f.t||'colegios');}
 }
-$('#prevBack').onclick=()=>leavePreview(true);
+$('#prevBack').onclick=()=>{if(S.mode==='panel')leavePreview(true);else location.href=/^https?:$/.test(location.protocol)?location.origin+'/':location.pathname;};
+/* si quien abre la página pública es el fotógrafo dueño (con su sesión en este navegador), ve la barra para volver a su panel */
+async function ownerBar(){try{const {data}=await SB.auth.getSession();const u=data&&data.session&&data.session.user;
+  if(u&&u.id===S.ownerId&&S.mode==='public'){$('#prevBar span').textContent='Estás viendo tu página como la ven las familias';$('#prevBack').textContent='← Ir a mi panel';S.ownerView=true;$('#prevBar').classList.remove('hide');}}catch(_){}}
 $('#prevCopy').onclick=()=>copyLink(S.pubSchool);
 
-$('#asFam2').onclick=()=>{const s=S.cur||S.schools.find(x=>x.published.length)||S.schools[0];if(!s){toast('Primero creá una página.');return;}window.open(hrefOf(s),'_blank','noopener');};
+$('#asFam2').onclick=()=>{const s=S.cur||S.schools.find(x=>x.published.length)||S.schools[0];if(!s){toast('Primero creá una página.');return;}openPublic(s);};
 $('#toLogin').onclick=logout;
 function showPub(id){['#vSchool','#vAct'].forEach(v=>$(v).classList.toggle('hide',v!==id));window.scrollTo(0,0);updateCart();}
 function listCard(img,title,sub,onclick,wide){const b=document.createElement('button');b.className='act';
@@ -1184,7 +1188,7 @@ function updateCart(){
 function openViewer(i){S.vi=i;paintViewer();$('#viewer').classList.add('show');document.body.style.overflow='hidden';navPush(Object.assign({},history.state||{},{viewer:true}));}
 function fitFrame(){const p=S.visible&&S.visible[S.vi];if(!p)return;const st=$('#frame').parentElement,cs=getComputedStyle(st),aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=Math.min(aw/p.w,ah/p.h);const f=$('#frame');f.style.width=Math.max(1,Math.floor(p.w*k))+'px';f.style.height=Math.max(1,Math.floor(p.h*k))+'px';}
 window.addEventListener('resize',()=>{if($('#viewer').classList.contains('show'))fitFrame();});
-function paintViewer(){const p=S.visible[S.vi];$('#frame').classList.toggle('clear',!!(p.pay&&p.pay.act&&p.pay.act.wmL==='minima'));requestAnimationFrame(fitFrame);$('#vBlur').src=p.prev;$('#vSharp').src=p.prev;$('#vIdx').textContent=(S.vi+1)+' / '+S.visible.length;syncPick();}
+function paintViewer(){const p=S.visible[S.vi];$('#frame').classList.add('clear');requestAnimationFrame(fitFrame);$('#vBlur').src=p.prev;$('#vSharp').src=p.prev;$('#vIdx').textContent=(S.vi+1)+' / '+S.visible.length;syncPick();}
 function syncPick(){const p=S.visible[S.vi],on=S.secAct?inSel(p.k):S.sel.has(p.k),b=$('#vPick');b.textContent=S.secAct?(on?'✓ En tu selección · cambiar':'Agregar a mi selección'):(on?'✓ Elegido':(S.wide?'Elegir este recuerdo':'Elegir esta foto'));b.classList.toggle('sel',on);}
 function closeViewer(){if(history.state&&history.state.viewer){history.back();return;}closeViewerQuiet();}
 $('#vClose').onclick=closeViewer;
@@ -1380,7 +1384,7 @@ async function loadPublic(eSlug,pSlug){
   const {data,error}=await SB.from('galeria_publicas').select('user_id,slug,datos').eq('slug',eSlug).maybeSingle();
   if(error){console.error(error);pubMsg('No pudimos cargar la página. Revisá tu conexión y volvé a intentar.');return;}
   if(!data){pubMsg('No encontramos esta página. Revisá el link que te pasaron.');return;}
-  const d=data.datos||{};S.ownerId=data.user_id;S.slugE=data.slug;
+  const d=data.datos||{};S.ownerId=data.user_id;S.slugE=data.slug;ownerBar();
   ['studio','logo','color','bg','wa','alias','cobro','dig','ext'].forEach(k=>{if(d[k]!==undefined&&d[k]!==null)S[k]=d[k];});
   S.schools=(d.pages||[]).map(pg=>({id:pg.id,type:pg.type||'evento',name:pg.name,loc:pg.loc||'',slug:pg.slug,cursos:[],pubC:[],
     acts:(pg.acts||[]).map(a=>hydrateAct(Object.assign({},a),data.user_id))}));
