@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galería de Fotos</title>
+<title>Galería de Fotos · Digital Carmelo</title>
 <meta name="description" content="Mirá las fotos, elegí las que querés y mandá tu pedido por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -15,7 +15,9 @@
 <meta property="og:image:alt" content="Galería de fotos para elegir y pedir.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://galeria.digitalcarmelo.com/og-galeria.jpg">
-<meta name="theme-color" content="#141B3D">
+<meta name="theme-color" content="#090a28">
+<link rel="icon" type="image/png" href="/assets/dc-coin.png">
+<link rel="apple-touch-icon" href="/assets/dc-coin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -314,27 +316,30 @@ input,select{font:inherit;color:inherit}
 .pubmsg{padding:48px 0;color:var(--muted);font-size:17px;line-height:1.5}
 .btn.danger{background:#fff;color:#B4232F;border:1px solid #F0C8CC}
 </style>
+<link rel="stylesheet" href="/css/account.css">
 </head>
 <body>
 
 <!-- ============ LOGIN ============ -->
 <section id="login" class="hide">
-  <form class="box" id="loginForm" novalidate>
+  <form class="box" id="loginForm">
+    <img class="account-brand" src="/assets/dc-coin.png" alt="Digital Carmelo" width="64" height="64">
     <div class="mark">Digital Carmelo · Suite Potenciadora</div>
     <h1>Galería de Fotos</h1>
-    <p>Tu portal para vender fotos de actos, comuniones, partidos y eventos. Entrá con tu cuenta de Digital Carmelo.</p>
+    <p class="account-copy">Tu portal para vender fotos de actos, comuniones, partidos y eventos. Entrá con tu cuenta de Digital Carmelo.</p>
     <div class="field"><label for="lu">Email</label><input id="lu" type="email" autocomplete="email" inputmode="email" required></div>
-    <div class="field"><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="lp">Contraseña</label><div class="account-password"><input id="lp" type="password" autocomplete="current-password" required><button class="account-password-toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña" aria-pressed="false" aria-controls="lp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
     <p class="lerr" id="loginErr" role="alert"></p>
     <button class="btn" type="submit" id="loginBtn">Entrar a mi panel</button>
-    <div class="llinks"><a id="lForgot" target="_blank" rel="noopener">Olvidé mi contraseña</a><a id="lRegister" target="_blank" rel="noopener">Crear mi cuenta</a></div>
+    <div class="llinks"><a id="lForgot" >Olvidé mi contraseña</a><a id="lRegister" >Crear mi cuenta en la Suite</a></div>
+    <a class="account-suite" href="https://suite.digitalcarmelo.com/">Volver a la Suite</a>
     <p class="dcfirma">Desarrollado por <a href="https://www.instagram.com/filmarte_audiovisuales/" target="_blank" rel="noopener">Filmarte Audiovisuales</a> · <a href="https://digitalcarmelo.com/" target="_blank" rel="noopener">Digital Carmelo</a> ♥ · by Caro Castro<br>Todos los derechos reservados · Prohibida su venta y su redistribución</p>
   </form>
 </section>
 
 <!-- ============ ESPERA / SIN ACCESO / PRIMER INGRESO ============ -->
 <section id="gate">
-  <div class="box" id="gateBox"><div class="mark">Digital Carmelo · Suite Potenciadora</div><h1>Galería de Fotos</h1><p>Cargando…</p></div>
+  <div class="box" id="gateBox"><img class="account-brand" src="/assets/dc-coin.png" alt="Digital Carmelo" width="64" height="64"><div class="mark">Digital Carmelo · Suite Potenciadora</div><h1>Galería de Fotos</h1><p>Cargando…</p></div>
 </section>
 
 <!-- ============ PANEL ============ -->
@@ -353,7 +358,7 @@ input,select{font:inherit;color:inherit}
     <p class="demo-note" id="acctNote"></p>
   </aside>
   <div class="appmain">
-  <header class="apphead"><div class="who"><span class="ini" id="whoIni">EA</span><div><b id="who">Estudio Aurora</b><small id="whoSub">Galería de Fotos · Mis páginas</small><small class="savest" id="saveSt" role="status"></small></div></div><div class="headbtns"><button class="btn gold" id="asFam2">Ver mi página</button><button class="btn soft" id="toLogin">Salir</button></div></header>
+  <header class="apphead"><div class="who"><span class="ini" id="whoIni">EA</span><div><b id="who">Estudio Aurora</b><small id="whoSub">Galería de Fotos · Mis páginas</small><small class="savest" id="saveSt" role="status"></small></div></div><div class="headbtns"><button class="btn gold" id="asFam2">Ver mi página</button><a class="btn soft" href="https://suite.digitalcarmelo.com/">Mi Suite</a><button class="btn soft" id="toLogin">Cerrar sesión</button></div></header>
 
   <!-- Colegios -->
   <main class="pmain" id="tColegios">
@@ -651,17 +656,21 @@ function uniqueSlug(base,taken){let b=slug(base)||'pagina';if(b.length<3)b=(b+'-
 
 /* ---------- ingreso y acceso ---------- */
 function show(id){['#login','#gate','#panel','#pub'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0);}
-function gate(html){$('#gateBox').innerHTML='<div class="mark">Digital Carmelo · Suite Potenciadora</div><h1>Galería de Fotos</h1>'+html;show('#gate');}
+function gate(html){$('#gateBox').innerHTML='<img class="account-brand" src="/assets/dc-coin.png" alt="Digital Carmelo" width="64" height="64"><div class="mark">Digital Carmelo · Suite Potenciadora</div><h1>Galería de Fotos</h1>'+html;show('#gate');}
 const dcWaLink=t=>'https://wa.me/'+CFG.dcWa+'?text='+encodeURIComponent(t);
 $('#lForgot').href=CFG.suite+'cuenta/restablecer';$('#lRegister').href=CFG.suite;
+$('#togglePassword').onclick=()=>{const input=$('#lp'),showing=input.type==='password';input.type=showing?'text':'password';$('#togglePassword').setAttribute('aria-pressed',String(showing));$('#togglePassword').setAttribute('aria-label',showing?'Ocultar contraseña':'Mostrar contraseña');};
 $('#loginForm').onsubmit=async e=>{
   e.preventDefault();const em=$('#lu').value.trim(),pw=$('#lp').value;$('#loginErr').textContent='';
   if(!em||!pw){$('#loginErr').textContent='Completá tu email y tu contraseña.';return;}
   const b=$('#loginBtn');b.disabled=true;b.textContent='Entrando…';
-  const {data,error}=await SB.auth.signInWithPassword({email:em,password:pw});
-  b.disabled=false;b.textContent='Entrar a mi panel';
-  if(error){$('#loginErr').textContent=/confirm/i.test(error.message)?'Primero confirmá tu email con el link que te mandamos.':'El email o la contraseña no coinciden. Probá de nuevo.';return;}
-  startPanel(data.session);
+  try {
+    const {data,error}=await SB.auth.signInWithPassword({email:em,password:pw});
+    if(error){$('#loginErr').textContent=/confirm/i.test(error.message)?'Primero confirmá tu email con el link que te mandamos.':'El email o la contraseña no coinciden. Probá de nuevo.';return;}
+    await startPanel(data.session);
+  } catch(err) {
+    console.error(err);$('#loginErr').textContent='No pudimos conectar. Revisá tu conexión y volvé a intentar.';
+  } finally { b.disabled=false;b.textContent='Entrar a mi panel'; }
 };
 async function accessRow(){const {data,error}=await SB.rpc('get_my_product_access_v2',{p_product_slug:CFG.product});if(error)throw error;return Array.isArray(data)?data[0]:data;}
 async function startPanel(session){
@@ -706,7 +715,20 @@ function enterPanel(){
   setSave('Todo guardado ✓');tab('colegios');loadOrders();
   clearInterval(window._ordT);window._ordT=setInterval(()=>{if(!document.hidden&&S.mode==='panel')loadOrders(true);},60000);
 }
-async function logout(){try{await flush();}catch(_){}await SB.auth.signOut();location.reload();}
+let signingOut=false;
+async function logout(){
+  if(signingOut)return;
+  if(uploading||saving){toast('Esperá a que terminen de guardarse los cambios antes de salir.');return;}
+  signingOut=true;
+  const buttons=[$('#toLogin'),$('#gOut')].filter(Boolean);buttons.forEach(b=>{b.disabled=true;b.textContent='Cerrando sesión…';});
+  try {
+    clearTimeout(saveT);await flush();
+    if(pending||saving){toast('Todavía hay cambios sin guardar. Revisá tu conexión antes de salir.');return;}
+    const {error}=await SB.auth.signOut({scope:'local'});if(error)throw error;
+    location.reload();
+  } catch(err) { console.error(err);toast('No pudimos cerrar la sesión. Volvé a intentar.'); }
+  finally {signingOut=false;buttons.forEach(b=>{b.disabled=false;b.textContent=b.id==='toLogin'?'Cerrar sesión':'Salir';});}
+}
 SB.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_OUT'&&S.mode==='panel'&&S.uid)location.reload();if(session&&S.uid&&session.user.id!==S.uid)location.reload();});
 
 /* ---------- pedidos guardados ---------- */
