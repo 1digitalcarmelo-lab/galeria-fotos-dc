@@ -4,20 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galería de Fotos · Digital Carmelo</title>
-<meta name="description" content="Mirá las fotos, elegí las que querés y mandá tu pedido por WhatsApp.">
+<meta name="description" content="Vendé las fotos de actos, comuniones y partidos desde tu propia página, con tu marca.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Fotos para elegir y pedir">
-<meta property="og:description" content="Mirá las fotos, elegí las que querés y mandá tu pedido por WhatsApp.">
-<meta property="og:image" content="https://galeria.digitalcarmelo.com/og-galeria.jpg">
+<meta property="og:title" content="Galería de Fotos · Digital Carmelo">
+<meta property="og:description" content="Vendé las fotos de actos, comuniones y partidos desde tu propia página, con tu marca.">
+<meta property="og:image" content="https://galeria.digitalcarmelo.com/og-digital-carmelo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Galería de fotos para elegir y pedir.">
+<meta property="og:image:alt" content="Galería de Fotos de Digital Carmelo: vendé fotos de eventos desde tu propia página.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://galeria.digitalcarmelo.com/og-galeria.jpg">
+<meta name="twitter:title" content="Galería de Fotos · Digital Carmelo">
+<meta name="twitter:description" content="Vendé las fotos de actos, comuniones y partidos desde tu propia página, con tu marca.">
+<meta name="twitter:image" content="https://galeria.digitalcarmelo.com/og-digital-carmelo.jpg">
 <meta name="theme-color" content="#090a28">
 <link rel="icon" type="image/png" href="/assets/dc-coin.png">
-<link rel="apple-touch-icon" href="/assets/dc-coin.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Galería DC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
@@ -333,6 +338,7 @@ input,select{font:inherit;color:inherit}
     <button class="btn" type="submit" id="loginBtn">Entrar a mi panel</button>
     <div class="llinks"><a id="lForgot" >Olvidé mi contraseña</a><a id="lRegister" >Crear mi cuenta en la Suite</a></div>
     <a class="account-suite" href="https://suite.digitalcarmelo.com/">Volver a la Suite</a>
+    <div class="account-install"><button class="install-button" type="button" data-install hidden>Instalar Galería</button><p data-install-note hidden>Acceso directo desde tu computadora. Necesita internet.</p></div>
     <p class="dcfirma">Desarrollado por <a href="https://www.instagram.com/filmarte_audiovisuales/" target="_blank" rel="noopener">Filmarte Audiovisuales</a> · <a href="https://digitalcarmelo.com/" target="_blank" rel="noopener">Digital Carmelo</a> ♥ · by Caro Castro<br>Todos los derechos reservados · Prohibida su venta y su redistribución</p>
   </form>
 </section>
@@ -358,7 +364,7 @@ input,select{font:inherit;color:inherit}
     <p class="demo-note" id="acctNote"></p>
   </aside>
   <div class="appmain">
-  <header class="apphead"><div class="who"><span class="ini" id="whoIni">EA</span><div><b id="who">Estudio Aurora</b><small id="whoSub">Galería de Fotos · Mis páginas</small><small class="savest" id="saveSt" role="status"></small></div></div><div class="headbtns"><button class="btn gold" id="asFam2">Ver mi página</button><a class="btn soft" href="https://suite.digitalcarmelo.com/">Mi Suite</a><button class="btn soft" id="toLogin">Cerrar sesión</button></div></header>
+  <header class="apphead"><div class="who"><span class="ini" id="whoIni">EA</span><div><b id="who">Estudio Aurora</b><small id="whoSub">Galería de Fotos · Mis páginas</small><small class="savest" id="saveSt" role="status"></small></div></div><div class="headbtns"><button class="btn soft" type="button" data-install hidden>Instalar Galería</button><button class="btn gold" id="asFam2">Ver mi página</button><a class="btn soft" href="https://suite.digitalcarmelo.com/">Mi Suite</a><button class="btn soft" id="toLogin">Cerrar sesión</button></div></header>
 
   <!-- Colegios -->
   <main class="pmain" id="tColegios">
@@ -511,6 +517,16 @@ input,select{font:inherit;color:inherit}
 <div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
 <div class="toast" id="toast"></div>
 
+<dialog id="installHelp" class="install-dialog" aria-labelledby="installTitle">
+  <button type="button" class="install-close" data-install-close aria-label="Cerrar ayuda de instalación">×</button>
+  <h2 id="installTitle">Galería en tu computadora</h2>
+  <p>Instalala para abrirla desde su propio icono, en una ventana independiente.</p>
+  <p>En <strong>Chrome o Edge</strong>, abrí el menú de los tres puntos y buscá <strong>Instalar Galería de Fotos</strong> o <strong>Instalar esta página como una aplicación</strong>. La opción también puede aparecer junto a la barra de direcciones.</p>
+  <p>Si tu navegador no ofrece instalar, podés seguir usando Galería desde esta página.</p>
+  <p class="install-note">Usás la misma cuenta de Digital Carmelo. Necesitás conexión para cargar fotos y pedidos.</p>
+  <p id="installMessage" role="status"></p>
+</dialog>
+<script src="/js/pwa.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
 (function(){

@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Galería de Fotos · Digital Carmelo",
+  "short_name": "Galería DC",
+  "description": "Tu galería para publicar fotos de eventos y organizar pedidos con tu marca.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090a28",
+  "theme_color": "#090a28",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
