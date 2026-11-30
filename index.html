@@ -212,6 +212,7 @@ input,select{font:inherit;color:inherit}
 .frame{position:relative;flex:none;width:300px;height:375px;border-radius:6px;overflow:hidden;background:#1a232d}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .frame .blur{filter:blur(16px) saturate(.9);transform:scale(1.08)}
+.frame.clear .blur{display:none}.frame.clear .sharp{-webkit-mask-image:none;mask-image:none;animation:none}
 .frame .sharp{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 44%,#000 47%,#000 53%,transparent 56%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,transparent 44%,#000 47%,#000 53%,transparent 56%,transparent 100%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-position:0 50%;mask-position:0 50%}
 @media (prefers-reduced-motion:no-preference){.frame .sharp{animation:sweep 4.2s cubic-bezier(0.77,0,0.175,1) infinite alternate}}
 @keyframes sweep{from{-webkit-mask-position:0 30%;mask-position:0 30%}to{-webkit-mask-position:0 70%;mask-position:0 70%}}
@@ -287,7 +288,7 @@ input,select{font:inherit;color:inherit}
 .secopt[disabled]{opacity:.45;cursor:default}
 .secopt span{margin-left:auto;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .secthumb{width:100%;max-height:38vh;object-fit:contain;border-radius:10px;background:#EEF1F5;display:block;margin-top:10px}
-.secrow{display:grid;grid-template-columns:1fr 84px 36px;gap:8px;margin-top:8px;align-items:center}
+.secrow{display:grid;grid-template-columns:1fr 64px 64px 36px;gap:8px;margin-top:8px;align-items:center}
 .secrow input{min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font:inherit}
 .seclist{margin-top:14px}.seclist .sl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
 .seclist .sl b{display:flex;justify-content:space-between;gap:8px}.seclist .sl small{display:block;color:var(--muted);margin-top:4px;font-size:14px}
@@ -409,6 +410,7 @@ input,select{font:inherit;color:inherit}
         <div class="field"><label for="naTurno" id="naTurnoL">Detalle (opcional)</label><input id="naTurno"></div>
         <div class="field"><label for="naYear">Año</label><input id="naYear" class="tab-num" inputmode="numeric"></div>
       </div>
+      <div class="field"><label for="naWm">Marca de agua de este álbum</label><select id="naWm"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Suave · se ve más la foto</option><option value="media">Media · recomendada</option><option value="fuerte">Fuerte · máxima protección</option></select></div>
       <p class="note">Cada álbum queda online <b>60 días</b> y lo podés extender. Las fotos se numeran en el orden de tus archivos, así encontrás el original fácil cuando llega un pedido.</p>
       <label class="drop" for="naFiles"><div><b>Elegir las fotos del álbum</b><br><span>JPG o PNG · podés elegir la carpeta entera</span></div></label>
       <input type="file" id="naFiles" accept="image/*" multiple class="hide">
@@ -465,9 +467,9 @@ input,select{font:inherit;color:inherit}
         <div class="field"><span class="flabel">Color de fondo</span><div class="colorrow"><input type="color" id="mBg"><code id="mBgT"></code></div></div>
       </div>
       <div class="field"><label for="mWm">Texto de la marca de agua</label><input id="mWm"></div>
-      <div class="field"><label for="mWmL">Intensidad de la marca de agua</label><select id="mWmL"><option value="suave">Suave · se ve más la foto</option><option value="media">Media · recomendada</option><option value="fuerte">Fuerte · máxima protección</option></select></div>
+      <div class="field"><label for="mWmL">Intensidad de la marca de agua</label><select id="mWmL"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Suave · se ve más la foto</option><option value="media">Media · recomendada</option><option value="fuerte">Fuerte · máxima protección</option></select></div>
       <img id="wmPrev" alt="Vista previa de la marca de agua" style="width:100%;max-width:360px;border-radius:8px;margin-top:12px;display:block">
-      <p class="note">Así ven las familias tus fotos. Aun en "Suave", la foto sale chica y con marca: nunca se publica el original. La marca de agua se pone al subir cada álbum: si la cambiás, se aplica a los álbumes que subas desde ahora.</p>
+      <p class="note">Así ven las familias tus fotos. Aun en "Mínima", la foto sale chica y con marca: nunca se publica el original. Es la que se elige sola al subir un álbum, y la podés cambiar para cada álbum. La marca se pone al subir: si la cambiás, se aplica a los álbumes que subas desde ahora.</p>
       <div class="field"><label for="mWa">WhatsApp donde te llegan los pedidos</label><input id="mWa" inputmode="tel"></div>
     </div>
   </main>
@@ -490,6 +492,7 @@ input,select{font:inherit;color:inherit}
 
 <!-- ============ PÁGINA PÚBLICA ============ -->
 <section id="pub" class="hide">
+  <div class="backpill hide" id="prevBar" style="position:sticky;top:0;z-index:40"><span>Vista previa · así la ven las familias</span><div class="bpbtns"><button type="button" class="bpout" id="prevCopy">Copiar link</button><button type="button" class="bpgo" id="prevBack">← Volver al panel</button></div></div>
     <div class="wrap"><header class="top"><span class="mono" id="pMono"></span><span id="pStudio"></span></header></div>
   <main id="vSchool" class="wrap">
     <section class="phero"><h1 id="pSchool"></h1><p id="pHeroTxt"></p></section>
@@ -575,7 +578,10 @@ const TYPES={
   comunion:{label:'Parroquia',album:'Primera comunión',det:'Grupo o fecha (opcional)',detV:'Grupo de los sábados',hero:'Elegí la celebración, mirá las fotos y armá tu pedido.',who:'Nombre de quien sale en las fotos',whoM:'Nombre',g:'Grupo o catequesis (opcional)',gPh:'Ej: Grupo de los sábados',gReq:false,foot:'Fotografía de comuniones y bautismos'},
   evento:{label:'Evento',album:'Fiesta de fin de año',det:'Detalle (opcional)',detV:'',hero:'Elegí el álbum, mirá las fotos y armá tu pedido.',who:'Nombre de quien sale en las fotos',whoM:'Nombre',g:'Detalle (opcional)',gPh:'Ej: Mesa 4',gReq:false,foot:'Fotografía de eventos'}};
 const PRESETS={xv:{label:'XV o book',secs:[['Gigantografía',3],['Numeración de mesas',2],['Libro de firmas',20]]},boda:{label:'Boda',secs:[['Gigantografía',3],['Cuadro principal',1],['Libro de firmas',20],['Álbum',60]]},comu:{label:'Comunión',secs:[['Cuadro',1],['Estampitas',2]]}};
-const preset=k=>PRESETS[k].secs.map(([name,max])=>({name,max}));
+const preset=k=>PRESETS[k].secs.map(([name,max])=>({name,min:1,max}));
+/* rango de cada sección: desde (0 = opcional) y hasta */
+const smin=x=>Math.max(0,Math.min(x.min==null?0:+x.min,x.max));
+const rng=x=>{const a=smin(x);return a===x.max?(x.max===1?'1 foto':x.max+' fotos'):a>0?'entre '+a+' y '+x.max:'hasta '+x.max;};
 const mkCurso=()=>null;
 
 /* ---------- fotos de ejemplo ---------- */
@@ -606,10 +612,12 @@ function makeSample(seed,land){
   g=ctx.createRadialGradient(W*.3,H*.2,10,W*.3,H*.2,W);g.addColorStop(0,'rgba(255,250,235,.18)');g.addColorStop(1,'rgba(0,0,0,.12)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   return{canvas:c,names:[...new Set(names)],land};
 }
-function watermark(src,maxSide,asCanvas){
+function watermark(src,maxSide,asCanvas,level){
   const k=Math.min(1,maxSide/Math.max(src.width,src.height)),W=Math.round(src.width*k),H=Math.round(src.height*k);
   const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');ctx.drawImage(src,0,0,W,H);
-  const L={suave:{a:.34,sy:2.7,b:.4,cross:0},media:{a:.44,sy:2.1,b:.5,cross:.18},fuerte:{a:.5,sy:1.75,b:.55,cross:.28}}[S.wmLevel]||{a:.44,sy:2.1,b:.5,cross:.18};
+  const lv=level||S.wmLevel;
+  if(lv==='minima'){wmMinima(ctx,W,H);return asCanvas?c:c.toDataURL('image/jpeg',.72);}
+  const L={suave:{a:.34,sy:2.7,b:.4,cross:0},media:{a:.44,sy:2.1,b:.5,cross:.18},fuerte:{a:.5,sy:1.75,b:.55,cross:.28}}[lv]||{a:.44,sy:2.1,b:.5,cross:.18};
   const fs=Math.max(16,Math.round(W/16)),t1=S.wm.toUpperCase(),t2=S.studio,stepY=fs*L.sy,stepX=fs*(t1.length*.72+1.2);
   ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/7);ctx.font='800 '+fs+'px Inter, system-ui';
@@ -620,9 +628,18 @@ function watermark(src,maxSide,asCanvas){
   if(L.cross)for(let yy=-H;yy<H;yy+=stepY*1.3){for(let xx=-W*1.3;xx<W*1.3;xx+=stepX*1.1)ctx.fillText(t1,xx,yy);}ctx.restore();
   return asCanvas?c:c.toDataURL('image/jpeg',.72);
 }
-function thumb(src,maxSide,asCanvas){
+/* Mínima: una sola marca suave en el centro y el nombre del estudio en una esquina (para muestrarios de fiestas) */
+function wmMinima(ctx,W,H){
+  const fs=Math.max(14,Math.round(Math.min(W,H)/9));ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/12);ctx.font='800 '+fs+'px Inter, system-ui';ctx.lineWidth=Math.max(1,fs/40);
+  ctx.fillStyle='rgba(255,255,255,.30)';ctx.strokeStyle='rgba(0,0,0,.12)';ctx.fillText(S.wm.toUpperCase(),0,0);ctx.strokeText(S.wm.toUpperCase(),0,0);ctx.restore();
+  const fs2=Math.max(11,Math.round(Math.min(W,H)/30));ctx.save();ctx.font='600 '+fs2+'px Inter, system-ui';ctx.textAlign='right';ctx.textBaseline='bottom';
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=fs2/3;ctx.fillText(S.studio,W-fs2,H-fs2*.8);ctx.restore();
+}
+function thumb(src,maxSide,asCanvas,level){
   const k=Math.min(1,maxSide/Math.max(src.width,src.height));const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);
-  const ctx=c.getContext('2d');ctx.drawImage(src,0,0,c.width,c.height);const fs=Math.round(c.width/11);ctx.font='800 '+fs+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,.5)';ctx.textAlign='center';
+  const ctx=c.getContext('2d');ctx.drawImage(src,0,0,c.width,c.height);
+  if((level||S.wmLevel)==='minima'){wmMinima(ctx,c.width,c.height);return asCanvas?c:c.toDataURL('image/jpeg',.7);}const fs=Math.round(c.width/11);ctx.font='800 '+fs+'px Inter, system-ui';ctx.fillStyle='rgba(255,255,255,.5)';ctx.textAlign='center';
   ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(-Math.PI/7);for(let yy=-c.height;yy<c.height;yy+=fs*2.2)ctx.fillText(S.wm.toUpperCase(),0,yy);ctx.restore();
   return asCanvas?c:c.toDataURL('image/jpeg',.7);
 }
@@ -632,7 +649,7 @@ function cover(a){return a.photos&&a.photos[0]?a.photos[0].th:'';}
 function resetImages(){}
 
 /* ---------- guardar en la nube ---------- */
-const actData=a=>({id:a.id,title:a.title,turno:a.turno||'',year:a.year||'',date:a.date||'',until:a.until,v:a.v||0,files:a.files||[],photos:(a.photos||[]).map(p=>({id:p.id,w:p.w,h:p.h})),secs:a.secs||null});
+const actData=a=>({id:a.id,title:a.title,turno:a.turno||'',year:a.year||'',date:a.date||'',until:a.until,v:a.v||0,files:a.files||[],photos:(a.photos||[]).map(p=>({id:p.id,w:p.w,h:p.h})),secs:a.secs||null,wmL:a.wmL||null});
 function estudioData(){return{studio:S.studio,logo:S.logo,color:S.color,bg:S.bg,wm:S.wm,wmLevel:S.wmLevel,wa:S.wa,alias:S.alias,cobro:S.cobro,dig:S.dig,ext:S.ext,limit:S.limit,seq:S.seq,
   schools:S.schools.map(s=>({id:s.id,type:s.type,name:s.name,loc:s.loc||'',slug:s.slug,published:s.published,acts:s.acts.map(actData)}))};}
 function publicData(){return{studio:S.studio,logo:S.logo,color:S.color,bg:S.bg,wa:S.wa,alias:S.alias,cobro:S.cobro,dig:S.dig,ext:S.ext,
@@ -728,7 +745,7 @@ function enterPanel(){
   S.mode='panel';show('#panel');
   const a=S.access||{},t=a.access_state==='trial_active'?'Prueba gratis activa':'Acceso activo';
   $('#acctNote').textContent=t+' · '+S.email;
-  setSave('Todo guardado ✓');tab('colegios');loadOrders();
+  setSave('Todo guardado ✓');S.navRep=true;tab('colegios');loadOrders();
   clearInterval(window._ordT);window._ordT=setInterval(()=>{if(!document.hidden&&S.mode==='panel')loadOrders(true);},60000);
 }
 let signingOut=false;
@@ -767,12 +784,32 @@ async function loadOrders(quiet){
 async function setOrderStatus(o,st){const prev=o.status;o.status=st;renderOrders();const {error}=await SB.from('galeria_pedidos').update({estado:st}).eq('id',o.dbid);if(error){o.status=prev;renderOrders();toast('No se pudo guardar el cambio. Probá de nuevo.');}}
 const newCode=pre=>pre+'-'+(Date.now()%1e8).toString(36).toUpperCase();
 
+/* ---------- historial: la flecha de atrás del navegador y del celu vuelve a la pantalla anterior ---------- */
+let NAV_R=false;S.navRep=false;
+function navPush(st){if(NAV_R||!/^https?:$/.test(location.protocol))return;try{if(S.navRep){S.navRep=false;history.replaceState(st,'');}else history.pushState(st,'');}catch(_){}}
+function closeViewerQuiet(){$('#viewer').classList.remove('show');document.body.style.overflow='';}
+window.addEventListener('popstate',e=>{
+  const st=e.state;if(!st)return;
+  NAV_R=true;
+  try{
+    sheet.classList.remove('show');
+    if($('#viewer').classList.contains('show')&&!st.viewer){closeViewerQuiet();return;}
+    if(st.viewer){}
+    else if(st.v==='act'&&S.curActId===st.aid&&!$('#vAct').classList.contains('hide')&&!$('#pub').classList.contains('hide')){}
+    else if(st.v==='tab'&&S.mode==='panel'){leavePreview(false);tab(st.t);}
+    else if(st.v==='school'&&S.mode==='panel'){const s=S.schools.find(x=>x.id===st.id);leavePreview(false);if(s)openSchool(s);else tab('colegios');}
+    else if(st.v==='pub'){const s=S.schools.find(x=>x.id===st.id);if(!s){}else if(S.pubSchool===s&&!$('#pub').classList.contains('hide')){showPub('#vSchool');renderPubActs();}else openPublic(s);}
+    else if(st.v==='act'){const s=S.schools.find(x=>x.id===st.pid);if(s){if(S.pubSchool!==s||$('#pub').classList.contains('hide'))openPublic(s);const a=s.acts.find(x=>x.id===st.aid);if(a)openAct(a);}}
+    else if(st.v==='list'&&S.mode==='public')loadPublic(S.slugE,null);
+  }finally{NAV_R=false;}
+});
+
 /* ---------- PANEL ---------- */
 const TABS={colegios:'#tColegios',pedidos:'#tPedidos',productos:'#tProductos',marca:'#tMarca',cobro:'#tCobro'};
 function tab(t){document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));
   ['#tColegios','#tSchool','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$(TABS[t]).classList.remove('hide');S.curTab=t;
   $('#whoSub').textContent='Galería de Fotos · '+{colegios:'Mis páginas',pedidos:'Pedidos',productos:'Productos y precios',marca:'Mi marca',cobro:'Cobro'}[t];syncWho();if(t!=='colegios')S.cur=null;
-  if(t==='colegios'){S.cur=null;renderSchools();}if(t==='pedidos')renderOrders();if(t==='productos')renderProducts();if(t==='marca')fillMarca();if(t==='cobro')fillCobro();window.scrollTo(0,0);}
+  if(t==='colegios'){S.cur=null;renderSchools();}if(t==='pedidos')renderOrders();if(t==='productos')renderProducts();if(t==='marca')fillMarca();if(t==='cobro')fillCobro();window.scrollTo(0,0);navPush({v:'tab',t});}
 document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 const isDirty=s=>s.acts.map(a=>a.id).join()!==s.published.join()||s.cursos.map(c=>c.id).join()!==s.pubC.join();
 function syncWho(){$('#who').textContent=S.studio;const i=$('#whoIni');if(S.logo){i.innerHTML='<img alt="">';i.querySelector('img').src=S.logo;}else i.textContent=S.studio.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');}
@@ -786,14 +823,14 @@ function renderSchools(){
   const box=$('#schoolList');box.innerHTML='';
   S.schools.forEach(s=>{
     const d=document.createElement('div');d.className='pcard schoolrow';
-    d.innerHTML='<div><small class="ptype"></small><h3></h3><p class="slink">Link: <b></b></p><span class="badge"></span></div><div class="rowbtns"><button class="btn gold" data-a="open">Subir fotos y editar</button><button class="btn soft" data-a="view">Ver página</button></div>';
+    d.innerHTML='<div><small class="ptype"></small><h3></h3><p class="slink">Link: <b></b></p><span class="badge"></span></div><div class="rowbtns"><button class="btn gold" data-a="open">Subir fotos y editar</button><button class="btn soft" data-a="view">Ver página</button><button class="btn soft" data-a="copy">Copiar link</button></div>';
     d.querySelector('.ptype').textContent=TYPES[s.type].label;d.querySelector('h3').textContent=s.name;d.querySelector('b').textContent=linkOf(s);
     const bd=d.querySelector('.badge'),dirty=isDirty(s);bd.textContent=dirty?'Cambios sin publicar':'Publicado · '+s.published.length+(s.published.length===1?' álbum':' álbumes');bd.classList.add(dirty?'b-warn':'b-ok');
-    d.querySelector('[data-a=open]').onclick=()=>openSchool(s);d.querySelector('[data-a=view]').onclick=()=>openPublic(s);box.appendChild(d);
+    d.querySelector('[data-a=open]').onclick=()=>openSchool(s);d.querySelector('[data-a=view]').onclick=()=>openPublic(s);d.querySelector('[data-a=copy]').onclick=()=>copyLink(s);box.appendChild(d);
   });
 }
 $('#nsAdd').onclick=()=>{const n=$('#nsName').value.trim();if(!n){$('#nsName').focus();return;}const s={id:nid(),type:$('#nsType').value,name:n,loc:$('#nsLoc').value.trim(),slug:uniqueSlug(n,S.schools.map(x=>x.slug)),acts:[],published:[],cursos:[],pubC:[]};S.schools.push(s);persist(true);$('#nsName').value='';$('#nsLoc').value='';openSchool(s);toast('Página agregada. Sumá su primer álbum.');};
-function openSchool(s){S.cur=s;['#tColegios','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$('#tSchool').classList.remove('hide');renderSchool();window.scrollTo(0,0);}
+function openSchool(s){S.cur=s;$('#naWm').value=S.wmLevel;['#tColegios','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$('#tSchool').classList.remove('hide');renderSchool();window.scrollTo(0,0);navPush({v:'school',id:s.id});}
 function renderSchool(){
   const s=S.cur,T=TYPES[s.type];$('#sTitle').textContent=s.name;$('#whoSub').textContent='Galería de Fotos · '+TYPES[s.type].label;$('#sLink').innerHTML='Link para compartir: <b></b>';
   if($('#naTitle').dataset.t!==s.type){$('#naTitle').dataset.t=s.type;$('#naTitle').value='';$('#naTitle').placeholder='Ej: '+T.album;$('#naTurno').value='';$('#naTurno').placeholder=T.detV?'Ej: '+T.detV:'';$('#naTurnoL').textContent=T.det;}if(!$('#naYear').value)$('#naYear').value=new Date().getFullYear();$('#sLink b').textContent=linkOf(s);
@@ -824,22 +861,22 @@ $('#sBack').onclick=()=>tab('colegios');
 /* selección por secciones: el fotógrafo arma la lista (gigantografía, mesas, libro de firmas…) */
 function openSecs(a){
   let rows=(a.secs||[]).map(x=>({...x}));
-  const sync=()=>{$('#sheetBox').querySelectorAll('[data-n]').forEach(el=>{rows[+el.dataset.n].name=el.value;});$('#sheetBox').querySelectorAll('[data-q]').forEach(el=>{rows[+el.dataset.q].max=Math.max(1,parseInt(el.value,10)||1);});};
+  const sync=()=>{$('#sheetBox').querySelectorAll('[data-n]').forEach(el=>{rows[+el.dataset.n].name=el.value;});$('#sheetBox').querySelectorAll('[data-q]').forEach(el=>{rows[+el.dataset.q].max=Math.max(1,parseInt(el.value,10)||1);});$('#sheetBox').querySelectorAll('[data-mn]').forEach(el=>{const r=rows[+el.dataset.mn];r.min=Math.max(0,parseInt(el.value,10)||0);if(r.min>r.max)r.max=r.min;});};
   const draw=()=>{
-    let h='<h2>Selección de fotos</h2><p class="sub">'+esc(albumName(a))+'. Armá las secciones y hasta cuántas fotos pueden elegir en cada una. Te mandan su lista por WhatsApp.</p>';
+    let h='<h2>Selección de fotos</h2><p class="sub">'+esc(albumName(a))+'. Armá las secciones y cuántas fotos pueden elegir en cada una: desde y hasta (por ejemplo, entre 1 y 5). Si ponés 0 en "Desde", esa sección es opcional. Te mandan su lista por WhatsApp.</p>';
     h+='<div class="flabel" style="margin-top:14px">Empezar con</div><div class="chips">'+Object.entries(PRESETS).map(([k,p])=>'<button type="button" class="chip" data-pre="'+k+'">'+esc(p.label)+'</button>').join('')+'</div>';
-    if(rows.length)h+='<div class="secrow" style="font-size:13px;font-weight:700;margin-top:16px"><span>Sección</span><span>Hasta</span><span></span></div>';
-    rows.forEach((r,i)=>{h+='<div class="secrow"><input data-n="'+i+'" value="'+esc(r.name)+'" placeholder="Ej: Gigantografía" aria-label="Nombre de la sección"><input data-q="'+i+'" type="number" min="1" inputmode="numeric" value="'+r.max+'" aria-label="Hasta cuántas fotos"><button type="button" class="linkbtn" data-del="'+i+'" aria-label="Quitar sección">✕</button></div>';});
+    if(rows.length)h+='<div class="secrow" style="font-size:13px;font-weight:700;margin-top:16px"><span>Sección</span><span>Desde</span><span>Hasta</span><span></span></div>';
+    rows.forEach((r,i)=>{h+='<div class="secrow"><input data-n="'+i+'" value="'+esc(r.name)+'" placeholder="Ej: Gigantografía" aria-label="Nombre de la sección"><input data-mn="'+i+'" type="number" min="0" inputmode="numeric" value="'+smin(r)+'" aria-label="Desde cuántas fotos"><input data-q="'+i+'" type="number" min="1" inputmode="numeric" value="'+r.max+'" aria-label="Hasta cuántas fotos"><button type="button" class="linkbtn" data-del="'+i+'" aria-label="Quitar sección">✕</button></div>';});
     h+='<button type="button" class="btn soft" id="secAdd" style="margin-top:12px">+ Agregar sección</button>';
-    h+='<p class="note">La misma foto puede ir en varias secciones, y pueden mandarte la selección aunque no completen todo.</p>';
+    h+='<p class="note">La misma foto puede ir en varias secciones. Para mandarte la lista tienen que llegar al mínimo de cada sección.</p>';
     h+='<button type="button" class="btn gold" id="secSave" style="width:100%;margin-top:14px">Guardar</button>';
     if(a.secs&&a.secs.length)h+='<button type="button" class="btn ghost" id="secOff" style="width:100%;margin-top:8px">Quitar la selección de este álbum</button>';
     h+='<button type="button" class="btn ghost" id="secX" style="width:100%;margin-top:8px">Cancelar</button>';
     $('#sheetBox').innerHTML=h;sheet.classList.add('show');
     $('#sheetBox').querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{rows=preset(b.dataset.pre);draw();});
     $('#sheetBox').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sync();rows.splice(+b.dataset.del,1);draw();});
-    $('#secAdd').onclick=()=>{sync();rows.push({name:'',max:1});draw();const ins=$('#sheetBox').querySelectorAll('[data-n]');ins[ins.length-1].focus();};
-    $('#secSave').onclick=()=>{sync();const ok=rows.filter(r=>r.name.trim()).map(r=>({name:r.name.trim(),max:r.max}));a.secs=ok.length?ok:null;persist(true);sheet.classList.remove('show');renderSchool();toast(ok.length?'Listo: la familia ya ve las secciones en este álbum.':'Este álbum queda sin selección.');};
+    $('#secAdd').onclick=()=>{sync();rows.push({name:'',min:1,max:1});draw();const ins=$('#sheetBox').querySelectorAll('[data-n]');ins[ins.length-1].focus();};
+    $('#secSave').onclick=()=>{sync();const ok=rows.filter(r=>r.name.trim()).map(r=>({name:r.name.trim(),min:smin(r),max:r.max}));a.secs=ok.length?ok:null;persist(true);sheet.classList.remove('show');renderSchool();toast(ok.length?'Listo: la familia ya ve las secciones en este álbum.':'Este álbum queda sin selección.');};
     if($('#secOff'))$('#secOff').onclick=()=>{a.secs=null;persist(true);sheet.classList.remove('show');renderSchool();toast('Este álbum queda sin selección.');};
     $('#secX').onclick=()=>sheet.classList.remove('show');
   };
@@ -847,7 +884,8 @@ function openSecs(a){
 }
 $('#sPublish').onclick=()=>{S.cur.published=S.cur.acts.map(a=>a.id);S.cur.pubC=[];persist(true);renderSchool();toast('Publicado. En unos segundos la página ya está actualizada.');};
 $('#sView').onclick=()=>window.open(hrefOf(S.cur),'_blank','noopener');
-$('#sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(hrefOf(S.cur));toast('Link copiado. Pegalo en WhatsApp o en tus redes.');}catch(_){toast(hrefOf(S.cur));}};
+async function copyLink(s){if(!s.published.length)toast('Ojo: esta página todavía no tiene álbumes publicados.');try{await navigator.clipboard.writeText(hrefOf(s));if(s.published.length)toast('Link copiado. Pegalo en WhatsApp o en tus redes.');}catch(_){prompt('Copiá el link de tu página:',hrefOf(s));}}
+$('#sCopy').onclick=()=>copyLink(S.cur);
 function askDelete(s,a){
   $('#sheetBox').innerHTML='<h2>¿Borrar este álbum?</h2><p class="sub">'+esc(albumName(a))+' · '+nfmt(nFotos(a))+' fotos. Sale de tu página y se borran sus vistas previas del servidor. Tus originales no se tocan.</p><button class="btn danger" id="dGo" style="width:100%;margin-top:16px">Sí, borrar el álbum</button><button class="btn ghost" id="dNo" style="width:100%;margin-top:8px">Cancelar</button>';sheet.classList.add('show');
   $('#dNo').onclick=()=>sheet.classList.remove('show');
@@ -859,7 +897,7 @@ $('#naFiles').onchange=async e=>{
   const on=fotosOnline();
   if(on+files.length>S.limit){$('#progTxt').textContent='Con este álbum pasarías el límite de '+nfmt(S.limit)+' fotos online (ya tenés '+nfmt(on)+'). Cuando venza algún álbum se libera lugar, o escribinos para ampliar tu plan.';return;}
   const title=$('#naTitle').value.trim()||'Álbum';
-  const s=S.cur,a={id:nid(),title,turno:$('#naTurno').value.trim(),year:$('#naYear').value.trim()||String(new Date().getFullYear()),date:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long'}),until:Date.now()+ONLINE_DAYS*DAY,v:Date.now(),files:[],photos:[],secs:null};
+  const s=S.cur,a={id:nid(),title,turno:$('#naTurno').value.trim(),year:$('#naYear').value.trim()||String(new Date().getFullYear()),date:new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long'}),until:Date.now()+ONLINE_DAYS*DAY,v:Date.now(),files:[],photos:[],secs:null,wmL:$('#naWm').value||S.wmLevel};
   const prog=$('#prog'),bar=prog.querySelector('i');prog.style.display='block';bar.style.width='0%';uploading=true;
   const done=[];let ok=0,fail=null;
   try{
@@ -868,7 +906,7 @@ $('#naFiles').onchange=async e=>{
       const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=URL.createObjectURL(f);});
       if(!img)return;
       const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
-      const n=i+1,pv=await blobOf(watermark(c,1100,true),.72),th=await blobOf(thumb(c,420,true),.7);
+      const n=i+1,pv=await blobOf(watermark(c,1100,true,a.wmL),.72),th=await blobOf(thumb(c,420,true,a.wmL),.7);
       try{await putFile(photoPath(S.uid,a.id,n,'p'),pv);await putFile(photoPath(S.uid,a.id,n,'t'),th);}catch(err){fail=err;return;}
       done.push({id:n,w:c.width,h:c.height,file:f.name});ok++;
       bar.style.width=(ok/files.length*100)+'%';$('#progTxt').textContent='Achicando, poniendo tu marca de agua y subiendo: '+ok+' de '+files.length+'…';
@@ -894,7 +932,7 @@ async function exportArchive(s,a){
   const fotos=new Array(a.photos.length);
   try{await pool(a.photos,4,async(p,i)=>{fotos[i]={n:p.id,archivo:fileOf(a,p.id),w:p.w,h:p.h,prev:await toData(p.prev)};});}
   catch(err){console.error(err);toast('No pudimos descargar las fotos. Revisá la conexión.');return;}
-  const data={tipo:'muestrario-dc',v:2,estudio:S.studio,pagina:{name:s.name,type:s.type,link:linkOf(s)},album:{id:a.id,title:a.title,turno:a.turno,year:a.year,date:a.date},fotos};
+  const data={tipo:'muestrario-dc',v:2,estudio:S.studio,pagina:{name:s.name,type:s.type,link:linkOf(s)},album:{id:a.id,title:a.title,turno:a.turno,year:a.year,date:a.date,wmL:a.wmL||null},fotos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/octet-stream'}),el=document.createElement('a');
   el.href=URL.createObjectURL(blob);el.download=slug(s.name)+'-'+slug(a.title)+'-'+a.year+'.dcmuestra';
   document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),5000);
@@ -911,16 +949,17 @@ $('#reFile').onchange=async e=>{
   const libera=prev&&isOnline(prev)?nFotos(prev):0;
   if(fotosOnline()-libera+n>S.limit){toast('Con este álbum pasarías el límite de '+nfmt(S.limit)+' fotos online.');return;}
   const aid=prev?prev.id:(d.album.id&&!findAct(d.album.id)?d.album.id:nid());
+  const wl=(prev&&prev.wmL)||d.album.wmL||null;
   const prog=$('#prog'),bar=prog.querySelector('i');prog.style.display='block';bar.style.width='0%';uploading=true;let ok=0,fail=null;
   try{await pool(d.fotos,3,async p=>{if(fail)return;
     const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=p.prev;});
     if(!img){fail=new Error('foto');return;}
     const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);
-    try{await putFile(photoPath(S.uid,aid,p.n,'p'),await blobOf(c,.85));await putFile(photoPath(S.uid,aid,p.n,'t'),await blobOf(thumb(c,420,true),.7));}catch(err){fail=err;return;}
+    try{await putFile(photoPath(S.uid,aid,p.n,'p'),await blobOf(c,.85));await putFile(photoPath(S.uid,aid,p.n,'t'),await blobOf(thumb(c,420,true,wl),.7));}catch(err){fail=err;return;}
     ok++;bar.style.width=(ok/n*100)+'%';$('#progTxt').textContent='Reactivando el muestrario: '+ok+' de '+n+'…';});
   }finally{uploading=false;}
   if(fail){console.error(fail);$('#progTxt').textContent=isDenied(fail)?'Tu acceso venció: no se pueden subir fotos.':'Se cortó la subida. Revisá tu conexión y volvé a intentar.';return;}
-  const a=prev||{id:aid,title:d.album.title,turno:d.album.turno||'',year:d.album.year||'',date:d.album.date||'',secs:null};
+  const a=prev||{id:aid,title:d.album.title,turno:d.album.turno||'',year:d.album.year||'',date:d.album.date||'',secs:null,wmL:wl};
   Object.assign(a,{v:Date.now(),until:Date.now()+ONLINE_DAYS*DAY,files:d.fotos.map(p=>p.archivo),photos:d.fotos.map(p=>({id:p.n,w:p.w,h:p.h})),cloud:false});hydrateAct(a,S.uid);
   if(!prev)s.acts.unshift(a);
   persist(s.published.includes(a.id));renderSchool();$('#progTxt').textContent='';
@@ -1038,8 +1077,18 @@ S.ptab='actos';
 function openPublic(s){
   S.pubSchool=s;S.sel=new Map();S.extras={};S.printPick={};S.ptab='actos';brand();$('#pHeroTxt').textContent=TYPES[s.type].hero+' Lo mandás por WhatsApp y te llegan en alta calidad, sin marca de agua.';
   $('#panel').classList.add('hide');$('#pub').classList.remove('hide');
-  $('#pSchool').textContent=s.name;showPub('#vSchool');renderPubActs();
+  const prev=S.mode==='panel';$('#prevBar').classList.toggle('hide',!prev);
+  if(prev&&!NAV_R)S.prevFrom=S.cur?{v:'school',id:S.cur.id}:{v:'tab',t:S.curTab||'colegios'};
+  $('#pSchool').textContent=s.name;showPub('#vSchool');renderPubActs();navPush({v:'pub',id:s.id});
 }
+/* salir de la vista previa y volver a donde estaba el fotógrafo */
+function leavePreview(go){
+  if(S.mode!=='panel')return;closeViewerQuiet();sheet.classList.remove('show');
+  $('#prevBar').classList.add('hide');$('#pub').classList.add('hide');$('#panel').classList.remove('hide');updateCart();
+  if(go){const f=S.prevFrom||{v:'tab',t:'colegios'},s=f.v==='school'&&S.schools.find(x=>x.id===f.id);if(s)openSchool(s);else tab(f.t||'colegios');}
+}
+$('#prevBack').onclick=()=>leavePreview(true);
+$('#prevCopy').onclick=()=>copyLink(S.pubSchool);
 
 $('#asFam2').onclick=()=>{const s=S.cur||S.schools.find(x=>x.published.length)||S.schools[0];if(!s){toast('Primero creá una página.');return;}window.open(hrefOf(s),'_blank','noopener');};
 $('#toLogin').onclick=logout;
@@ -1070,22 +1119,23 @@ function openAlbum(items,title,meta,archived,wide){
   renderGrid();showPub('#vAct');
 }
 function openAct(a){
-  ensurePhotos(a);
+  ensurePhotos(a);S.curActId=a.id;
   const items=a.photos.map(p=>{const code='#'+String(p.id).padStart(3,'0');return{k:a.id+':'+p.id,names:p.names,num:code,w:p.w,h:p.h,prev:p.prev,th:p.th,pay:{type:'foto',act:a,code}};});
   S.secAct=a.secs&&a.secs.length?a:null;S.ssel=S.secAct?a.secs.map(()=>new Set()):null;
   openAlbum(items,a.title+(a.turno?' · '+a.turno:''),S.pubSchool.name+' · '+a.date,false,false);
+  navPush({v:'act',pid:S.pubSchool.id,aid:a.id});
 }
 function openCurso(c){S.secAct=null;S.ssel=null;openAlbum(cursoItems(S.pubSchool,c),'Recuerdo escolar · '+c.name,S.pubSchool.name+' · '+c.turno+' · '+c.year,false,true);}
-$('#aBack').onclick=()=>{showPub('#vSchool');renderPubActs();};
+$('#aBack').onclick=()=>{if(history.state&&history.state.v==='act'){history.back();return;}showPub('#vSchool');renderPubActs();};
 function renderGrid(){
   const q=S.filter.trim().toLowerCase();
   S.visible=S.items.filter(p=>!q||p.names.some(n=>n.toLowerCase().includes(q)));
   $('#aCount').textContent=q?(S.visible.length+(S.wide?' recuerdos':' fotos')+' de "'+S.filter+'"'):(S.items.length+(S.wide?' recuerdos · tocá el de tu hijo para verlo grande':' fotos · tocá una para verla grande'));
   const SA=S.secAct;
   $('#aHowL').textContent=SA?'Tu selección':'Cómo pedir';
-  $('#aHow').innerHTML=SA?'Tocá <b>+</b> en una foto y elegí para qué es: '+SA.secs.map(x=>'<b>'+esc(x.name)+'</b> (hasta '+x.max+')').join(', ')+'. La misma foto puede ir en varias. Cuando termines, mandá tu lista por WhatsApp.':'Mirá las fotos, tocá <b>+</b> en las que querés y abajo armás tu pedido. Cada foto tiene su número para que el fotógrafo sepa cuál es.';
+  $('#aHow').innerHTML=SA?'Tocá <b>+</b> en una foto y elegí para qué es: '+SA.secs.map(x=>'<b>'+esc(x.name)+'</b> ('+rng(x)+')').join(', ')+'. La misma foto puede ir en varias. Cuando termines, mandá tu lista por WhatsApp.':'Mirá las fotos, tocá <b>+</b> en las que querés y abajo armás tu pedido. Cada foto tiene su número para que el fotógrafo sepa cuál es.';
   $('#secBar').classList.toggle('hide',!SA);
-  if(SA)$('#secBar').innerHTML=SA.secs.map((x,i)=>'<span class="secchip tab-num'+(S.ssel[i].size>=x.max?' full':'')+'">'+esc(x.name)+' '+S.ssel[i].size+'/'+x.max+'</span>').join('');
+  if(SA)$('#secBar').innerHTML=SA.secs.map((x,i)=>'<span class="secchip tab-num'+(S.ssel[i].size>=x.max?' full':'')+'">'+esc(x.name)+' '+S.ssel[i].size+' · '+rng(x)+'</span>').join('');
   const g=$('#grid');g.classList.toggle('wide',S.wide);g.classList.toggle('just',!S.wide);g.innerHTML='';
   S.visible.forEach((p,i)=>{const on=SA?inSel(p.k):S.sel.has(p.k);const d=document.createElement('div');d.className='ph'+(S.wide?' land':'')+(on?' on':'');if(!S.wide)d.style.setProperty('--r',(p.w/p.h).toFixed(4));
     d.innerHTML='<img loading="lazy" decoding="async" alt="">'+(S.wide?'<span class="kid"></span>':'<span class="num tab-num"></span>')+'<button class="open" aria-label="Ver grande"></button><button class="pick" aria-label="Elegir"></button>';
@@ -1101,7 +1151,7 @@ const selUnion=()=>{const u=[];S.items.forEach(p=>{if(inSel(p.k))u.push(p);});re
 function chooseSec(p){
   const SA=S.secAct;
   let h='<h2>Foto '+esc(p.num)+'</h2><p class="sub">¿Para qué la querés? Podés marcar más de una.</p><img class="secthumb" alt="">';
-  SA.secs.forEach((x,i)=>{const on=S.ssel[i].has(p.k),full=!on&&S.ssel[i].size>=x.max;h+='<button type="button" class="secopt'+(on?' on':'')+'" data-i="'+i+'"'+(full?' disabled':'')+'><i class="bx">'+(on?'✓':'')+'</i>'+esc(x.name)+'<span>'+(full?'completo · ':'')+S.ssel[i].size+' de '+x.max+'</span></button>';});
+  SA.secs.forEach((x,i)=>{const on=S.ssel[i].has(p.k),full=!on&&S.ssel[i].size>=x.max;h+='<button type="button" class="secopt'+(on?' on':'')+'" data-i="'+i+'"'+(full?' disabled':'')+'><i class="bx">'+(on?'✓':'')+'</i>'+esc(x.name)+'<span>'+(full?'completo · ':'')+S.ssel[i].size+' · '+rng(x)+'</span></button>';});
   h+='<button type="button" class="btn navyb" id="secOk" style="width:100%;margin-top:16px">Listo</button>';
   $('#sheetBox').innerHTML=h;$('#sheetBox .secthumb').src=p.prev||p.th;sheet.classList.add('show');
   $('#sheetBox').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const st=S.ssel[+b.dataset.i];if(st.has(p.k))st.delete(p.k);else if(st.size<SA.secs[+b.dataset.i].max)st.add(p.k);chooseSec(p);renderGrid();if($('#viewer').classList.contains('show'))syncPick();});
@@ -1131,12 +1181,12 @@ function updateCart(){
 }
 
 /* visor */
-function openViewer(i){S.vi=i;paintViewer();$('#viewer').classList.add('show');document.body.style.overflow='hidden';}
+function openViewer(i){S.vi=i;paintViewer();$('#viewer').classList.add('show');document.body.style.overflow='hidden';navPush(Object.assign({},history.state||{},{viewer:true}));}
 function fitFrame(){const p=S.visible&&S.visible[S.vi];if(!p)return;const st=$('#frame').parentElement,cs=getComputedStyle(st),aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=Math.min(aw/p.w,ah/p.h);const f=$('#frame');f.style.width=Math.max(1,Math.floor(p.w*k))+'px';f.style.height=Math.max(1,Math.floor(p.h*k))+'px';}
 window.addEventListener('resize',()=>{if($('#viewer').classList.contains('show'))fitFrame();});
-function paintViewer(){const p=S.visible[S.vi];requestAnimationFrame(fitFrame);$('#vBlur').src=p.prev;$('#vSharp').src=p.prev;$('#vIdx').textContent=(S.vi+1)+' / '+S.visible.length;syncPick();}
+function paintViewer(){const p=S.visible[S.vi];$('#frame').classList.toggle('clear',!!(p.pay&&p.pay.act&&p.pay.act.wmL==='minima'));requestAnimationFrame(fitFrame);$('#vBlur').src=p.prev;$('#vSharp').src=p.prev;$('#vIdx').textContent=(S.vi+1)+' / '+S.visible.length;syncPick();}
 function syncPick(){const p=S.visible[S.vi],on=S.secAct?inSel(p.k):S.sel.has(p.k),b=$('#vPick');b.textContent=S.secAct?(on?'✓ En tu selección · cambiar':'Agregar a mi selección'):(on?'✓ Elegido':(S.wide?'Elegir este recuerdo':'Elegir esta foto'));b.classList.toggle('sel',on);}
-function closeViewer(){$('#viewer').classList.remove('show');document.body.style.overflow='';}
+function closeViewer(){if(history.state&&history.state.viewer){history.back();return;}closeViewerQuiet();}
 $('#vClose').onclick=closeViewer;
 $('#vPrev').onclick=()=>{S.vi=(S.vi-1+S.visible.length)%S.visible.length;paintViewer();};
 $('#vNext').onclick=()=>{S.vi=(S.vi+1)%S.visible.length;paintViewer();};
@@ -1180,22 +1230,22 @@ function renderOrder(){
 function renderSelSend(){
   const SA=S.secAct,byK=new Map(S.items.map(p=>[p.k,p]));
   let h='<h2>Tu selección</h2><p class="sub">'+esc(S.pubSchool.name)+' · '+esc(albumName(SA))+'</p><div class="seclist">';
-  let falta=false;
-  SA.secs.forEach((x,i)=>{const codes=[...S.ssel[i]].map(k=>byK.get(k).num).sort();if(codes.length<x.max)falta=true;
-    h+='<div class="sl"><b><span>'+esc(x.name)+'</span><span class="tab-num">'+codes.length+' de '+x.max+'</span></b><small class="tab-num">'+(codes.length?codes.join(', '):'Todavía sin elegir')+'</small></div>';});
-  h+='</div>';if(falta)h+='<p class="note">Te faltan algunas, pero podés mandarla igual y completarla después.</p>';
+  const faltan=[];
+  SA.secs.forEach((x,i)=>{const codes=[...S.ssel[i]].map(k=>byK.get(k).num).sort(),mn=smin(x);if(codes.length<mn)faltan.push((mn-codes.length)+' en '+x.name);
+    h+='<div class="sl"><b><span>'+esc(x.name)+'</span><span class="tab-num">'+codes.length+' · '+rng(x)+'</span></b><small class="tab-num">'+(codes.length?codes.join(', '):'Todavía sin elegir')+'</small></div>';});
+  h+='</div>';if(faltan.length)h+='<p class="note" style="color:#B3261E;font-weight:700">Para mandarla te falta elegir: '+esc(faltan.join(', '))+'.</p>';
   h+='<form id="sf"><div class="field"><label for="sName">Tu nombre</label><input id="sName" required placeholder="Nombre y apellido"></div><div class="field"><label for="sWa">Tu WhatsApp (opcional)</label><input id="sWa" inputmode="tel" placeholder="Para que te respondan"></div>';
-  h+='<button class="btn wa" type="submit">Enviar mi selección por WhatsApp</button><button class="btn ghost" type="button" id="sBack2" style="width:100%;margin-top:8px">Seguir eligiendo</button></form>';
+  h+='<button class="btn wa" type="submit"'+(faltan.length?' disabled style="opacity:.5"':'')+'>Enviar mi selección por WhatsApp</button><button class="btn ghost" type="button" id="sBack2" style="width:100%;margin-top:8px">Seguir eligiendo</button></form>';
   $('#sheetBox').innerHTML=h;sheet.classList.add('show');$('#sName').value=form.adult||'';$('#sWa').value=form.wa||'';
   $('#sName').oninput=e=>{form.adult=e.target.value;};$('#sWa').oninput=e=>{form.wa=e.target.value;};
   $('#sBack2').onclick=()=>sheet.classList.remove('show');
-  $('#sf').onsubmit=e=>{e.preventDefault();sendSel();};
+  $('#sf').onsubmit=e=>{e.preventDefault();if(faltan.length)return;sendSel();};
 }
 function sendSel(){
   const SA=S.secAct,byK=new Map(S.items.map(p=>[p.k,p])),id=newCode('S');
-  const secs=SA.secs.map((x,i)=>({name:x.name,max:x.max,idx:[...S.ssel[i]].map(k=>parseInt(byK.get(k).num.slice(1),10)).sort((a,b)=>a-b)}));
+  const secs=SA.secs.map((x,i)=>({name:x.name,min:smin(x),max:x.max,idx:[...S.ssel[i]].map(k=>parseInt(byK.get(k).num.slice(1),10)).sort((a,b)=>a-b)}));
   let m='Hola! Te paso mi selección de fotos ('+id+'):\n\n'+S.pubSchool.name+' · '+albumName(SA)+'\nNombre: '+form.adult+'\n\n';
-  secs.forEach(x=>{m+='• '+x.name+' ('+x.idx.length+' de '+x.max+'): '+(x.idx.length?x.idx.map(code3).join(', '):'todavía no elegí')+'\n';});
+  secs.forEach(x=>{m+='• '+x.name+' ('+x.idx.length+(x.idx.length===1?' foto':' fotos')+'): '+(x.idx.length?x.idx.map(code3).join(', '):'todavía no elegí')+'\n';});
   const all=[...new Set(secs.flatMap(x=>x.idx))].sort((a,b)=>a-b);
   saveFamilyOrder({codigo:id,tipo:'seleccion',estado:'seleccion',datos:{pageId:S.pubSchool.id,pageName:S.pubSchool.name,albumId:SA.id,albums:{[SA.id]:albumName(SA)},kid:form.adult,adult:form.adult,wa:form.wa,secs}});
   const phone=S.wa.replace(/\D/g,'');const url='https://wa.me/'+(phone.startsWith('54')?phone:'549'+phone)+'?text='+encodeURIComponent(m);
@@ -1253,10 +1303,10 @@ function renderOrders(){
     const d=document.createElement('div');d.className='order';const st=ST[o.status];
     if(o.kind==='sel'){const a=o.items.length?o.items[0].act:null;
       let h='<div class="ohead"><div><b></b><small></small><small></small></div><div class="oright"><span class="badge '+st[1]+'">'+st[0]+'</span></div></div>';
-      o.secs.forEach(x=>{h+='<div class="osec"><b class="tab-num">'+esc(x.name)+' · '+x.idx.length+' de '+x.max+'</b>'+(x.idx.length?'<div class="othumbs">'+x.idx.map(n=>'<figure><img alt="" src="'+thOf(a,n)+'"><figcaption class="tab-num">'+code3(n)+'</figcaption></figure>').join('')+'</div><p class="ofiles tab-num">Originales: '+x.idx.map(n=>esc(fileOf(a,n))).join(' · ')+'</p>':'<p class="ofiles">Todavía sin elegir.</p>')+'</div>';});
+      o.secs.forEach(x=>{h+='<div class="osec"><b class="tab-num">'+esc(x.name)+' · '+x.idx.length+(x.idx.length===1?' foto':' fotos')+'</b>'+(x.idx.length?'<div class="othumbs">'+x.idx.map(n=>'<figure><img alt="" src="'+thOf(a,n)+'"><figcaption class="tab-num">'+code3(n)+'</figcaption></figure>').join('')+'</div><p class="ofiles tab-num">Originales: '+x.idx.map(n=>esc(fileOf(a,n))).join(' · ')+'</p>':'<p class="ofiles">Todavía sin elegir.</p>')+'</div>';});
       h+='<div class="obtns"><button class="btn gold" data-a="cp">Copiar lista con nombres de archivo</button></div>';d.innerHTML=h;
       const sm=d.querySelectorAll('.ohead small');d.querySelector('.ohead b').textContent=o.id+' · '+(o.kid||'Sin nombre');sm[0].textContent=o.page.name;sm[1].textContent=(a?albumName(a):'')+' · '+o.date;
-      d.querySelector('[data-a=cp]').onclick=async()=>{const t=o.secs.map(x=>x.name+' ('+x.idx.length+' de '+x.max+'):\n'+(x.idx.length?x.idx.map(n=>fileOf(a,n)).join('\n'):'—')).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Lista copiada');}catch(e){toast('No se pudo copiar');}};
+      d.querySelector('[data-a=cp]').onclick=async()=>{const t=o.secs.map(x=>x.name+' ('+x.idx.length+(x.idx.length===1?' foto':' fotos')+'):\n'+(x.idx.length?x.idx.map(n=>fileOf(a,n)).join('\n'):'—')).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Lista copiada');}catch(e){toast('No se pudo copiar');}};
       box.appendChild(d);return;}
     const acts=[...new Set(o.items.map(i=>i.act))];
     let h='<div class="ohead"><div><b></b><small></small><small></small></div><div class="oright"><span class="ototal tab-num">'+fmt(o.total)+'</span><span class="badge '+st[1]+'">'+st[0]+'</span>'+'</div></div>';
@@ -1326,7 +1376,7 @@ $('#moAdd').onclick=async()=>{
 /* ---------- página pública: /{estudio}/{página} ---------- */
 function pubMsg(t){$('#pSchool').textContent='';$('#pHeroTxt').textContent='';$('#pActs').innerHTML='<p class="pubmsg"></p>';$('#pActs .pubmsg').textContent=t;showPub('#vSchool');}
 async function loadPublic(eSlug,pSlug){
-  S.mode='public';show('#pub');$('#pStudio').textContent='';pubMsg('Cargando las fotos…');
+  S.mode='public';S.navRep=true;show('#pub');$('#pStudio').textContent='';pubMsg('Cargando las fotos…');
   const {data,error}=await SB.from('galeria_publicas').select('user_id,slug,datos').eq('slug',eSlug).maybeSingle();
   if(error){console.error(error);pubMsg('No pudimos cargar la página. Revisá tu conexión y volvé a intentar.');return;}
   if(!data){pubMsg('No encontramos esta página. Revisá el link que te pasaron.');return;}
@@ -1343,8 +1393,8 @@ async function loadPublic(eSlug,pSlug){
   if(pSlug||!visibles.length){pubMsg(pSlug?'Esta página ya no está disponible. Escribile al fotógrafo para pedirle las fotos.':'Pronto vas a encontrar acá las fotos.');return;}
   $('#pSchool').textContent=S.studio;$('#pHeroTxt').textContent='Elegí dónde están tus fotos.';
   const box=$('#pActs');box.innerHTML='';const g=document.createElement('div');g.className='acts';box.appendChild(g);
-  visibles.forEach(x=>{const a=x.acts.find(isOnline);g.appendChild(listCard(cover(a),x.name,TYPES[x.type].label+(x.loc?' · '+x.loc:''),()=>{history.pushState(null,'',baseUrl().startsWith(location.origin)?'/'+S.slugE+'/'+x.slug:location.href);document.title=x.name+' · '+S.studio;openPublic(x);}));});
-  showPub('#vSchool');
+  visibles.forEach(x=>{const a=x.acts.find(isOnline);g.appendChild(listCard(cover(a),x.name,TYPES[x.type].label+(x.loc?' · '+x.loc:''),()=>{history.pushState(null,'',baseUrl().startsWith(location.origin)?'/'+S.slugE+'/'+x.slug:location.href);S.navRep=true;document.title=x.name+' · '+S.studio;openPublic(x);}));});
+  showPub('#vSchool');navPush({v:'list'});
 }
 
 /* ---------- arranque ---------- */
