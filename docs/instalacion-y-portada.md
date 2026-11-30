@@ -23,3 +23,11 @@ El worker solo elimina versiones anteriores de su propio caché `galeria-dc-inst
 `DC_TEST_TOOLS_PATH=/ruta/con/jsdom node --test tests/account-dom.mjs tests/pwa.test.mjs`
 
 14 casos: ingreso/cierre existentes, tamaños reales de iconos, portada idéntica al original, límites de caché, navegación sin conexión, ayuda de instalación, confirmación nativa simulada y exclusión de páginas públicas. La oferta real de instalación depende del navegador, del dispositivo y de si ya está instalada.
+
+## Portadita por página (links de las familias)
+
+`netlify/edge-functions/portadita.js` arma la vista previa de cada link público (`/estudio/pagina`, `/estudio` o `?e=&p=`) cuando lo pide un robot de vista previa (WhatsApp, Facebook, Telegram, etc.). Lee `galeria_publicas` con la clave publicable y reemplaza título, descripción, `og:url` y la imagen por `og-fotos.jpg`, una portadita neutra sin marca DC. El título queda como "Nombre de la página · Nombre del estudio".
+
+Las personas reciben el HTML de siempre: la función no consulta la base si no es un robot. Si la base no responde o la página no existe, sale la portadita general. Pruebas: `node --test tests/portadita.test.mjs`.
+
+WhatsApp guarda la vista previa de cada link un tiempo: para ver la nueva en un link ya compartido, agregá `?v=2` al final.
