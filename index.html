@@ -139,6 +139,15 @@ input,select{font:inherit;color:inherit}
 .prod:first-of-type{border-top:0}
 .prod .f-name{grid-column:1/-1}
 .prod .del{height:46px;border-radius:8px;background:#EEF1F5;font-size:20px}
+/* qué fotos incluye cada impresión o combo */
+.parts{grid-column:1/-1;background:#F6F8FB;border-radius:10px;padding:10px 12px}
+.parts>b{display:block;font-size:13px;color:#4A5272;margin-bottom:6px}
+.part{display:grid;grid-template-columns:1fr 64px 64px 36px;gap:6px;align-items:center;margin-bottom:6px}
+.part input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;width:100%}
+.part .x{height:40px;border-radius:8px;background:#E6EAF1}
+.parthd{display:grid;grid-template-columns:1fr 64px 64px 36px;gap:6px;font-size:12px;color:#5B6380;margin-bottom:4px}
+.addpart{font-size:13px;font-weight:700;color:var(--navy,#141B3D);background:none;padding:4px 0;text-decoration:underline}
+.unit{border-top:4px solid var(--bg);padding:8px 0}.unit>b{display:block;font-size:15px;margin-bottom:2px}
 .note{font-size:14px;color:var(--pmuted);margin-top:10px}
 .meter{margin-top:14px;max-width:440px}.meter small{font-size:14px;opacity:.9}.meter .mbar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;margin-top:6px}.meter .mbar i{display:block;height:100%;background:var(--gold)}
 .actrow .when{display:block;font-size:13px;color:var(--pmuted);margin-top:2px}
@@ -452,11 +461,11 @@ input,select{font:inherit;color:inherit}
   <main class="pmain hide" id="tProductos">
     <h1>Productos y precios</h1>
     <p class="lead">Lo que ven las familias al armar su pedido. Las fotos digitales se calculan solas con el precio más conveniente.</p>
-    <div class="pcard"><h2>Fotos digitales</h2><p class="s">Cantidad de fotos que incluye cada opción.</p><div id="digList"></div>
+    <div class="pcard"><h2>Fotos digitales</h2><p class="s">Cantidad de fotos que incluye cada opción. Si no vendés fotos digitales, borralas todas: la familia elige las fotos y las pone en tus impresiones o combos.</p><div id="digList"></div>
       <button class="btn soft" id="addDig" style="margin-top:10px">+ Agregar opción</button></div>
     <div class="pcard hide"><h2>Recuerdo escolar</h2><p class="s">Precio de la lámina de cada chico (30×20 cm).</p>
       <div class="field"><label for="recPrice">Precio $</label><input id="recPrice" type="number" min="0" class="tab-num"></div></div>
-    <div class="pcard"><h2>Impresiones y combos</h2><p class="s">La familia los suma con + y − y te indica en el mensaje qué fotos quiere.</p><div id="extList"></div>
+    <div class="pcard"><h2>Impresiones y combos</h2><p class="s">La familia los suma con + y − y elige qué foto va en cada lugar. En "Fotos que incluye" ponés cuántas fotos lleva cada uno: por ejemplo "2 fotos por $15.000" = 2 a 2; "Pack hasta 5" = 1 a 5; un combo con mural = una parte "Foto 15×21" 3 a 3 y otra "Mural" 1 a 1.</p><div id="extList"></div>
       <button class="btn soft" id="addExt" style="margin-top:10px">+ Agregar producto</button></div>
   </main>
 
@@ -974,16 +983,32 @@ $('#reFile').onchange=async e=>{
 };
 
 /* productos */
+/* cada impresión o combo dice qué fotos incluye: partes con desde/hasta (ej: Foto 15×21 3 a 3 + Mural 1 a 1) */
+const partsOf=e=>(e.parts&&e.parts.length?e.parts:[{label:'',min:1,max:1}]);
+const partLabel=(e,pt)=>(pt.label||'').trim()||e.name;
+const partRange=pt=>{const a=Math.max(0,Math.min(pt.min==null?pt.max:pt.min,pt.max));return a===pt.max?(pt.max===1?'1 foto':pt.max+' fotos'):(a>0?'de '+a+' a '+pt.max+' fotos':'hasta '+pt.max+' fotos');};
+function partsBox(p){
+  const box=document.createElement('div');box.className='parts';
+  const draw=()=>{const ps=partsOf(p);
+    box.innerHTML='<b>Fotos que incluye</b><div class="parthd"><span>Parte (opcional)</span><span>Desde</span><span>Hasta</span><span></span></div>'+
+      ps.map((pt,j)=>'<div class="part"><input data-j="'+j+'" data-f="label" placeholder="Ej: Foto 15×21 o Mural" aria-label="Nombre de la parte"><input data-j="'+j+'" data-f="min" type="number" min="0" inputmode="numeric" class="tab-num" aria-label="Desde cuántas fotos"><input data-j="'+j+'" data-f="max" type="number" min="1" inputmode="numeric" class="tab-num" aria-label="Hasta cuántas fotos"><button class="x" data-x="'+j+'" aria-label="Quitar parte">×</button></div>').join('')+
+      '<button class="addpart" type="button">+ Agregar otra parte (ej: mural, cuadro)</button>';
+    box.querySelectorAll('input').forEach(inp=>{const pt=ps[+inp.dataset.j],f=inp.dataset.f;inp.value=f==='label'?(pt.label||''):(f==='min'?(pt.min==null?pt.max:pt.min):pt.max);
+      inp.oninput=()=>{if(!p.parts)p.parts=ps;const q=p.parts[+inp.dataset.j];if(f==='label')q.label=inp.value;else if(f==='max'){q.max=Math.max(1,parseInt(inp.value,10)||1);if(q.min>q.max)q.min=q.max;}else{q.min=Math.max(0,parseInt(inp.value,10)||0);if(q.min>q.max)q.max=q.min;}persist(true);};});
+    box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const arr=partsOf(p).slice();if(arr.length<=1){toast('Cada producto incluye al menos una foto.');return;}arr.splice(+b.dataset.x,1);p.parts=arr;persist(true);draw();});
+    box.querySelector('.addpart').onclick=()=>{p.parts=partsOf(p).slice();p.parts.push({label:'',min:1,max:1});persist(true);draw();};};
+  draw();return box;}
 function prodRow(list,i,withQty){
   const p=list[i],d=document.createElement('div');d.className='prod';d.style.gridTemplateColumns=withQty?'90px 1fr 44px':'1fr 44px';
   d.innerHTML='<div class="field f-name" style="margin:0"><label>Nombre</label><input data-k="name"></div>'+(withQty?'<div class="field" style="margin:0"><label>Fotos</label><input data-k="qty" type="number" min="1" class="tab-num"></div>':'')+'<div class="field" style="margin:0"><label>Precio $</label><input data-k="price" type="number" min="0" class="tab-num"></div><button class="del" aria-label="Quitar">×</button>';
   d.querySelectorAll('input').forEach(inp=>{const k=inp.dataset.k;inp.value=p[k];inp.oninput=()=>{p[k]=k==='name'?inp.value:Math.max(k==='qty'?1:0,+inp.value||0);persist(true);};});
-  d.querySelector('.del').onclick=()=>{if(withQty&&list.length<=1){toast('Dejá al menos una opción de foto digital.');return;}list.splice(i,1);persist(true);renderProducts();};
+  d.querySelector('.del').onclick=()=>{list.splice(i,1);persist(true);renderProducts();};
+  if(!withQty)d.appendChild(partsBox(p));
   return d;
 }
 function renderProducts(){const a=$('#digList'),b=$('#extList');a.innerHTML='';b.innerHTML='';S.dig.forEach((_,i)=>a.appendChild(prodRow(S.dig,i,true)));S.ext.forEach((_,i)=>b.appendChild(prodRow(S.ext,i,false)));}
 $('#addDig').onclick=()=>{S.dig.push({name:'Pack 10 fotos digitales',qty:10,price:25000});persist(true);renderProducts();};
-$('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0});persist(true);renderProducts();};
+$('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0,parts:[{label:'',min:1,max:1}]});persist(true);renderProducts();};
 
 /* marca */
 function naWmPreview(){if(!window._wmS)window._wmS=makeSample(41,false).canvas;$('#naWmPrev').src=watermark(window._wmS,600,false,$('#naWm').value);}
@@ -1173,7 +1198,7 @@ function toggle(p){if(S.sel.has(p.k))S.sel.delete(p.k);else S.sel.set(p.k,p.pay)
 
 /* precio: combinación más barata de opciones digitales para n fotos */
 function bestDigital(n){
-  const opts=S.dig.filter(o=>o.qty>0);const best=[{cost:0,use:[]}];
+  const opts=S.dig.filter(o=>o.qty>0);if(!opts.length||!n)return{cost:0,groups:[]};const best=[{cost:0,use:[]}];
   for(let i=1;i<=n;i++){let b=null;opts.forEach(o=>{const prev=best[Math.max(0,i-o.qty)];const c=prev.cost+o.price;if(!b||c<b.cost)b={cost:c,use:prev.use.concat([o])};});best[i]=b;}
   const g={};best[n].use.forEach(o=>{g[o.name]=g[o.name]||{o,count:0};g[o.name].count++;});return{cost:best[n].cost,groups:Object.values(g)};
 }
@@ -1188,8 +1213,8 @@ function updateCart(){
   const nf=selOf('foto').length,nr=selOf('rec').length,c=bestDigital(nf).cost+nr*S.recPrice;
   const parts=[];if(nf)parts.push(nf+(nf===1?' foto':' fotos'));if(nr)parts.push(nr+(nr===1?' recuerdo':' recuerdos'));
   $('#cbCount').textContent=parts.join(' + ');
-  let hint='';if(nf){const base=bestDigital(nf).cost,mx=Math.max(...S.dig.map(o=>o.qty));for(let m=nf+1;m<=nf+mx;m++){if(bestDigital(m).cost<=base){hint=' · por el mismo precio llevás '+m+' fotos';break;}}}
-  $('#cbTotal').textContent=fmt(c)+hint;
+  let hint='';if(nf&&S.dig.length){const base=bestDigital(nf).cost,mx=Math.max(...S.dig.map(o=>o.qty));for(let m=nf+1;m<=nf+mx;m++){if(bestDigital(m).cost<=base){hint=' · por el mismo precio llevás '+m+' fotos';break;}}}
+  $('#cbTotal').textContent=S.dig.length?fmt(c)+hint:(S.ext.length?'Elegí tus impresiones en el pedido':fmt(c));
 }
 
 /* visor */
@@ -1210,25 +1235,36 @@ let tx=null;const st=$('#frame').parentElement;st.addEventListener('touchstart',
 const sheet=$('#sheet');sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('show');});
 const form={kid:'',grade:'',adult:'',wa:''};
 $('#cbGo').onclick=()=>S.secAct?renderSelSend():renderOrder();
-function printUnits(){const u=[];S.ext.forEach((e,i)=>{for(let k=0;k<(S.extras[i]||0);k++)u.push({i,k,name:e.name,key:i+'-'+k});});return u;}
+function printUnits(){const u=[];S.ext.forEach((e,i)=>{for(let k=0;k<(S.extras[i]||0);k++)u.push({i,k,e,name:e.name,key:i+'-'+k});});return u;}
+/* lugares para fotos: cada unidad × cada parte × hasta "max" fotos; los primeros "min" son obligatorios */
+function printSlots(){const out=[];printUnits().forEach(u=>partsOf(u.e).forEach((pt,pi)=>{const mn=Math.max(0,Math.min(pt.min==null?pt.max:pt.min,pt.max));
+  for(let sI=0;sI<pt.max;sI++)out.push({u,pt,pi,s:sI,req:sI<mn,label:partLabel(u.e,pt),key:u.key+'-'+pi+'-'+sI});}));return out;}
 function renderOrder(){
   const T=TYPES[S.pubSchool.type],fotos=selOf('foto'),nf=fotos.length,recs=selOf('rec'),dg=bestDigital(nf),ext=extrasTotal(),total=dg.cost+recs.length*S.recPrice+ext;
   let h='<h2>Tu pedido</h2><p class="sub">'+esc(S.pubSchool.name)+'</p><div class="lines tab-num">';
   dg.groups.forEach(g=>{h+='<div class="line"><span>'+g.count+' × '+esc(g.o.name)+'</span><span>'+fmt(g.count*g.o.price)+'</span></div>';});
   S.ext.forEach((e,i)=>{const q=S.extras[i]||0;if(q)h+='<div class="line"><span>'+q+' × '+esc(e.name)+'</span><span>'+fmt(q*e.price)+'</span></div>';});
   h+='<div class="line total"><span>Total</span><span>'+fmt(total)+'</span></div></div>';
-  if(S.ext.length){h+='<div style="font-weight:800;margin-top:6px">¿Querés alguna impresa?</div>';
+  if(S.ext.length){h+='<div style="font-weight:800;margin-top:6px">'+(S.dig.length?'¿Querés alguna impresa?':'Elegí tu impresión o combo')+'</div>';
     S.ext.forEach((e,i)=>{h+='<div class="extra"><div><b>'+esc(e.name)+'</b><small class="tab-num">'+fmt(e.price)+'</small></div><div class="step"><button data-m="'+i+'" aria-label="Menos">−</button><span class="tab-num">'+(S.extras[i]||0)+'</span><button data-p="'+i+'" aria-label="Más">+</button></div></div>';});}
-  const units=printUnits();
-  if(units.length&&nf){h+='<div style="font-weight:800;margin-top:12px">¿Qué foto va en cada una?</div>';
-    units.forEach((u,n)=>{if(!S.printPick[u.key]||!S.sel.has(S.printPick[u.key]))S.printPick[u.key]=[...S.sel.keys()][n%nf];
-      h+='<div class="pick-print"><span>'+esc(u.name)+(units.filter(x=>x.i===u.i).length>1?' · '+(u.k+1):'')+'</span><select data-u="'+u.key+'">'+[...S.sel.entries()].map(([k,v])=>'<option value="'+k+'"'+(S.printPick[u.key]===k?' selected':'')+'>Foto '+v.code+'</option>').join('')+'</select></div>';});}
+  const units=printUnits(),slots=printSlots(),keys=[...S.sel.keys()];let aviso='';
+  if(units.length&&!nf)aviso='Primero elegí las fotos tocando el + de cada una, y después decís cuál va en cada impresión.';
+  if(units.length&&nf){h+='<div style="font-weight:800;margin-top:12px">¿Qué foto va en cada una?</div>';let n=0;
+    units.forEach(u=>{const ps=partsOf(u.e),same=units.filter(x=>x.i===u.i).length>1,tot=ps.reduce((t,pt)=>t+pt.max,0);
+      if(tot>1||same)h+='<div class="unit"><b>'+esc(u.name)+(same?' · '+(u.k+1):'')+'</b>';
+      slots.filter(x=>x.u.key===u.key).forEach(x=>{const cur=S.printPick[x.key];
+        if(cur===undefined||(cur&&!S.sel.has(cur)))S.printPick[x.key]=x.req?keys[n%nf]:'';if(x.req)n++;
+        const lb=(x.pt.label||'').trim()||(x.pt.max>1?'Foto':u.name);const nm=x.pt.max>1?esc(lb)+' · '+(x.s+1)+' de '+x.pt.max+(x.req?'':' (opcional)'):(tot>1||same?esc(x.label):esc(u.name));
+        h+='<div class="pick-print"><span>'+nm+'</span><select data-u="'+x.key+'">'+(x.req?'':'<option value="">— ninguna —</option>')+[...S.sel.entries()].map(([k,v])=>'<option value="'+k+'"'+(S.printPick[x.key]===k?' selected':'')+'>Foto '+v.code+'</option>').join('')+'</select></div>';});
+      if(tot>1||same)h+='</div>';});}
+  if(!total)aviso=aviso||(S.ext.length?'Sumá con + la impresión o el combo que querés.':'');
+  if(aviso)h+='<p class="note" style="color:#B3261E;font-weight:700">'+esc(aviso)+'</p>';
   h+='<form id="of"><div class="field"><label for="oKid">'+esc(T.who)+'</label><input id="oKid" required placeholder="Nombre y apellido"></div>'+
      '<div class="field"><label for="oGrade">'+esc(T.g)+'</label><input id="oGrade"'+(T.gReq?' required':'')+' placeholder="'+esc(T.gPh)+'"></div>'+
      '<div class="grid2"><div class="field"><label for="oAdult">Tu nombre</label><input id="oAdult" placeholder="Quién hace el pedido"></div>'+
      '<div class="field"><label for="oWa">Tu WhatsApp</label><input id="oWa" required inputmode="tel" placeholder="Para mandarte las fotos"></div></div>';
   if(S.cobro==='alias')h+='<div class="alias"><div><small>Transferí '+fmt(total)+' al alias</small><div class="v">'+esc(S.alias)+'</div></div><button type="button" id="cpAlias">Copiar</button></div><p class="sub" style="margin-top:8px">Después mandá el comprobante en el mismo WhatsApp del pedido.</p>';
-  h+='<button class="btn wa" type="submit">Enviar pedido por WhatsApp</button><button class="btn ghost" type="button" id="oBack" style="width:100%;margin-top:8px">Seguir eligiendo</button></form>';
+  h+='<button class="btn wa" type="submit"'+(aviso?' disabled style="opacity:.5"':'')+'>Enviar pedido por WhatsApp</button><button class="btn ghost" type="button" id="oBack" style="width:100%;margin-top:8px">Seguir eligiendo</button></form>';
   $('#sheetBox').innerHTML=h;sheet.classList.add('show');
   $('#oKid').value=form.kid;$('#oGrade').value=form.grade;$('#oAdult').value=form.adult;$('#oWa').value=form.wa||'';
   [['oKid','kid'],['oGrade','grade'],['oAdult','adult'],['oWa','wa']].forEach(([id,k])=>$('#'+id).oninput=e=>{form[k]=e.target.value;});
@@ -1237,7 +1273,7 @@ function renderOrder(){
   $('#sheetBox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=b.dataset.m;S.extras[i]=Math.max(0,(S.extras[i]||0)-1);renderOrder();});
   $('#oBack').onclick=()=>sheet.classList.remove('show');
   if($('#cpAlias'))$('#cpAlias').onclick=async()=>{try{await navigator.clipboard.writeText(S.alias);toast('Alias copiado');}catch(e){toast('Alias: '+S.alias);}};
-  $('#of').onsubmit=e=>{e.preventDefault();sendOrder(total,dg);};
+  $('#of').onsubmit=e=>{e.preventDefault();if(aviso)return;sendOrder(total,dg);};
 }
 function renderSelSend(){
   const SA=S.secAct,byK=new Map(S.items.map(p=>[p.k,p]));
@@ -1268,14 +1304,17 @@ function sendSel(){
 }
 function sendOrder(total,dg){
   const T=TYPES[S.pubSchool.type],byAct=new Map();selOf('foto').forEach(v=>{const k=v.act.id;if(!byAct.has(k))byAct.set(k,{a:v.act,codes:[]});byAct.get(k).codes.push(v.code);});
-  const prints=printUnits().map(u=>{const v=S.sel.get(S.printPick[u.key]);return v?{name:u.name,act:v.act,idx:parseInt(v.code.slice(1),10)}:null;}).filter(Boolean);
+  const prints=printSlots().map(x=>{const v=S.sel.get(S.printPick[x.key]);return v?{name:x.label,unit:x.u,act:v.act,idx:parseInt(v.code.slice(1),10),code:v.code}:null;}).filter(Boolean);
   const id=newCode('P');
   let m='Hola! Quiero hacer este pedido de fotos ('+id+'):\n\n';
   m+=T.whoM+': '+form.kid+'\n'+(form.grade?form.grade+'\n':'')+S.pubSchool.name+'\n';
   if(form.adult)m+='Pedido por: '+form.adult+'\n';
   m+='\nFotos:\n';byAct.forEach(({a,codes})=>{m+='• '+a.title+(a.turno?' · '+a.turno:'')+' '+a.year+': '+codes.sort().join(', ')+'\n';});
   m+='\n';dg.groups.forEach(g=>{m+=g.count+' × '+g.o.name+': '+fmt(g.count*g.o.price)+'\n';});
-  prints.forEach(p=>{m+='1 × '+p.name+' (foto #'+String(p.idx).padStart(3,'0')+'): '+fmt(priceOf(p.name))+'\n';});
+  printUnits().forEach(u=>{const mine=prints.filter(p=>p.unit.key===u.key);if(!mine.length)return;const ps=partsOf(u.e),simple=ps.length===1&&ps[0].max===1;
+    if(simple){m+='1 × '+u.name+' (foto '+mine[0].code+'): '+fmt(u.e.price)+'\n';return;}
+    m+='1 × '+u.name+': '+fmt(u.e.price)+'\n';const byL={};mine.forEach(p=>{(byL[p.name]=byL[p.name]||[]).push(p.code);});
+    Object.entries(byL).forEach(([l,cs])=>{m+='   '+l+': '+cs.join(', ')+'\n';});});
   m+='TOTAL: '+fmt(total)+'\n';
   if(S.cobro==='alias')m+='\nTe transfiero al alias '+S.alias+' y te mando el comprobante por acá.';else m+='\n¿Cómo te lo pago?';
   const albums={};byAct.forEach(({a})=>{albums[a.id]=albumName(a)+(a.year?' '+a.year:'');});
