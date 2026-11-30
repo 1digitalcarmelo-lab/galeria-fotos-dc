@@ -1,0 +1,93 @@
+/* Identidad de acceso compartida con Creador de Invitaciones. Solo panel DC. */
+#login, #gate {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px 20px;
+  background: radial-gradient(circle at top left, rgba(110,74,142,.14), transparent 35%),
+    linear-gradient(135deg, #090a28 0%, #111336 55%, #0b0c2b 100%);
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+}
+#login .box, #gate .box {
+  width: min(100%, 570px);
+  max-width: 570px;
+  padding: 36px 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(212,162,76,.48);
+  background: rgba(20,22,53,.97);
+  box-shadow: 0 30px 80px rgba(0,0,0,.28);
+}
+.account-brand { display: block; width: 64px; height: 64px; object-fit: contain; margin: 0 auto 20px; }
+#login .mark, #gate .mark {
+  color: #e8ba55;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-align: center;
+  line-height: 1.7;
+}
+#login h1, #gate h1 {
+  color: #f2d188;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 14px auto 18px;
+  overflow-wrap: anywhere;
+}
+#login .account-copy, #gate p {
+  color: #e4e4ec;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+  margin: 0 auto 24px;
+}
+#login .field, #gate .field { margin-top: 18px; gap: 8px; }
+#login .field label, #gate .field label { color: #fff; font-size: .875rem; font-weight: 700; }
+#login .field input, #gate .field input {
+  min-height: 52px;
+  padding: 0 15px;
+  border-radius: 14px;
+  background: #0e102e;
+  border: 1px solid rgba(255,255,255,.2);
+  color: #fff;
+}
+#login input:focus-visible, #gate input:focus-visible {
+  outline: 2px solid #f2d188; outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(212,162,76,.12);
+}
+.account-password { position: relative; }
+#login .account-password input { padding-right: 60px; }
+.account-password-toggle {
+  position: absolute; right: 4px; top: 4px; width: 44px; height: 44px;
+  display: grid; place-items: center; color: #f2d188; border-radius: 10px;
+}
+.account-password-toggle svg { width: 22px; height: 22px; }
+#login .btn, #gate .btn { min-height: 52px; border-radius: 14px; font-size: 1rem; }
+#login .btn, #gate .gold { background: linear-gradient(135deg, #f2d188, #d4a24c); color: #090a28; }
+#login .btn { margin-top: 22px; }
+#login button:disabled, #gate button:disabled { opacity: .65; cursor: wait; }
+#login .llinks { display: grid; justify-content: stretch; gap: 8px; margin-top: 16px; text-align: center; }
+#login .llinks a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 1rem; color: #f2d188; }
+#login #lRegister { border: 1px solid rgba(212,162,76,.65); border-radius: 14px; min-height: 52px; text-decoration: none; font-weight: 700; margin-top: 4px; }
+.account-suite { display: flex; min-height: 44px; align-items: center; justify-content: center; color: #f2d188; font-weight: 600; text-align: center; margin-top: 12px; }
+#login .dcfirma { font-size: .8125rem; line-height: 1.65; color: #b5b8cd; margin-top: 24px; }
+#login .dcfirma a { color: #f2d188; }
+#login .lerr { color: #ffb4a8; font-size: .875rem; text-align: left; margin: 12px 0 0; }
+#gate .ghostw { border: 1px solid rgba(212,162,76,.45); color: #f2d188; }
+.headbtns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.headbtns a { text-decoration: none; }
+@media (max-width: 600px) {
+  #login, #gate { padding: 24px 16px; }
+  #login .box, #gate .box { padding: 28px 22px; border-radius: 20px; }
+  .account-brand { width: 56px; height: 56px; margin-bottom: 16px; }
+  .apphead { flex-wrap: wrap; }
+  .headbtns { width: 100%; }
+  .headbtns .btn { flex: 1 1 auto; font-size: .875rem; padding-inline: 12px; }
+}
+@media (max-height: 760px) {
+  #login, #gate { align-items: start; }
+}

@@ -23,7 +23,11 @@ Para probar sin dominio también funciona `index.html?e={estudio}&p={página}`.
 - **Pedidos:** la familia inserta en `galeria_pedidos` sin cuenta (solo pedidos `nuevo` o selecciones, y solo para estudios publicados) y a la vez abre WhatsApp con el mensaje. El fotógrafo los ve, los marca pagados o entregados y puede cargar pedidos a mano.
 - **Vencimiento:** cada álbum queda online 60 días (se puede extender 30). La página pública oculta sola los vencidos.
 
-## Qué falta en la base (Alexis)
+## Configuración y estado de la base (Alexis)
+
+**Revisado el 29/11/2026:** el producto, las tres tablas con RLS y el bucket ya están creados en Apps Core. No hace falta repetir la migración en esa base. Las instrucciones siguientes sirven como referencia para una instalación nueva.
+
+El detalle de permisos y sus límites está en [la revisión de acceso](docs/revision-acceso-2026-11-29.md). El [barrido de la Suite](docs/revision-suite-accesos-2026-11-29.md) registra las diferencias de ingreso y favicon entre aplicaciones.
 
 1. Revisar y aplicar `supabase/migrations/20261129120000_galeria_fotos.sql` en **Digital Carmelo Apps Core**. Crea las tres tablas con RLS, el bucket `galeria-fotos` con sus permisos, la función `galeria_tiene_acceso()` y el producto `galeria-fotos` (revisar `app_url` antes).
 2. Sumar `galeria-fotos` a los bundles que correspondan (Plan Pro).
