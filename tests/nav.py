@@ -35,6 +35,13 @@ async def main():
         # página nueva con álbum en marca Mínima
         await pg.select_option('#nsType','evento'); await pg.fill('#nsName','XV de Sofi'); await pg.click('#nsAdd'); await pg.wait_for_timeout(300)
         check(await pg.is_visible('#naWm'),'al sumar un álbum se elige su marca de agua')
+        src0=await pg.get_attribute('#naWmPrev','src')
+        await pg.select_option('#naWm','minima'); await pg.wait_for_timeout(200)
+        src1=await pg.get_attribute('#naWmPrev','src')
+        check(src0 and src0.startswith('data:image') and src1!=src0,'al elegir la marca se ve una vista previa chiquita que cambia')
+        await pg.locator('.wmpick').screenshot(path=OUT+'/nav_wmpick_minima.png')
+        await pg.select_option('#naWm','suave'); await pg.wait_for_timeout(200); await pg.locator('.wmpick').screenshot(path=OUT+'/nav_wmpick_suave.png')
+        await pg.select_option('#naWm','fuerte'); await pg.wait_for_timeout(200); await pg.locator('.wmpick').screenshot(path=OUT+'/nav_wmpick_fuerte.png')
         await pg.select_option('#naWm','minima'); await pg.fill('#naTitle','Fiesta')
         await pg.set_input_files('#naFiles',sorted(glob.glob(ROOT+'/tests/fotos/*.jpg')))
         await pg.wait_for_function("document.querySelector('#progTxt').textContent.startsWith('Listo')",timeout=60000)
