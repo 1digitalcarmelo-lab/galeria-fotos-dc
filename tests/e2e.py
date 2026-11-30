@@ -20,6 +20,8 @@ async def main():
         b=await p.chromium.launch()
         ctx=await b.new_context(viewport={'width':390,'height':844})
         await ctx.add_init_script(SEED); await ctx.add_init_script(MOCK)
+        # sin internet: la librería y las tipografías externas no hacen falta con el simulador y a veces tardan
+        await ctx.route('**/*',lambda r:r.abort() if r.request.url.startswith('http') else r.continue_())
         errs=[]
         pg=await ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP); await pg.wait_for_timeout(500)
@@ -57,7 +59,7 @@ async def main():
         # familia
         slug=st['tables']['galeria_estudios'][0]['slug']; ps=pub['pages'][0]['slug']
         fam=await ctx.new_page(); fam.on('pageerror',lambda e:errs.append(str(e)))
-        await fam.goto(APP+'?e='+slug+'&p='+ps); await fam.wait_for_timeout(2500)
+        await fam.goto(APP+'?e='+slug+'&p='+ps); await fam.wait_for_selector('#pSchool:has-text("Escuela")',timeout=15000)
         check(await fam.is_visible('#pub') and 'Escuela' in await fam.inner_text('#pSchool'),'la familia ve la página del colegio')
         await fam.screenshot(path=OUT+'/05_familia_colegio.png',full_page=True)
         await fam.click('.act >> nth=0'); await fam.wait_for_timeout(1200)
@@ -77,10 +79,10 @@ async def main():
         await fam.goto(APP+'?e=no-existe'); await fam.wait_for_timeout(600)
         check('No encontramos' in await fam.inner_text('#pActs'),'link inexistente avisa')
         # estudio sin página: lista
-        await fam.goto(APP+'?e='+slug); await fam.wait_for_timeout(800)
+        await fam.goto(APP+'?e='+slug); await fam.wait_for_selector('.act',timeout=15000)
         check(await fam.locator('.act').count()==1,'el link del estudio lista sus páginas')
         # panel: pedido guardado
-        await pg.reload(); await pg.wait_for_timeout(1200)
+        await pg.reload(); await pg.wait_for_selector('#panel:not(.hide)',timeout=15000); await pg.wait_for_function("document.querySelector('#pcount').textContent=='1'",timeout=15000)
         check(await pg.is_visible('#panel'),'al recargar sigue adentro (sesión guardada)')
         check(await pg.inner_text('#pcount')=='1','el pedido aparece en el contador')
         await pg.click('[data-t=pedidos]'); await pg.wait_for_timeout(500)
