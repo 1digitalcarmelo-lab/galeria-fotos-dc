@@ -321,6 +321,12 @@ input,select{font:inherit;color:inherit}
 .slugrow input{border:0!important;min-height:46px;padding:0 12px 0 2px!important;flex:1;min-width:0}
 .pubmsg{padding:48px 0;color:var(--muted);font-size:17px;line-height:1.5}
 .btn.danger{background:#fff;color:#B4232F;border:1px solid #F0C8CC}
+/* vista previa chiquita de la marca de agua al sumar un álbum */
+.wmpick{display:flex;gap:16px;align-items:flex-start}.wmpick select{flex:1;min-width:0}
+.wmmini{margin:0;width:190px;flex:none;cursor:zoom-in}.wmmini img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;box-shadow:0 6px 18px rgba(20,27,61,.18)}
+.wmmini figcaption{font-size:12.5px;color:#5B6380;margin-top:6px;text-align:center}
+.wmmini.big{width:min(420px,100%);cursor:zoom-out}
+@media(max-width:600px){.wmpick{flex-direction:column}.wmmini{width:200px}}
 </style>
 <link rel="stylesheet" href="/css/account.css">
 </head>
@@ -410,7 +416,7 @@ input,select{font:inherit;color:inherit}
         <div class="field"><label for="naTurno" id="naTurnoL">Detalle (opcional)</label><input id="naTurno"></div>
         <div class="field"><label for="naYear">Año</label><input id="naYear" class="tab-num" inputmode="numeric"></div>
       </div>
-      <div class="field"><label for="naWm">Marca de agua de este álbum</label><select id="naWm"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Pocas marcas</option><option value="media">Más marcas · recomendada</option><option value="fuerte">Muchas marcas · máxima protección</option></select></div>
+      <div class="field"><label for="naWm">Marca de agua de este álbum</label><div class="wmpick"><select id="naWm"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Pocas marcas</option><option value="media">Más marcas · recomendada</option><option value="fuerte">Muchas marcas · máxima protección</option></select><figure class="wmmini" id="naWmFig" title="Tocá para verla más grande"><img id="naWmPrev" alt="Ejemplo de cómo se ve esta marca de agua"><figcaption>Así se ve · foto de ejemplo</figcaption></figure></div></div>
       <p class="note">Cada álbum queda online <b>60 días</b> y lo podés extender. Las fotos se numeran en el orden de tus archivos, así encontrás el original fácil cuando llega un pedido.</p>
       <label class="drop" for="naFiles"><div><b>Elegir las fotos del álbum</b><br><span>JPG o PNG · podés elegir la carpeta entera</span></div></label>
       <input type="file" id="naFiles" accept="image/*" multiple class="hide">
@@ -831,7 +837,7 @@ function renderSchools(){
   });
 }
 $('#nsAdd').onclick=()=>{const n=$('#nsName').value.trim();if(!n){$('#nsName').focus();return;}const s={id:nid(),type:$('#nsType').value,name:n,loc:$('#nsLoc').value.trim(),slug:uniqueSlug(n,S.schools.map(x=>x.slug)),acts:[],published:[],cursos:[],pubC:[]};S.schools.push(s);persist(true);$('#nsName').value='';$('#nsLoc').value='';openSchool(s);toast('Página agregada. Sumá su primer álbum.');};
-function openSchool(s){S.cur=s;$('#naWm').value=S.wmLevel;['#tColegios','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$('#tSchool').classList.remove('hide');renderSchool();window.scrollTo(0,0);navPush({v:'school',id:s.id});}
+function openSchool(s){S.cur=s;$('#naWm').value=S.wmLevel;naWmPreview();['#tColegios','#tPedidos','#tProductos','#tMarca','#tCobro'].forEach(id=>$(id).classList.add('hide'));$('#tSchool').classList.remove('hide');renderSchool();window.scrollTo(0,0);navPush({v:'school',id:s.id});}
 function renderSchool(){
   const s=S.cur,T=TYPES[s.type];$('#sTitle').textContent=s.name;$('#whoSub').textContent='Galería de Fotos · '+TYPES[s.type].label;$('#sLink').innerHTML='Link para compartir: <b></b>';
   if($('#naTitle').dataset.t!==s.type){$('#naTitle').dataset.t=s.type;$('#naTitle').value='';$('#naTitle').placeholder='Ej: '+T.album;$('#naTurno').value='';$('#naTurno').placeholder=T.detV?'Ej: '+T.detV:'';$('#naTurnoL').textContent=T.det;}if(!$('#naYear').value)$('#naYear').value=new Date().getFullYear();$('#sLink b').textContent=linkOf(s);
@@ -980,6 +986,8 @@ $('#addDig').onclick=()=>{S.dig.push({name:'Pack 10 fotos digitales',qty:10,pric
 $('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0});persist(true);renderProducts();};
 
 /* marca */
+function naWmPreview(){if(!window._wmS)window._wmS=makeSample(41,false).canvas;$('#naWmPrev').src=watermark(window._wmS,600,false,$('#naWm').value);}
+$('#naWm').onchange=naWmPreview;$('#naWmFig').onclick=()=>$('#naWmFig').classList.toggle('big');
 function wmPreview(){if(!window._wmS)window._wmS=makeSample(41,false).canvas;$('#wmPrev').src=watermark(window._wmS,700);}
 function fillMarca(){$('#mWmL').value=S.wmLevel;wmPreview();$('#mName').value=S.studio;$('#mColor').value=S.color;$('#mBg').value=S.bg;$('#mColorT').textContent=S.color;$('#mBgT').textContent=S.bg;$('#mWm').value=S.wm;$('#mWa').value=S.wa;$('#mSlugPre').textContent=baseUrl().replace(/^https?:\/\//,'')+'/';$('#mSlug').value=S.slugE;$('#mSlugSave').classList.add('hide');}
 $('#mName').oninput=e=>{S.studio=e.target.value.trim()||'Mi estudio';syncWho();wmPreview();persist(true);};
