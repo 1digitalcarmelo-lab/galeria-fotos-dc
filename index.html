@@ -984,7 +984,9 @@ $('#reFile').onchange=async e=>{
 
 /* productos */
 /* cada impresión o combo dice qué fotos incluye: partes con desde/hasta (ej: Foto 15×21 3 a 3 + Mural 1 a 1) */
-const partsOf=e=>(e.parts&&e.parts.length?e.parts:[{label:'',min:1,max:1}]);
+/* si el fotógrafo no configuró las partes, se deduce del nombre: "2 Fotos impresas" = 2 fotos */
+const fotosEnNombre=n=>{const m=/(?:^|[^\d×x])(\d{1,2})\s*fotos?\b/i.exec(n||'');const k=m?parseInt(m[1],10):1;return k>=1&&k<=50?k:1;};
+const partsOf=e=>(e.parts&&e.parts.length?e.parts:(()=>{const k=fotosEnNombre(e.name);return[{label:'',min:k,max:k}];})());
 const partLabel=(e,pt)=>(pt.label||'').trim()||e.name;
 const partRange=pt=>{const a=Math.max(0,Math.min(pt.min==null?pt.max:pt.min,pt.max));return a===pt.max?(pt.max===1?'1 foto':pt.max+' fotos'):(a>0?'de '+a+' a '+pt.max+' fotos':'hasta '+pt.max+' fotos');};
 function partsBox(p){
@@ -997,18 +999,18 @@ function partsBox(p){
       inp.oninput=()=>{if(!p.parts)p.parts=ps;const q=p.parts[+inp.dataset.j];if(f==='label')q.label=inp.value;else if(f==='max'){q.max=Math.max(1,parseInt(inp.value,10)||1);if(q.min>q.max)q.min=q.max;}else{q.min=Math.max(0,parseInt(inp.value,10)||0);if(q.min>q.max)q.max=q.min;}persist(true);};});
     box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const arr=partsOf(p).slice();if(arr.length<=1){toast('Cada producto incluye al menos una foto.');return;}arr.splice(+b.dataset.x,1);p.parts=arr;persist(true);draw();});
     box.querySelector('.addpart').onclick=()=>{p.parts=partsOf(p).slice();p.parts.push({label:'',min:1,max:1});persist(true);draw();};};
-  draw();return box;}
+  draw();box.redraw=draw;return box;}
 function prodRow(list,i,withQty){
   const p=list[i],d=document.createElement('div');d.className='prod';d.style.gridTemplateColumns=withQty?'90px 1fr 44px':'1fr 44px';
   d.innerHTML='<div class="field f-name" style="margin:0"><label>Nombre</label><input data-k="name"></div>'+(withQty?'<div class="field" style="margin:0"><label>Fotos</label><input data-k="qty" type="number" min="1" class="tab-num"></div>':'')+'<div class="field" style="margin:0"><label>Precio $</label><input data-k="price" type="number" min="0" class="tab-num"></div><button class="del" aria-label="Quitar">×</button>';
   d.querySelectorAll('input').forEach(inp=>{const k=inp.dataset.k;inp.value=p[k];inp.oninput=()=>{p[k]=k==='name'?inp.value:Math.max(k==='qty'?1:0,+inp.value||0);persist(true);};});
   d.querySelector('.del').onclick=()=>{list.splice(i,1);persist(true);renderProducts();};
-  if(!withQty)d.appendChild(partsBox(p));
+  if(!withQty){const pb=partsBox(p);d.appendChild(pb);d.querySelector('[data-k=name]').addEventListener('input',()=>{if(!p.parts)pb.redraw();});}
   return d;
 }
 function renderProducts(){const a=$('#digList'),b=$('#extList');a.innerHTML='';b.innerHTML='';S.dig.forEach((_,i)=>a.appendChild(prodRow(S.dig,i,true)));S.ext.forEach((_,i)=>b.appendChild(prodRow(S.ext,i,false)));}
 $('#addDig').onclick=()=>{S.dig.push({name:'Pack 10 fotos digitales',qty:10,price:25000});persist(true);renderProducts();};
-$('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0,parts:[{label:'',min:1,max:1}]});persist(true);renderProducts();};
+$('#addExt').onclick=()=>{S.ext.push({name:'Nuevo producto',price:0});persist(true);renderProducts();};
 
 /* marca */
 function naWmPreview(){if(!window._wmS)window._wmS=makeSample(41,false).canvas;$('#naWmPrev').src=watermark(window._wmS,600,false,$('#naWm').value);}
