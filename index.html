@@ -426,7 +426,7 @@ input,select{font:inherit;color:inherit}
         <div class="field"><label for="naYear">Año</label><input id="naYear" class="tab-num" inputmode="numeric"></div>
       </div>
       <div class="field"><label for="naWm">Marca de agua de este álbum</label><div class="wmpick"><select id="naWm"><option value="minima">Mínima · una sola marca, ideal para muestrarios</option><option value="suave">Pocas marcas</option><option value="media">Más marcas · recomendada</option><option value="fuerte">Muchas marcas · máxima protección</option></select><figure class="wmmini" id="naWmFig" title="Tocá para verla más grande"><img id="naWmPrev" alt="Ejemplo de cómo se ve esta marca de agua"><figcaption>Así se ve · foto de ejemplo</figcaption></figure></div></div>
-      <p class="note">Cada álbum queda online <b>60 días</b> y lo podés extender. Las fotos se numeran en el orden de tus archivos, así encontrás el original fácil cuando llega un pedido.</p>
+      <p class="note">Cada álbum queda online <b>60 días</b> y lo podés extender. Cada foto muestra el código de tu archivo original (por ejemplo DSC_4521): el pedido te llega con ese mismo código.</p>
       <label class="drop" for="naFiles"><div><b>Elegir las fotos del álbum</b><br><span>JPG o PNG · podés elegir la carpeta entera</span></div></label>
       <input type="file" id="naFiles" accept="image/*" multiple class="hide">
       <div class="reactbox"><button class="btn soft" id="reBtn" type="button">Reactivar un muestrario guardado</button><input type="file" id="reFile" accept=".dcmuestra" class="hide"><p class="note">¿Una familia te pide fotos de un álbum que ya venció? Elegí su archivo <b>.dcmuestra</b> y vuelve a estar online 60 días, con la misma numeración y el mismo link.</p></div>
@@ -449,7 +449,7 @@ input,select{font:inherit;color:inherit}
       <p class="s">Para cuando te piden por WhatsApp sin pasar por la página: "quiero la 3, la 12 y la 18".</p>
       <div class="field"><label for="moAlbum">Álbum</label><select id="moAlbum"></select></div>
       <div class="grid2">
-        <div class="field"><label for="moCodes">Números de foto</label><input id="moCodes" placeholder="Ej: 3, 12, 18" inputmode="numeric"></div>
+        <div class="field"><label for="moCodes">Códigos de foto</label><input id="moCodes" placeholder="Ej: DSC_4521, DSC_4530"></div>
         <div class="field"><label for="moName">Nombre</label><input id="moName" placeholder="A quién le mandás"></div>
       </div>
       <div class="field"><label for="moWa">WhatsApp de la familia</label><input id="moWa" inputmode="tel" placeholder="Ej: 11 5555 1234"></div>
@@ -582,6 +582,10 @@ const nFotos=a=>(a.photos||[]).length;
 const fotosOnline=()=>S.schools.reduce((t,s)=>t+s.acts.filter(isOnline).reduce((u,a)=>u+nFotos(a),0),0);
 const fdate=ms=>new Date(ms).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
 const fileOf=(a,i)=>(a.files&&a.files[i-1])||('foto '+String(i).padStart(3,'0'));
+/* Código de cada foto = nombre original del archivo (sin extensión), igual que en la compu del fotógrafo.
+   Las familias ven y piden ese código: así el pedido llega con el mismo número del archivo. */
+const baseName=f=>String(f||'').split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]{2,5}$/,'');
+const codeOf=(a,n)=>{const p=a&&(a.photos||[]).find(x=>x.id===n);return (p&&p.c)||(a&&a.files&&a.files[n-1]?baseName(a.files[n-1]):'#'+String(n).padStart(3,'0'));};
 const nfmt=n=>n.toLocaleString('es-AR');
 /* rutas de las fotos en el bucket: {dueño}/{álbum}/p{n}.jpg (vista previa) y t{n}.jpg (miniatura) */
 const photoPath=(owner,aid,n,kind)=>owner+'/'+aid+'/'+kind+n+'.jpg';
@@ -665,7 +669,7 @@ function cover(a){return a.photos&&a.photos[0]?a.photos[0].th:'';}
 function resetImages(){}
 
 /* ---------- guardar en la nube ---------- */
-const actData=a=>({id:a.id,title:a.title,turno:a.turno||'',year:a.year||'',date:a.date||'',until:a.until,v:a.v||0,files:a.files||[],photos:(a.photos||[]).map(p=>({id:p.id,w:p.w,h:p.h})),secs:a.secs||null,wmL:a.wmL||null});
+const actData=a=>({id:a.id,title:a.title,turno:a.turno||'',year:a.year||'',date:a.date||'',until:a.until,v:a.v||0,files:a.files||[],photos:(a.photos||[]).map((p,i)=>({id:p.id,w:p.w,h:p.h,c:p.c||(a.files&&a.files[p.id-1]?baseName(a.files[p.id-1]):undefined)})),secs:a.secs||null,wmL:a.wmL||null});
 function estudioData(){return{studio:S.studio,logo:S.logo,color:S.color,bg:S.bg,wm:S.wm,wmLevel:S.wmLevel,wa:S.wa,alias:S.alias,cobro:S.cobro,dig:S.dig,ext:S.ext,limit:S.limit,seq:S.seq,
   schools:S.schools.map(s=>({id:s.id,type:s.type,name:s.name,loc:s.loc||'',slug:s.slug,published:s.published,acts:s.acts.map(actData)}))};}
 function publicData(){return{studio:S.studio,logo:S.logo,color:S.color,bg:S.bg,wa:S.wa,alias:S.alias,cobro:S.cobro,dig:S.dig,ext:S.ext,
@@ -762,6 +766,8 @@ function enterPanel(){
   const a=S.access||{},t=a.access_state==='trial_active'?'Prueba gratis activa':'Acceso activo';
   $('#acctNote').textContent=t+' · '+S.email;
   setSave('Todo guardado ✓');S.navRep=true;tab('colegios');loadOrders();
+  // Páginas publicadas antes de mostrar los códigos originales: se vuelven a publicar con los códigos.
+  if(!S.codesPub&&S.schools.some(s=>s.published.length&&s.acts.some(x=>x.files&&x.files.length))){S.codesPub=true;persist(true);}
   clearInterval(window._ordT);window._ordT=setInterval(()=>{if(!document.hidden&&S.mode==='panel')loadOrders(true);},60000);
 }
 let signingOut=false;
@@ -1159,7 +1165,7 @@ function openAlbum(items,title,meta,archived,wide){
 }
 function openAct(a){
   ensurePhotos(a);S.curActId=a.id;
-  const items=a.photos.map(p=>{const code='#'+String(p.id).padStart(3,'0');return{k:a.id+':'+p.id,names:p.names,num:code,w:p.w,h:p.h,prev:p.prev,th:p.th,pay:{type:'foto',act:a,code}};});
+  const items=a.photos.map(p=>{const code=codeOf(a,p.id);return{k:a.id+':'+p.id,idx:p.id,names:p.names,num:code,w:p.w,h:p.h,prev:p.prev,th:p.th,pay:{type:'foto',act:a,code,idx:p.id}};});
   S.secAct=a.secs&&a.secs.length?a:null;S.ssel=S.secAct?a.secs.map(()=>new Set()):null;
   openAlbum(items,a.title+(a.turno?' · '+a.turno:''),S.pubSchool.name+' · '+a.date,false,false);
   navPush({v:'act',pid:S.pubSchool.id,aid:a.id});
@@ -1293,9 +1299,9 @@ function renderSelSend(){
 }
 function sendSel(){
   const SA=S.secAct,byK=new Map(S.items.map(p=>[p.k,p])),id=newCode('S');
-  const secs=SA.secs.map((x,i)=>({name:x.name,min:smin(x),max:x.max,idx:[...S.ssel[i]].map(k=>parseInt(byK.get(k).num.slice(1),10)).sort((a,b)=>a-b)}));
+  const secs=SA.secs.map((x,i)=>({name:x.name,min:smin(x),max:x.max,idx:[...S.ssel[i]].map(k=>byK.get(k).idx).sort((a,b)=>a-b)}));
   let m='Hola! Te paso mi selección de fotos ('+id+'):\n\n'+S.pubSchool.name+' · '+albumName(SA)+'\nNombre: '+form.adult+'\n\n';
-  secs.forEach(x=>{m+='• '+x.name+' ('+x.idx.length+(x.idx.length===1?' foto':' fotos')+'): '+(x.idx.length?x.idx.map(code3).join(', '):'todavía no elegí')+'\n';});
+  secs.forEach(x=>{m+='• '+x.name+' ('+x.idx.length+(x.idx.length===1?' foto':' fotos')+'): '+(x.idx.length?x.idx.map(n=>codeOf(SA,n)).join(', '):'todavía no elegí')+'\n';});
   const all=[...new Set(secs.flatMap(x=>x.idx))].sort((a,b)=>a-b);
   saveFamilyOrder({codigo:id,tipo:'seleccion',estado:'seleccion',datos:{pageId:S.pubSchool.id,pageName:S.pubSchool.name,albumId:SA.id,albums:{[SA.id]:albumName(SA)},kid:form.adult,adult:form.adult,wa:form.wa,secs}});
   const phone=S.wa.replace(/\D/g,'');const url='https://wa.me/'+(phone.startsWith('54')?phone:'549'+phone)+'?text='+encodeURIComponent(m);
@@ -1306,12 +1312,12 @@ function sendSel(){
 }
 function sendOrder(total,dg){
   const T=TYPES[S.pubSchool.type],byAct=new Map();selOf('foto').forEach(v=>{const k=v.act.id;if(!byAct.has(k))byAct.set(k,{a:v.act,codes:[]});byAct.get(k).codes.push(v.code);});
-  const prints=printSlots().map(x=>{const v=S.sel.get(S.printPick[x.key]);return v?{name:x.label,unit:x.u,act:v.act,idx:parseInt(v.code.slice(1),10),code:v.code}:null;}).filter(Boolean);
+  const prints=printSlots().map(x=>{const v=S.sel.get(S.printPick[x.key]);return v?{name:x.label,unit:x.u,act:v.act,idx:v.idx,code:v.code}:null;}).filter(Boolean);
   const id=newCode('P');
   let m='Hola! Quiero hacer este pedido de fotos ('+id+'):\n\n';
   m+=T.whoM+': '+form.kid+'\n'+(form.grade?form.grade+'\n':'')+S.pubSchool.name+'\n';
   if(form.adult)m+='Pedido por: '+form.adult+'\n';
-  m+='\nFotos:\n';byAct.forEach(({a,codes})=>{m+='• '+a.title+(a.turno?' · '+a.turno:'')+' '+a.year+': '+codes.sort().join(', ')+'\n';});
+  m+='\nFotos:\n';byAct.forEach(({a,codes})=>{m+='• '+a.title+(a.turno?' · '+a.turno:'')+' '+a.year+': '+codes.sort((x,y)=>x.localeCompare(y,undefined,{numeric:true})).join(', ')+'\n';});
   m+='\n';dg.groups.forEach(g=>{m+=g.count+' × '+g.o.name+': '+fmt(g.count*g.o.price)+'\n';});
   printUnits().forEach(u=>{const mine=prints.filter(p=>p.unit.key===u.key);if(!mine.length)return;const ps=partsOf(u.e),simple=ps.length===1&&ps[0].max===1;
     if(simple){m+='1 × '+u.name+' (foto '+mine[0].code+'): '+fmt(u.e.price)+'\n';return;}
@@ -1321,7 +1327,7 @@ function sendOrder(total,dg){
   if(S.cobro==='alias')m+='\nTe transfiero al alias '+S.alias+' y te mando el comprobante por acá.';else m+='\n¿Cómo te lo pago?';
   const albums={};byAct.forEach(({a})=>{albums[a.id]=albumName(a)+(a.year?' '+a.year:'');});
   saveFamilyOrder({codigo:id,tipo:'pedido',estado:'nuevo',datos:{pageId:S.pubSchool.id,pageName:S.pubSchool.name,kid:form.kid,grade:form.grade,adult:form.adult,wa:form.wa,total,albums,
-    items:selOf('foto').map(v=>[v.act.id,parseInt(v.code.slice(1),10)]),prints:prints.map(p=>[p.name,p.act.id,p.idx])}});
+    items:selOf('foto').map(v=>[v.act.id,v.idx]),prints:prints.map(p=>[p.name,p.act.id,p.idx])}});
   const phone=S.wa.replace(/\D/g,'');const url='https://wa.me/'+(phone.startsWith('54')?phone:'549'+phone)+'?text='+encodeURIComponent(m);
   $('#sheetBox').innerHTML='<h2>Tu pedido está listo</h2><p class="sub">Tocá el botón y se abre WhatsApp con este mensaje ya escrito para '+esc(S.studio)+'.</p><div class="msg"></div><a class="btn wa" target="_blank" rel="noopener"></a><button class="btn ghost" id="cpMsg" style="width:100%;margin-top:8px">Copiar mensaje</button><button class="btn ghost" id="done" style="width:100%;margin-top:8px">Listo</button>';
   $('#sheetBox .msg').textContent=m;const a=$('#sheetBox a');a.href=url;a.textContent='Abrir WhatsApp';
@@ -1332,13 +1338,12 @@ function sendOrder(total,dg){
 function saveFamilyOrder(row){row.user_id=S.ownerId;SB.from('galeria_pedidos').insert(row).then(({error})=>{if(error)console.error('No se guardó el pedido en el panel:',error);});}
 
 /* ---------- PEDIDOS (panel) ---------- */
-const code3=n=>'#'+String(n).padStart(3,'0');
 function priceOf(name){const e=S.ext.find(x=>x.name===name);return e?e.price:0;}
 function orderTotal(o){return bestDigital(o.items.length).cost+o.prints.reduce((t,p)=>t+priceOf(p.name),0);}
 function origCanvas(act,idx){ensureRaw(act);const r=act.raw[idx-1];return r?r.canvas:null;}
 function cleanThumb(act,idx,max){act._clean=act._clean||{};const k=idx+':'+max;if(!act._clean[k]){const c=origCanvas(act,idx);if(!c)return'';const s=Math.min(1,max/Math.max(c.width,c.height)),t=document.createElement('canvas');t.width=Math.round(c.width*s);t.height=Math.round(c.height*s);t.getContext('2d').drawImage(c,0,0,t.width,t.height);act._clean[k]=t.toDataURL('image/jpeg',.8);}return act._clean[k];}
 const albumName=a=>a.title+(a.turno?' · '+a.turno:'');
-const fileName=(o,p)=>(o.kid||'pedido').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'_'+o.id+'_'+code3(p.idx)+'.jpg';
+const fileName=(o,p)=>(o.kid||'pedido').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'_'+o.id+'_'+codeOf(p.act,p.idx).replace(/[^A-Za-z0-9_-]+/g,'-')+'.jpg';
 const sizeOf=name=>(name.match(/\d+×\d+/)||['otro'])[0].replace('×','x');
 const ST={nuevo:['Por cobrar','b-warn'],pagado:['Pagado','b-ok'],entregado:['Entregado','b-arch'],seleccion:['Selección de fotos','b-ok']};
 function updateBadge(){const n=S.orders.filter(o=>o.status==='nuevo').length;$('#pcount').textContent=n||'';}
@@ -1356,16 +1361,16 @@ function renderOrders(){
     const d=document.createElement('div');d.className='order';const st=ST[o.status];
     if(o.kind==='sel'){const a=o.items.length?o.items[0].act:null;
       let h='<div class="ohead"><div><b></b><small></small><small></small></div><div class="oright"><span class="badge '+st[1]+'">'+st[0]+'</span></div></div>';
-      o.secs.forEach(x=>{h+='<div class="osec"><b class="tab-num">'+esc(x.name)+' · '+x.idx.length+(x.idx.length===1?' foto':' fotos')+'</b>'+(x.idx.length?'<div class="othumbs">'+x.idx.map(n=>'<figure><img alt="" src="'+thOf(a,n)+'"><figcaption class="tab-num">'+code3(n)+'</figcaption></figure>').join('')+'</div><p class="ofiles tab-num">Originales: '+x.idx.map(n=>esc(fileOf(a,n))).join(' · ')+'</p>':'<p class="ofiles">Todavía sin elegir.</p>')+'</div>';});
+      o.secs.forEach(x=>{h+='<div class="osec"><b class="tab-num">'+esc(x.name)+' · '+x.idx.length+(x.idx.length===1?' foto':' fotos')+'</b>'+(x.idx.length?'<div class="othumbs">'+x.idx.map(n=>'<figure><img alt="" src="'+thOf(a,n)+'"><figcaption class="tab-num">'+esc(codeOf(a,n))+'</figcaption></figure>').join('')+'</div><p class="ofiles tab-num">Originales: '+x.idx.map(n=>esc(fileOf(a,n))).join(' · ')+'</p>':'<p class="ofiles">Todavía sin elegir.</p>')+'</div>';});
       h+='<div class="obtns"><button class="btn gold" data-a="cp">Copiar lista con nombres de archivo</button></div>';d.innerHTML=h;
       const sm=d.querySelectorAll('.ohead small');d.querySelector('.ohead b').textContent=o.id+' · '+(o.kid||'Sin nombre');sm[0].textContent=o.page.name;sm[1].textContent=(a?albumName(a):'')+' · '+o.date;
       d.querySelector('[data-a=cp]').onclick=async()=>{const t=o.secs.map(x=>x.name+' ('+x.idx.length+(x.idx.length===1?' foto':' fotos')+'):\n'+(x.idx.length?x.idx.map(n=>fileOf(a,n)).join('\n'):'—')).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Lista copiada');}catch(e){toast('No se pudo copiar');}};
       box.appendChild(d);return;}
     const acts=[...new Set(o.items.map(i=>i.act))];
     let h='<div class="ohead"><div><b></b><small></small><small></small></div><div class="oright"><span class="ototal tab-num">'+fmt(o.total)+'</span><span class="badge '+st[1]+'">'+st[0]+'</span>'+'</div></div>';
-    h+='<div class="othumbs">'+o.items.map(i=>'<figure><img alt="" src="'+thOf(i.act,i.idx)+'"><figcaption class="tab-num">'+code3(i.idx)+'</figcaption></figure>').join('')+'</div>';
+    h+='<div class="othumbs">'+o.items.map(i=>'<figure><img alt="" src="'+thOf(i.act,i.idx)+'"><figcaption class="tab-num">'+esc(codeOf(i.act,i.idx))+'</figcaption></figure>').join('')+'</div>';
     h+='<p class="ofiles tab-num">Originales en tu compu: '+o.items.map(i=>esc(fileOf(i.act,i.idx))).join(' · ')+'</p>';
-    if(o.prints.length)h+='<p class="oprints tab-num">Para imprimir: '+o.prints.map(p=>esc(p.name)+' ('+code3(p.idx)+')').join(' · ')+'</p>';
+    if(o.prints.length)h+='<p class="oprints tab-num">Para imprimir: '+o.prints.map(p=>esc(p.name)+' ('+esc(codeOf(p.act,p.idx))+')').join(' · ')+'</p>';
     h+='<div class="obtns">';
     if(o.status==='nuevo')h+='<button class="btn gold" data-a="paid">Marcar como pagado</button>';
     h+='<button class="btn wa2" data-a="send">'+(o.status==='entregado'?'Volver a mandar':'Mandar a la familia')+'</button>';
@@ -1388,7 +1393,7 @@ function openSend(o){
   const m='Hola'+(o.adult?' '+o.adult.split(' ')[0]:'')+'! Te paso '+(o.items.length===1?'la foto':'las '+o.items.length+' fotos')+' de '+(o.kid||'tu pedido')+' ('+acts.map(albumName).join(' + ')+'), en alta calidad y sin marca de agua 📸\n\n¡Gracias! '+S.studio;
   const phone=(o.wa||'').replace(/\D/g,'');
   let h='<h2>Mandar a '+esc(o.kid||'la familia')+'</h2><p class="sub">Adjuntá estos originales desde tu compu o tu celu:</p>';
-  h+='<div class="othumbs">'+o.items.map(i=>'<figure><img alt="" src="'+thOf(i.act,i.idx)+'"><figcaption class="tab-num">'+code3(i.idx)+'</figcaption></figure>').join('')+'</div>';
+  h+='<div class="othumbs">'+o.items.map(i=>'<figure><img alt="" src="'+thOf(i.act,i.idx)+'"><figcaption class="tab-num">'+esc(codeOf(i.act,i.idx))+'</figcaption></figure>').join('')+'</div>';
   h+=files.map(f=>'<div class="labfile">'+esc(f)+'</div>').join('')+'<button class="btn ghost" id="sFiles" style="width:100%;margin-top:8px">Copiar nombres de archivo</button><div class="msg"></div>';
   h+=phone?'<a class="btn wa" target="_blank" rel="noopener" id="sWa">Abrir el WhatsApp de la familia</a>':'<p class="note">Este pedido no tiene WhatsApp cargado: copiá el mensaje y pegalo en el chat.</p>';
   h+='<button class="btn ghost" id="sCp" style="width:100%;margin-top:8px">Copiar mensaje</button>';
@@ -1403,7 +1408,7 @@ function openLab(){
   const q=labQueue(),groups={};q.forEach(o=>o.prints.forEach(p=>{(groups[p.name]=groups[p.name]||[]).push({o,p});}));
   let h='<h2>Envío al laboratorio</h2><p class="sub">'+q.length+(q.length===1?' pedido':' pedidos')+' · separado en carpetas por tamaño, con el nombre de cada uno.</p>';
   let txt='Hola! Te paso un pedido de impresiones de '+S.studio+':\n';
-  Object.entries(groups).forEach(([name,arr])=>{h+='<div class="labsize"><h3 class="tab-num">'+esc(name)+' · '+arr.length+'</h3><div class="othumbs">'+arr.map(({p})=>'<figure><img alt="" src="'+cleanThumb(p.act,p.idx,220)+'"><figcaption class="tab-num">'+code3(p.idx)+'</figcaption></figure>').join('')+'</div>'+arr.map(({o,p})=>'<div class="labfile">'+esc(sizeOf(name)+'/'+fileName(o,p))+'</div>').join('')+'</div>';
+  Object.entries(groups).forEach(([name,arr])=>{h+='<div class="labsize"><h3 class="tab-num">'+esc(name)+' · '+arr.length+'</h3><div class="othumbs">'+arr.map(({p})=>'<figure><img alt="" src="'+cleanThumb(p.act,p.idx,220)+'"><figcaption class="tab-num">'+esc(codeOf(p.act,p.idx))+'</figcaption></figure>').join('')+'</div>'+arr.map(({o,p})=>'<div class="labfile">'+esc(sizeOf(name)+'/'+fileName(o,p))+'</div>').join('')+'</div>';
     txt+='• '+name+': '+arr.length+'\n';});
   const link='https://fotos.digitalcarmelo.com/lab/'+Math.random().toString(36).slice(2,8);txt+='\nDescargá las fotos acá (están en carpetas por tamaño):\n'+link;
   h+='<button class="btn gold" id="lZip" style="width:100%;margin-top:16px">Descargar .zip para el laboratorio</button>';
@@ -1417,8 +1422,10 @@ function openLab(){
 }
 $('#moAdd').onclick=async()=>{
   const v=$('#moAlbum').value;if(!v||!v.includes('|'))return;const [si,aid]=v.split('|'),pg=S.schools[+si],a=pg&&pg.acts.find(x=>x.id===aid);if(!a)return;const max=nFotos(a);
-  const nums=[...new Set(($('#moCodes').value.match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=max))];
-  if(!nums.length){toast('Poné números de foto entre 1 y '+max+'.');$('#moCodes').focus();return;}
+  // Se aceptan los códigos originales (DSC_4521) o solo su número (4521); si no coincide con ningún archivo, se toma como posición.
+  const codes=Array.from({length:max},(_,i)=>codeOf(a,i+1).toLowerCase()),tail=c=>{const m=c.match(/(\d+)\D*$/);return m?Number(m[1]):NaN;};
+  const nums=[...new Set(($('#moCodes').value.split(/[\s,;]+/).filter(Boolean)).map(t=>{const l=t.toLowerCase();let i=codes.indexOf(l);if(i<0&&/^\d+$/.test(t))i=codes.findIndex(c=>tail(c)===Number(t));if(i>=0)return i+1;const n=/^\d+$/.test(t)?Number(t):NaN;return n>=1&&n<=max?n:NaN;}).filter(n=>!isNaN(n)))];
+  if(!nums.length){toast('Poné los códigos de las fotos, como aparecen en tus archivos.');$('#moCodes').focus();return;}
   const items=nums.map(n=>({act:a,idx:n})),total=orderTotal({items,prints:[]}),codigo=newCode('P');
   const row={user_id:S.uid,codigo,tipo:'pedido',estado:'nuevo',datos:{pageId:pg.id,pageName:pg.name,kid:$('#moName').value.trim(),grade:'',adult:'',wa:$('#moWa').value.trim(),total,manual:true,albums:{[a.id]:albumName(a)},items:nums.map(n=>[a.id,n]),prints:[]}};
   const b=$('#moAdd');b.disabled=true;const {error}=await SB.from('galeria_pedidos').insert(row);b.disabled=false;

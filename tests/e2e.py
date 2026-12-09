@@ -51,7 +51,8 @@ async def main():
         st=json.loads(await pg.evaluate("localStorage.getItem('__galmock')"))
         pub=st['tables']['galeria_publicas'][0]['datos']
         check(len(pub['pages'][0]['acts'])==1 and len(pub['pages'][0]['acts'][0]['photos'])==6,'la copia publicada tiene el álbum con 6 fotos')
-        check('files' not in pub['pages'][0]['acts'][0],'la copia pública no expone los nombres de archivo')
+        check('files' not in pub['pages'][0]['acts'][0],'la copia pública no expone la lista de archivos')
+        check([x.get('c') for x in pub['pages'][0]['acts'][0]['photos']][:2]==['foto1','foto2'],'cada foto publica el código de su archivo original')
         keys=await pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('__galmock_f:u-aurora/'))");nf=len(keys);check(nf==12,'hay 12 archivos en el bucket (vista previa + miniatura)')
         check('Todo guardado' in await pg.inner_text('#saveSt'),'muestra "Todo guardado"')
         # cobro con alias
@@ -74,7 +75,7 @@ async def main():
         check('aurora.fotos' in await fam.inner_text('#sheetBox'),'muestra el alias guardado')
         await fam.click('#of button[type=submit]'); await fam.wait_for_timeout(800)
         msg=await fam.inner_text('#sheetBox .msg'); print('     '+msg.replace('\n','\n     '))
-        check('#001, #003' in msg,'el mensaje lleva los números de foto')
+        check('foto1, foto3' in msg,'el mensaje lleva los códigos originales de las fotos')
         href=await fam.get_attribute('#sheetBox a.wa','href')
         check(href.startswith('https://wa.me/5491123456789'),'el WhatsApp va al número del fotógrafo')
         await fam.screenshot(path=OUT+'/07_pedido_listo.png')
@@ -96,7 +97,7 @@ async def main():
         st=json.loads(await pg.evaluate("localStorage.getItem('__galmock')"))
         check(st['tables']['galeria_pedidos'][0]['estado']=='pagado','marcar pagado queda guardado')
         # pedido a mano
-        await pg.fill('#moCodes','2, 5'); await pg.fill('#moName','Sofía'); await pg.click('#moAdd'); await pg.wait_for_timeout(800)
+        await pg.fill('#moCodes','foto2, 5'); await pg.fill('#moName','Sofía'); await pg.click('#moAdd'); await pg.wait_for_timeout(800)
         check(await pg.locator('.order').count()==2,'agrega un pedido a mano')
         # marca: nombre se guarda y se publica
         await pg.click('[data-t=marca]'); await pg.fill('#mName','Aurora Fotografía'); await pg.wait_for_timeout(1500)
