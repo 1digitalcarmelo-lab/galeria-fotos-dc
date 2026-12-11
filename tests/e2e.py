@@ -104,6 +104,23 @@ async def main():
         st=json.loads(await pg.evaluate("localStorage.getItem('__galmock')"))
         check(st['tables']['galeria_publicas'][0]['datos']['studio']=='Aurora Fotografía','el nombre nuevo llega a la página pública')
         await pg.screenshot(path=OUT+'/09_marca.png',full_page=True)
+        # precios propios por página: no tocan los generales
+        await pg.click('[data-t=productos]'); await pg.wait_for_timeout(300)
+        est=lambda st:st['tables']['galeria_estudios'][0]['datos']
+        st=json.loads(await pg.evaluate("localStorage.getItem('__galmock')")); gen=est(st)['dig'][0]['price']
+        await pg.select_option('#scopeSel',index=1); await pg.wait_for_timeout(200)
+        check(not await pg.is_visible('#digList'),'una página sin precios propios no muestra listas para editar')
+        await pg.check('#scopeOwn'); await pg.wait_for_timeout(300)
+        await pg.fill('#digList .prod >> nth=0 >> [data-k=price]','777'); await pg.wait_for_timeout(1600)
+        st=json.loads(await pg.evaluate("localStorage.getItem('__galmock')"))
+        check(est(st)['dig'][0]['price']==gen and est(st)['schools'][0]['dig'][0]['price']==777,'cambiar los precios de una página no cambia los generales')
+        pp=st['tables']['galeria_publicas'][0]['datos']['pages'][0]
+        check(pp.get('dig') and pp['dig'][0]['price']==777,'la página publica sus propios precios')
+        await pg.screenshot(path=OUT+'/09b_precios_pagina.png',full_page=True)
+        await fam.goto(APP+'?e='+slug+'&p='+ps); await fam.wait_for_selector('.act'); await fam.click('.act >> nth=0'); await fam.wait_for_timeout(800)
+        await fam.click('.pick >> nth=0'); await fam.wait_for_timeout(200)
+        check('777' in await fam.inner_text('#cbTotal'),'la familia ve el precio propio de esa página')
+        await fam.click('.pick >> nth=0')
         # selección por secciones
         await pg.click('[data-t=colegios]'); await pg.click('[data-a=open] >> nth=0'); await pg.wait_for_timeout(300)
         await pg.click('.actbtns button:has-text("selección")'); await pg.click('[data-pre=xv]'); await pg.click('#secSave'); await pg.wait_for_timeout(1500)
