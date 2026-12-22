@@ -726,7 +726,7 @@ $('#loginForm').onsubmit=async e=>{
     console.error(err);$('#loginErr').textContent='No pudimos conectar. Revisá tu conexión y volvé a intentar.';
   } finally { b.disabled=false;b.textContent='Entrar a mi panel'; }
 };
-async function accessRow(){const {data,error}=await SB.rpc('get_my_product_access_v2',{p_product_slug:CFG.product});if(error)throw error;return Array.isArray(data)?data[0]:data;}
+async function accessRow(){const {data,error}=await SB.rpc('get_my_product_access_v2',{p_product_slug:CFG.product});if(error)throw error;const r=Array.isArray(data)?data[0]:data;if(r&&r.can_access===true){try{if(!document.querySelector('script[data-herramienta]')){const sc=document.createElement('script');sc.src='https://suite.digitalcarmelo.com/suite-pruebas.js?v=20261221';sc.setAttribute('data-herramienta',CFG.product);document.head.appendChild(sc);}const o={productSlug:CFG.product,trialAccess:false,rpc:(n,a)=>SB.rpc(n,a)};if(window.DCSuiteBeta)window.DCSuiteBeta.watch(o);else(window.DCSuiteBetaQueue||=[]).push(o);}catch(_){}}return r;}
 async function startPanel(session){
   if(!session){show('#login');return;}
   S.uid=session.user.id;S.email=session.user.email||'';
